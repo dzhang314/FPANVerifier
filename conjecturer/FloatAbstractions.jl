@@ -558,11 +558,8 @@ function (checker::LemmaChecker{A,E,T})(
                 issubset(computed_outputs, lemma.claimed_outputs)
         if valid
             push!(checker.covering_lemmas, lemma_name)
-            if haskey(checker.total_counts, lemma_name)
-                checker.total_counts[lemma_name] += 1
-            else
-                checker.total_counts[lemma_name] = 1
-            end
+            checker.total_counts[lemma_name] =
+                get(checker.total_counts, lemma_name, 0) + 1
         else
             println(stderr, "Input 1: $(unpack(checker.x, T)) [$(checker.x)]")
             println(stderr, "Input 2: $(unpack(checker.y, T)) [$(checker.y)]")
@@ -712,22 +709,40 @@ struct SELBTZRange
     ) = new(_to_range(s), _to_bit_range(lb),
         _to_range(e), _to_range(f), _to_range(g))
 
-    @inline SELBTZRange(s::_BoolRange, e::_IntRange, g::_IntRange) =
-        new(_to_range(s), false:true, _to_range(e), _ALL_INT, _to_range(g))
+    @inline SELBTZRange(
+        s::_BoolRange, lb::_BitRange,
+        e::_IntRange, ::Colon, g::_IntRange,
+    ) = SELBTZRange(s, lb, e, _ALL_INT, g)
+
+    @inline SELBTZRange(
+        s::_BoolRange, lb::_BitRange,
+        e::_IntRange, f::_IntRange, ::Colon,
+    ) = SELBTZRange(s, lb, e, f, _ALL_INT)
+
+    @inline SELBTZRange(
+        s::_BoolRange, ::Colon,
+        e::_IntRange, ::Colon, g::_IntRange,
+    ) = SELBTZRange(s, false:true, e, :, g)
 end
+
+
+@inline _g_range(r::SELBTZRange, e::Int, p::Int) =
+    (r.g_range === _ALL_INT) ? ((e-(p-1)):e) : r.g_range
 
 
 @inline function _f_range(r::SELBTZRange, lb::Bool, e::Int, g::Int, p::Int)
-    if r.f_range != _ALL_INT
+    if (r.f_range !== _ALL_INT) & (r.g_range !== _ALL_INT)
         return r.f_range
-    elseif lb
-        return (g-1):(e-2)
-    elseif e == g
-        return (e-p):(e-p)
+    elseif (!lb) & (e == g)
+        return intersect(r.f_range, (e-p):(e-p))
     else
-        return g:(e-2)
+        return intersect(r.f_range, (lb ? (g-1) : g):(e-2))
     end
 end
+
+
+@inline _skip_fg(r::SELBTZRange, lb::Bool, f::Int, g::Int) =
+    lb & (f == g) & ((r.f_range === _ALL_INT) | (r.g_range === _ALL_INT))
 
 
 function add_case!(
@@ -739,9 +754,9 @@ function add_case!(
     for sr in r.s_range
         for lbr in r.lb_range
             for er in r.e_range
-                for gr in r.g_range
+                for gr in _g_range(r, er, p)
                     for fr in _f_range(r, lbr, er, gr, p)
-                        if (r.f_range == _ALL_INT) & lbr & (fr == gr)
+                        if _skip_fg(r, lbr, fr, gr)
                             continue
                         end
                         nlbr = (er - fr) - 1
@@ -766,17 +781,17 @@ function add_case!(
     for sr in r.s_range
         for lbr in r.lb_range
             for er in r.e_range
-                for gr in r.g_range
+                for gr in _g_range(r, er, p)
                     for fr in _f_range(r, lbr, er, gr, p)
-                        if (r.f_range == _ALL_INT) & lbr & (fr == gr)
+                        if _skip_fg(r, lbr, fr, gr)
                             continue
                         end
                         for se in e.s_range
                             for lbe in e.lb_range
                                 for ee in e.e_range
-                                    for ge in e.g_range
+                                    for ge in _g_range(e, ee, p)
                                         for fe in _f_range(e, lbe, ee, ge, p)
-                                            if (e.f_range == _ALL_INT) & lbe & (fe == ge)
+                                            if _skip_fg(e, lbe, fe, ge)
                                                 continue
                                             end
                                             nlbr = (er - fr) - 1
