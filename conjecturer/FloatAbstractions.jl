@@ -594,14 +594,15 @@ function add_case!(
 end
 
 
-const _BoolRange = Union{Bool,UnitRange{Bool}}
-const _BitRange = Union{Int,Bool,UnitRange{Bool}}
+const _BoolRange = Union{Bool,Colon}
+const _BitRange = Union{Int,_BoolRange}
 const _IntRange = Union{Int,UnitRange{Int}}
 const _SERange = Tuple{_BoolRange,_IntRange}
 const _SETZRange = Tuple{_BoolRange,_IntRange,_IntRange}
 
 
 @inline _to_range(x::T) where {T} = x:x
+@inline _to_range(::Colon) = false:true
 @inline _to_range(r::UnitRange{T}) where {T} = r
 
 
@@ -718,11 +719,6 @@ struct SELBTZRange
         s::_BoolRange, lb::_BitRange,
         e::_IntRange, f::_IntRange, ::Colon,
     ) = SELBTZRange(s, lb, e, f, _ALL_INT)
-
-    @inline SELBTZRange(
-        s::_BoolRange, ::Colon,
-        e::_IntRange, ::Colon, g::_IntRange,
-    ) = SELBTZRange(s, false:true, e, :, g)
 end
 
 

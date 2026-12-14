@@ -7,7 +7,6 @@ function check_se_two_sum_lemmas(
     value_map::Dict{SEAbstraction,Vector{T}},
 ) where {T}
 
-    ± = false:true
     p = precision(T)
     pos_zero = SEAbstraction(zero(T))
     neg_zero = SEAbstraction(-zero(T))
@@ -79,31 +78,31 @@ function check_se_two_sum_lemmas(
 
             checker("SE-TwoSum-S2-X", same_sign & ((ex == ey + (p-1)) | (ex == ey + (p-2)))) do lemma
                 add_case!(lemma, (sx, ex:ex+1), pos_zero)
-                add_case!(lemma, (sx, ex     ), ( ± , ey-(p-1):ex-p))
+                add_case!(lemma, (sx, ex     ), ( : , ey-(p-1):ex-p))
                 add_case!(lemma, (sx, ex+1   ), (~sy, ey-(p-1):ex-p))
                 add_case!(lemma, (sx, ex+1   ), ( sy, ey-(p-1):ey-1))
             end
             checker("SE-TwoSum-S2-Y", same_sign & ((ey == ex + (p-1)) | (ey == ex + (p-2)))) do lemma
                 add_case!(lemma, (sy, ey:ey+1), pos_zero)
-                add_case!(lemma, (sy, ey     ), ( ± , ex-(p-1):ey-p))
+                add_case!(lemma, (sy, ey     ), ( : , ex-(p-1):ey-p))
                 add_case!(lemma, (sy, ey+1   ), (~sx, ex-(p-1):ey-p))
                 add_case!(lemma, (sy, ey+1   ), ( sx, ex-(p-1):ex-1))
             end
 
             checker("SE-TwoSum-S3-X", same_sign & (ex > ey) & (ex < ey + (p-2))) do lemma
                 add_case!(lemma, (sx, ex:ex+1), pos_zero)
-                add_case!(lemma, (sx, ex     ), (±, ey-(p-1):ex-p    ))
-                add_case!(lemma, (sx, ex+1   ), (±, ey-(p-1):ex-(p-1)))
+                add_case!(lemma, (sx, ex     ), (:, ey-(p-1):ex-p    ))
+                add_case!(lemma, (sx, ex+1   ), (:, ey-(p-1):ex-(p-1)))
             end
             checker("SE-TwoSum-S3-Y", same_sign & (ey > ex) & (ey < ex + (p-2))) do lemma
                 add_case!(lemma, (sy, ey:ey+1), pos_zero)
-                add_case!(lemma, (sy, ey     ), (±, ex-(p-1):ey-p    ))
-                add_case!(lemma, (sy, ey+1   ), (±, ex-(p-1):ey-(p-1)))
+                add_case!(lemma, (sy, ey     ), (:, ex-(p-1):ey-p    ))
+                add_case!(lemma, (sy, ey+1   ), (:, ex-(p-1):ey-(p-1)))
             end
 
             checker("SE-TwoSum-S4", same_sign & (ex == ey)) do lemma
                 add_case!(lemma, (sx, ex+1), pos_zero)
-                add_case!(lemma, (sx, ex+1), (±, ex-(p-1)))
+                add_case!(lemma, (sx, ex+1), (:, ex-(p-1)))
             end
 
             ##################################################### LEMMA FAMILY D
@@ -136,27 +135,27 @@ function check_se_two_sum_lemmas(
 
             checker("SE-TwoSum-D3-X", diff_sign & (ex > ey + 1) & (ex < ey + p)) do lemma
                 add_case!(lemma, (sx, ex-1:ex), pos_zero)
-                add_case!(lemma, (sx, ex-1   ), (±, ey-(p-1):ex-(p+1)))
-                add_case!(lemma, (sx, ex     ), (±, ey-(p-1):ex-p    ))
+                add_case!(lemma, (sx, ex-1   ), (:, ey-(p-1):ex-(p+1)))
+                add_case!(lemma, (sx, ex     ), (:, ey-(p-1):ex-p    ))
             end
             checker("SE-TwoSum-D3-Y", diff_sign & (ey > ex + 1) & (ey < ex + p)) do lemma
                 add_case!(lemma, (sy, ey-1:ey), pos_zero)
-                add_case!(lemma, (sy, ey-1   ), (±, ex-(p-1):ey-(p+1)))
-                add_case!(lemma, (sy, ey     ), (±, ex-(p-1):ey-p    ))
+                add_case!(lemma, (sy, ey-1   ), (:, ex-(p-1):ey-(p+1)))
+                add_case!(lemma, (sy, ey     ), (:, ex-(p-1):ey-p    ))
             end
 
             checker("SE-TwoSum-D4-X", diff_sign & (ex == ey + 1)) do lemma
                 add_case!(lemma, (sx, ex-p:ex), pos_zero)
-                add_case!(lemma, (sx, ex     ), (±, ex-p))
+                add_case!(lemma, (sx, ex     ), (:, ex-p))
             end
             checker("SE-TwoSum-D4-Y", diff_sign & (ey == ex + 1)) do lemma
                 add_case!(lemma, (sy, ey-p:ey), pos_zero)
-                add_case!(lemma, (sy, ey     ), (±, ey-p))
+                add_case!(lemma, (sy, ey     ), (:, ey-p))
             end
 
             checker("SE-TwoSum-D5", diff_sign & (ex == ey)) do lemma
                 add_case!(lemma, pos_zero          , pos_zero)
-                add_case!(lemma, (±, ex-(p-1):ex-1), pos_zero)
+                add_case!(lemma, (:, ex-(p-1):ex-1), pos_zero)
             end
 
         end
@@ -182,7 +181,6 @@ function check_se_two_prod_lemmas(
     value_map::Dict{SEAbstraction,Vector{T}},
 ) where {T}
 
-    ± = false:true
     p = precision(T)
     pos_zero = SEAbstraction(zero(T))
     neg_zero = SEAbstraction(-zero(T))
@@ -220,8 +218,8 @@ function check_se_two_prod_lemmas(
 
             checker("SE-TwoProd-P", true) do lemma
                 add_case!(lemma, (sp, exy:exy+1), pos_zero)
-                add_case!(lemma, (sp, exy      ), (±, exy-(p+p-2):exy-p    ))
-                add_case!(lemma, (sp, exy+1    ), (±, exy-(p+p-2):exy-(p-1)))
+                add_case!(lemma, (sp, exy      ), (:, exy-(p+p-2):exy-p    ))
+                add_case!(lemma, (sp, exy+1    ), (:, exy-(p+p-2):exy-(p-1)))
             end
 
         end
