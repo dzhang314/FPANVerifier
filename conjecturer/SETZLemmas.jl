@@ -125,11 +125,11 @@ function check_setz_two_sum_lemmas(
 
             checker("SETZ-TwoSum-LDA-X", diff_sign & (ex > ey + 1) & (fx == fy)) do lemma
                 add_case!(lemma, (sx, ex-1, fx+1:ey), pos_zero)
-                add_case!(lemma, (sx, ex  , fx+1:ex), pos_zero)
+                add_case!(lemma, (sx, ex  , fx+1:⊤ ), pos_zero)
             end
             checker("SETZ-TwoSum-LDA-Y", diff_sign & (ey > ex + 1) & (fy == fx)) do lemma
                 add_case!(lemma, (sy, ey-1, fy+1:ex), pos_zero)
-                add_case!(lemma, (sy, ey  , fy+1:ey), pos_zero)
+                add_case!(lemma, (sy, ey  , fy+1:⊤ ), pos_zero)
             end
 
             checker("SETZ-TwoSum-LDB-X", diff_sign & (ex == ey + 1) & (fx < fy)) do lemma
@@ -140,45 +140,45 @@ function check_setz_two_sum_lemmas(
             end
 
             checker("SETZ-TwoSum-LDC0-X", diff_sign & (ex == ey) & (fx < fy) & (ey > fy + 1)) do lemma
-                add_case!(lemma, (:, fx:ex-1, fx), pos_zero)
+                add_case!(lemma, (:, ⊥:ex-1, fx), pos_zero)
             end
             checker("SETZ-TwoSum-LDC0-Y", diff_sign & (ey == ex) & (fy < fx) & (ex > fx + 1)) do lemma
-                add_case!(lemma, (:, fy:ey-1, fy), pos_zero)
+                add_case!(lemma, (:, ⊥:ey-1, fy), pos_zero)
             end
 
             checker("SETZ-TwoSum-LDC1-X", diff_sign & (ex == ey) & (fx < fy) & (ey == fy + 1)) do lemma
-                add_case!(lemma, (:, fx:ex-2, fx), pos_zero)
+                add_case!(lemma, (:, ⊥:ex-2, fx), pos_zero)
             end
             checker("SETZ-TwoSum-LDC1-Y", diff_sign & (ey == ex) & (fy < fx) & (ex == fx + 1)) do lemma
-                add_case!(lemma, (:, fy:ey-2, fy), pos_zero)
+                add_case!(lemma, (:, ⊥:ey-2, fy), pos_zero)
             end
 
             checker("SETZ-TwoSum-LDC2-X", diff_sign & (ex == ey) & (fx < fy) & (ey == fy)) do lemma
-                add_case!(lemma, (sx, fx:ex-1, fx), pos_zero)
+                add_case!(lemma, (sx, ⊥:ex-1, fx), pos_zero)
             end
             checker("SETZ-TwoSum-LDC2-Y", diff_sign & (ey == ex) & (fy < fx) & (ex == fx)) do lemma
-                add_case!(lemma, (sy, fy:ey-1, fy), pos_zero)
+                add_case!(lemma, (sy, ⊥:ey-1, fy), pos_zero)
             end
 
             checker("SETZ-TwoSum-LDAB-X", diff_sign & (ex == ey + 1) & (fx == fy)) do lemma
                 for es = fx+1:ex-1
-                    add_case!(lemma, (sx, es, fx+1:es), pos_zero)
+                    add_case!(lemma, (sx, es, fx+1:⊤), pos_zero)
                 end
                 add_case!(lemma, (sx, ex, fx+1:ex-2), pos_zero)
-                add_case!(lemma, (sx, ex,      ex  ), pos_zero)
+                add_case!(lemma, (sx, ex, ex       ), pos_zero)
             end
             checker("SETZ-TwoSum-LDAB-Y", diff_sign & (ey == ex + 1) & (fy == fx)) do lemma
                 for es = fy+1:ey-1
-                    add_case!(lemma, (sy, es, fy+1:es), pos_zero)
+                    add_case!(lemma, (sy, es, fy+1:⊤), pos_zero)
                 end
                 add_case!(lemma, (sy, ey, fy+1:ey-2), pos_zero)
-                add_case!(lemma, (sy, ey,      ey  ), pos_zero)
+                add_case!(lemma, (sy, ey, ey       ), pos_zero)
             end
 
             checker("SETZ-TwoSum-LDAC", diff_sign & (ex == ey) & (fx == fy)) do lemma
                 add_case!(lemma, pos_zero, pos_zero)
                 for es = fx+1:ex-1
-                    add_case!(lemma, (:, es, fx+1:es), pos_zero)
+                    add_case!(lemma, (:, es, fx+1:⊤), pos_zero)
                 end
             end
 
@@ -191,13 +191,13 @@ function check_setz_two_sum_lemmas(
 
             checker("SETZ-TwoSum-CSA0-X", same_sign & (ex > ey) & (fx > fy) & (ex == fy + (p-1)) & (fx < ey)) do lemma
                 add_case!(lemma, (sx, ex  , fy     ), pos_zero)
-                add_case!(lemma, (sx, ex+1, fy+2:ey), ( : , fy, fy))
-                add_case!(lemma, (sx, ex+1, ex+1   ), ( sy, fy, fy))
+                add_case!(lemma, (sx, ex+1, fy+2:ey), (: , fy, fy))
+                add_case!(lemma, (sx, ex+1, ex+1   ), (sy, fy, fy))
             end
             checker("SETZ-TwoSum-CSA0-Y", same_sign & (ey > ex) & (fy > fx) & (ey == fx + (p-1)) & (fy < ex)) do lemma
                 add_case!(lemma, (sy, ey  , fx     ), pos_zero)
-                add_case!(lemma, (sy, ey+1, fx+2:ex), ( : , fx, fx))
-                add_case!(lemma, (sy, ey+1, ey+1   ), ( sx, fx, fx))
+                add_case!(lemma, (sy, ey+1, fx+2:ex), (: , fx, fx))
+                add_case!(lemma, (sy, ey+1, ey+1   ), (sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-CSA1-X", same_sign & (ex > ey + 1) & (fx > fy) & (ex == fy + (p-1)) & (fx == ey)) do lemma
@@ -274,10 +274,10 @@ function check_setz_two_sum_lemmas(
             end
 
             checker("SETZ-TwoSum-T2-X", diff_sign & (ex == fx) & (fx == ey + 1) & (ey > fy)) do lemma
-                add_case!(lemma, (sx, fy:ex-2, fy), pos_zero)
+                add_case!(lemma, (sx, ⊥:ex-2, fy), pos_zero)
             end
             checker("SETZ-TwoSum-T2-Y", diff_sign & (ey == fy) & (fy == ex + 1) & (ex > fx)) do lemma
-                add_case!(lemma, (sy, fx:ey-2, fx), pos_zero)
+                add_case!(lemma, (sy, ⊥:ey-2, fx), pos_zero)
             end
 
             checker("SETZ-TwoSum-T3-X", diff_sign & (ex == fx) & (fx == ey + 1) & (ey == fy)) do lemma
@@ -288,38 +288,38 @@ function check_setz_two_sum_lemmas(
             end
 
             checker("SETZ-TwoSum-1-X", (same_sign | (ex > fx)) & (ex > fy + p) & (fx > ey + 1) & (ex < ey + (p+1))) do lemma
-                add_case!(lemma, (sx, ex, ex-(p-1):ey-1), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex, ex-(p-1):ey  ), ( sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex,          ey+1), (~sy, fy:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex, ⊥:ey-1), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex, ⊥:ey  ), ( sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex,   ey+1), (~sy, ⊥:ex-(p+1), fy))
             end
             checker("SETZ-TwoSum-1-Y", (same_sign | (ey > fy)) & (ey > fx + p) & (fy > ex + 1) & (ey < ex + (p+1))) do lemma
-                add_case!(lemma, (sy, ey, ey-(p-1):ex-1), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey, ey-(p-1):ex  ), ( sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey,          ex+1), (~sx, fx:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey, ⊥:ex-1), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey, ⊥:ex  ), ( sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey,   ex+1), (~sx, ⊥:ey-(p+1), fx))
             end
 
             checker("SETZ-TwoSum-1A-X", same_sign & (ex > fy + p) & (fx == ey + 1)) do lemma
-                add_case!(lemma, (sx, ex  , ex-(p-1):ey-1), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  , ex-(p-1):ey  ), ( sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  , ey+2    :ex-1), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex+1, ex+1         ), (~sy, fy:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  ,    ⊥:ey-1), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  ,    ⊥:ey  ), ( sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ey+2:ex-1), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex+1, ex+1     ), (~sy, ⊥:ex-(p+1), fy))
             end
             checker("SETZ-TwoSum-1A-Y", same_sign & (ey > fx + p) & (fy == ex + 1)) do lemma
-                add_case!(lemma, (sy, ey  , ey-(p-1):ex-1), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  , ey-(p-1):ex  ), ( sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  , ex+2    :ey-1), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey+1, ey+1         ), (~sx, fx:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  ,    ⊥:ex-1), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  ,    ⊥:ex  ), ( sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ex+2:ey-1), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey+1, ey+1     ), (~sx, ⊥:ey-(p+1), fx))
             end
 
             checker("SETZ-TwoSum-1B-X", diff_sign & (ex > fy + p) & (fx == ey + 1)) do lemma
-                add_case!(lemma, (sx, ex, ex-(p-1):ey-1), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex, ex-(p-1):ey  ), ( sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex, ey+2    :ex  ), (~sy, fy:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex,    ⊥:ey-1), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex,    ⊥:ey  ), ( sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex, ey+2:⊤   ), (~sy, ⊥:ex-(p+1), fy))
             end
             checker("SETZ-TwoSum-1B-Y", diff_sign & (ey > fx + p) & (fy == ex + 1)) do lemma
-                add_case!(lemma, (sy, ey, ey-(p-1):ex-1), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey, ey-(p-1):ex  ), ( sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey, ex+2    :ey  ), (~sx, fx:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey,    ⊥:ex-1), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey,    ⊥:ex  ), ( sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey, ex+2:⊤   ), (~sx, ⊥:ey-(p+1), fx))
             end
 
             checker("SETZ-TwoSum-1C-X", (same_sign | (ex > fx)) & (ex == fy + p) & (fx > ey + 1) & (ex < ey + p)) do lemma
@@ -334,14 +334,14 @@ function check_setz_two_sum_lemmas(
             end
 
             checker("SETZ-TwoSum-1D0-X", diff_sign & (ex == fx) & (ex > fy + (p+1)) & (ex < ey + (p+2))) do lemma
-                add_case!(lemma, (sx, ex-1, ex-p:ey-1), (~sy, fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex-1, ex-p:ey  ), ( sy, fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex-1,      ey+1), (~sy, fy:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex-1, ⊥:ey-1), (~sy, ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex-1, ⊥:ey  ), ( sy, ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex-1,   ey+1), (~sy, ⊥:ex-(p+2), fy))
             end
             checker("SETZ-TwoSum-1D0-Y", diff_sign & (ey == fy) & (ey > fx + (p+1)) & (ey < ex + (p+2))) do lemma
-                add_case!(lemma, (sy, ey-1, ey-p:ex-1), (~sx, fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey-1, ey-p:ex  ), ( sx, fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey-1,      ex+1), (~sx, fx:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey-1, ⊥:ex-1), (~sx, ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey-1, ⊥:ex  ), ( sx, ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey-1,   ex+1), (~sx, ⊥:ey-(p+2), fx))
             end
 
             checker("SETZ-TwoSum-1D1-X", diff_sign & (ex == fx) & (ex == fy + (p+1)) & (ex < ey + (p+1))) do lemma
@@ -371,76 +371,76 @@ function check_setz_two_sum_lemmas(
             checker("SETZ-TwoSum-1BC-X", diff_sign & (ex == fy + p) & (fx == ey + 1) & (ex > fx)) do lemma
                 add_case!(lemma, (sx, ex, ex-(p-2):ey-1), (~sy, fy, fy))
                 add_case!(lemma, (sx, ex, ex-(p-2):ey  ), ( sy, fy, fy))
-                add_case!(lemma, (sx, ex, ey+2    :ex  ), (~sy, fy, fy))
+                add_case!(lemma, (sx, ex, ey+2    :⊤   ), (~sy, fy, fy))
             end
             checker("SETZ-TwoSum-1BC-Y", diff_sign & (ey == fx + p) & (fy == ex + 1) & (ey > fy)) do lemma
                 add_case!(lemma, (sy, ey, ey-(p-2):ex-1), (~sx, fx, fx))
                 add_case!(lemma, (sy, ey, ey-(p-2):ex  ), ( sx, fx, fx))
-                add_case!(lemma, (sy, ey, ex+2    :ey  ), (~sx, fx, fx))
+                add_case!(lemma, (sy, ey, ex+2    :⊤   ), (~sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-2-X", same_sign & (ex > fy + p) & (fx < ey)) do lemma
-                add_case!(lemma, (sx, ex  , ex-(p-1):ex-1), ( : , fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey  ), ( : , fy:ex-p    , fy))
-                add_case!(lemma, (sx, ex+1, ex+1         ), ( sy, fy:ex-p    , fy))
-                add_case!(lemma, (sx, ex+1, ex+1         ), (~sy, fy:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ⊥:ex-1), ( : , ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex+1, ⊥:ey  ), ( : , ⊥:ex-p    , fy))
+                add_case!(lemma, (sx, ex+1, ex+1  ), ( sy, ⊥:ex-p    , fy))
+                add_case!(lemma, (sx, ex+1, ex+1  ), (~sy, ⊥:ex-(p+1), fy))
             end
             checker("SETZ-TwoSum-2-Y", same_sign & (ey > fx + p) & (fy < ex)) do lemma
-                add_case!(lemma, (sy, ey  , ey-(p-1):ey-1), ( : , fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex  ), ( : , fx:ey-p    , fx))
-                add_case!(lemma, (sy, ey+1, ey+1         ), ( sx, fx:ey-p    , fx))
-                add_case!(lemma, (sy, ey+1, ey+1         ), (~sx, fx:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ⊥:ey-1), ( : , ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey+1, ⊥:ex  ), ( : , ⊥:ey-p    , fx))
+                add_case!(lemma, (sy, ey+1, ey+1  ), ( sx, ⊥:ey-p    , fx))
+                add_case!(lemma, (sy, ey+1, ey+1  ), (~sx, ⊥:ey-(p+1), fx))
             end
 
             checker("SETZ-TwoSum-2A-X", same_sign & (ex > fy + p) & (fx == ey)) do lemma
-                add_case!(lemma, (sx, ex  , ex-(p-1):ey-1), ( : , fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  ,          ey  ), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  , ey+1    :ex-1), ( sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey-1), ( sy, fy:ex-p    , fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey  ), (~sy, fy:ex-p    , fy))
-                add_case!(lemma, (sx, ex+1, ex+1         ), ( sy, fy:ex-p    , fy))
+                add_case!(lemma, (sx, ex  ,    ⊥:ey-1), ( : , ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  ,      ey  ), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ey+1:ex-1), ( sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex+1,    ⊥:ey-1), ( sy, ⊥:ex-p    , fy))
+                add_case!(lemma, (sx, ex+1,    ⊥:ey  ), (~sy, ⊥:ex-p    , fy))
+                add_case!(lemma, (sx, ex+1, ex+1     ), ( sy, ⊥:ex-p    , fy))
             end
             checker("SETZ-TwoSum-2A-Y", same_sign & (ey > fx + p) & (fy == ex)) do lemma
-                add_case!(lemma, (sy, ey  , ey-(p-1):ex-1), ( : , fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  ,          ex  ), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  , ex+1    :ey-1), ( sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex-1), ( sx, fx:ey-p    , fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex  ), (~sx, fx:ey-p    , fx))
-                add_case!(lemma, (sy, ey+1, ey+1         ), ( sx, fx:ey-p    , fx))
+                add_case!(lemma, (sy, ey  ,    ⊥:ex-1), ( : , ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  ,      ex  ), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ex+1:ey-1), ( sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey+1,    ⊥:ex-1), ( sx, ⊥:ey-p    , fx))
+                add_case!(lemma, (sy, ey+1,    ⊥:ex  ), (~sx, ⊥:ey-p    , fx))
+                add_case!(lemma, (sy, ey+1, ey+1     ), ( sx, ⊥:ey-p    , fx))
             end
 
             checker("SETZ-TwoSum-2B0-X", same_sign & (ex == fy + p) & (fx < ey) & (ex > ey + 1)) do lemma
                 add_case!(lemma, (sx, ex  , ex-(p-2):ex-1), (:, fy, fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey  ), (:, fy, fy))
+                add_case!(lemma, (sx, ex+1,        ⊥:ey  ), (:, fy, fy))
                 add_case!(lemma, (sx, ex+1, ex+1         ), (:, fy, fy))
             end
             checker("SETZ-TwoSum-2B0-Y", same_sign & (ey == fx + p) & (fy < ex) & (ey > ex + 1)) do lemma
                 add_case!(lemma, (sy, ey  , ey-(p-2):ey-1), (:, fx, fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex  ), (:, fx, fx))
+                add_case!(lemma, (sy, ey+1,        ⊥:ex  ), (:, fx, fx))
                 add_case!(lemma, (sy, ey+1, ey+1         ), (:, fx, fx))
             end
 
             checker("SETZ-TwoSum-2B1-X", same_sign & (ex == fy + p) & (fx + 1 < ey) & (ex == ey + 1)) do lemma
                 add_case!(lemma, (sx, ex  , ex-(p-2):ex-2), (:, fy, fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey  ), (:, fy, fy))
+                add_case!(lemma, (sx, ex+1,        ⊥:ey  ), (:, fy, fy))
                 add_case!(lemma, (sx, ex+1, ex+1         ), (:, fy, fy))
             end
             checker("SETZ-TwoSum-2B1-Y", same_sign & (ey == fx + p) & (fy + 1 < ex) & (ey == ex + 1)) do lemma
                 add_case!(lemma, (sy, ey  , ey-(p-2):ey-2), (:, fx, fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex  ), (:, fx, fx))
+                add_case!(lemma, (sy, ey+1,        ⊥:ex  ), (:, fx, fx))
                 add_case!(lemma, (sy, ey+1, ey+1         ), (:, fx, fx))
             end
 
             checker("SETZ-TwoSum-2B2-X", same_sign & (ex == fy + p) & (fx + 1 == ey) & (ex == ey + 1)) do lemma
                 add_case!(lemma, (sx, ex  , ex-(p-2):ex-3), (: , fy, fy))
                 add_case!(lemma, (sx, ex  ,          ex-2), (sy, fy, fy))
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey  ), (: , fy, fy))
+                add_case!(lemma, (sx, ex+1,        ⊥:ey  ), (: , fy, fy))
                 add_case!(lemma, (sx, ex+1, ex+1         ), (: , fy, fy))
             end
             checker("SETZ-TwoSum-2B2-Y", same_sign & (ey == fx + p) & (fy + 1 == ex) & (ey == ex + 1)) do lemma
                 add_case!(lemma, (sy, ey  , ey-(p-2):ey-3), (: , fx, fx))
                 add_case!(lemma, (sy, ey  ,          ey-2), (sx, fx, fx))
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex  ), (: , fx, fx))
+                add_case!(lemma, (sy, ey+1,        ⊥:ex  ), (: , fx, fx))
                 add_case!(lemma, (sy, ey+1, ey+1         ), (: , fx, fx))
             end
 
@@ -458,99 +458,99 @@ function check_setz_two_sum_lemmas(
             end
 
             checker("SETZ-TwoSum-2AB1-X", same_sign & (ex == fy + p) & (fx == ey) & (ex == ey + 1)) do lemma
-                add_case!(lemma, (sx, ex+1, ex-(p-2):ey-1), ( : , fy, fy))
-                add_case!(lemma, (sx, ex+1,          ey  ), (~sy, fy, fy))
-                add_case!(lemma, (sx, ex+1, ex+1         ), ( sy, fy, fy))
+                add_case!(lemma, (sx, ex+1, ⊥:ey-1), ( : , fy, fy))
+                add_case!(lemma, (sx, ex+1,   ey  ), (~sy, fy, fy))
+                add_case!(lemma, (sx, ex+1, ex+1  ), ( sy, fy, fy))
             end
             checker("SETZ-TwoSum-2AB1-Y", same_sign & (ey == fx + p) & (fy == ex) & (ey == ex + 1)) do lemma
-                add_case!(lemma, (sy, ey+1, ey-(p-2):ex-1), ( : , fx, fx))
-                add_case!(lemma, (sy, ey+1,          ex  ), (~sx, fx, fx))
-                add_case!(lemma, (sy, ey+1, ey+1         ), ( sx, fx, fx))
+                add_case!(lemma, (sy, ey+1, ⊥:ex-1), ( : , fx, fx))
+                add_case!(lemma, (sy, ey+1,   ex  ), (~sx, fx, fx))
+                add_case!(lemma, (sy, ey+1, ey+1  ), ( sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-3-X", diff_sign & (ex > fy + (p+1)) & (fx < ey)) do lemma
-                add_case!(lemma, (sx, ex-1, ex-p    :ey  ), ( : , fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex  , ex-(p-1):ex-1), ( : , fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  ,          ex  ), ( sy, fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex  ,          ex  ), (~sy, fy:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex-1, ⊥:ey  ), ( : , ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex  , ⊥:ex-1), ( : , ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ex    ), ( sy, ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex  , ex    ), (~sy, ⊥:ex-(p+1), fy))
             end
             checker("SETZ-TwoSum-3-Y", diff_sign & (ey > fx + (p+1)) & (fy < ex)) do lemma
-                add_case!(lemma, (sy, ey-1, ey-p    :ex  ), ( : , fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey  , ey-(p-1):ey-1), ( : , fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  ,          ey  ), ( sx, fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey  ,          ey  ), (~sx, fx:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey-1, ⊥:ex  ), ( : , ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey  , ⊥:ey-1), ( : , ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ey    ), ( sx, ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey  , ey    ), (~sx, ⊥:ey-(p+1), fx))
             end
 
             checker("SETZ-TwoSum-3A-X", diff_sign & (ex > fy + (p+1)) & (fx == ey)) do lemma
-                add_case!(lemma, (sx, ex-1, ex-p    :ey-1), ( : , fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex-1,          ey  ), (~sy, fy:ex-(p+2), fy))
-                add_case!(lemma, (sx, ex  , ex-(p-1):ey-1), ( : , fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  ,          ey  ), (~sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  , ey+1    :ex-1), ( sy, fy:ex-(p+1), fy))
-                add_case!(lemma, (sx, ex  ,          ex  ), ( sy, fy:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex-1,    ⊥:ey-1), ( : , ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex-1,      ey  ), (~sy, ⊥:ex-(p+2), fy))
+                add_case!(lemma, (sx, ex  ,    ⊥:ey-1), ( : , ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  ,      ey  ), (~sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ey+1:ex-1), ( sy, ⊥:ex-(p+1), fy))
+                add_case!(lemma, (sx, ex  , ex       ), ( sy, ⊥:ex-(p+2), fy))
             end
             checker("SETZ-TwoSum-3A-Y", diff_sign & (ey > fx + (p+1)) & (fy == ex)) do lemma
-                add_case!(lemma, (sy, ey-1, ey-p    :ex-1), ( : , fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey-1,          ex  ), (~sx, fx:ey-(p+2), fx))
-                add_case!(lemma, (sy, ey  , ey-(p-1):ex-1), ( : , fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  ,          ex  ), (~sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  , ex+1    :ey-1), ( sx, fx:ey-(p+1), fx))
-                add_case!(lemma, (sy, ey  ,          ey  ), ( sx, fx:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey-1,    ⊥:ex-1), ( : , ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey-1,      ex  ), (~sx, ⊥:ey-(p+2), fx))
+                add_case!(lemma, (sy, ey  ,    ⊥:ex-1), ( : , ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  ,      ex  ), (~sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ex+1:ey-1), ( sx, ⊥:ey-(p+1), fx))
+                add_case!(lemma, (sy, ey  , ey       ), ( sx, ⊥:ey-(p+2), fx))
             end
 
             checker("SETZ-TwoSum-3B-X", diff_sign & (ex == fy + (p+1)) & (fx < ey)) do lemma
                 add_case!(lemma, (sx, ex-1, ex-(p-1):ey), (:, fy, fy))
-                add_case!(lemma, (sx, ex  , ex-(p-1):ex), (:, fy, fy))
+                add_case!(lemma, (sx, ex  ,         :  ), (:, fy, fy))
             end
             checker("SETZ-TwoSum-3B-Y", diff_sign & (ey == fx + (p+1)) & (fy < ex)) do lemma
                 add_case!(lemma, (sy, ey-1, ey-(p-1):ex), (:, fx, fx))
-                add_case!(lemma, (sy, ey  , ey-(p-1):ey), (:, fx, fx))
+                add_case!(lemma, (sy, ey  ,         :  ), (:, fx, fx))
             end
 
             checker("SETZ-TwoSum-3C0-X", diff_sign & (ex == fy + p) & (fx < ey) & (ex > ey + 1)) do lemma
                 add_case!(lemma, (sx, ex-1, fy           ), pos_zero)
                 add_case!(lemma, (sx, ex  , ex-(p-2):ex-1), ( : , fy, fy))
-                add_case!(lemma, (sx, ex  ,          ex  ), (~sy, fy, fy))
+                add_case!(lemma, (sx, ex  , ex           ), (~sy, fy, fy))
             end
             checker("SETZ-TwoSum-3C0-Y", diff_sign & (ey == fx + p) & (fy < ex) & (ey > ex + 1)) do lemma
                 add_case!(lemma, (sy, ey-1, fx           ), pos_zero)
                 add_case!(lemma, (sy, ey  , ey-(p-2):ey-1), ( : , fx, fx))
-                add_case!(lemma, (sy, ey  ,          ey  ), (~sx, fx, fx))
+                add_case!(lemma, (sy, ey  , ey           ), (~sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-3C1-X", diff_sign & (ex == fy + p) & (fx + 1 < ey) & (ex == ey + 1)) do lemma
-                add_case!(lemma, (sx, fx:ex-1, fy           ), pos_zero)
-                add_case!(lemma, (sx, ex     , ex-(p-2):ex-2), ( : , fy, fy))
-                add_case!(lemma, (sx, ex     ,          ex  ), (~sy, fy, fy))
+                add_case!(lemma, (sx, fx:⊤, fy           ), pos_zero)
+                add_case!(lemma, (sx, ex  , ex-(p-2):ex-2), ( : , fy, fy))
+                add_case!(lemma, (sx, ex  , ex           ), (~sy, fy, fy))
             end
             checker("SETZ-TwoSum-3C1-Y", diff_sign & (ey == fx + p) & (fy + 1 < ex) & (ey == ex + 1)) do lemma
-                add_case!(lemma, (sy, fy:ey-1, fx           ), pos_zero)
-                add_case!(lemma, (sy, ey     , ey-(p-2):ey-2), ( : , fx, fx))
-                add_case!(lemma, (sy, ey     ,          ey  ), (~sx, fx, fx))
+                add_case!(lemma, (sy, fy:⊤, fx           ), pos_zero)
+                add_case!(lemma, (sy, ey  , ey-(p-2):ey-2), ( : , fx, fx))
+                add_case!(lemma, (sy, ey  , ey           ), (~sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-3C2-X", diff_sign & (ex == fy + p) & (fx + 1 == ey) & (ex == ey + 1)) do lemma
-                add_case!(lemma, (sx, fx:ex-1, fy           ), pos_zero)
-                add_case!(lemma, (sx, ex     , ex-(p-2):ex-3), ( : , fy, fy))
-                add_case!(lemma, (sx, ex     ,          ex-2), ( sy, fy, fy))
-                add_case!(lemma, (sx, ex     ,          ex  ), (~sy, fy, fy))
+                add_case!(lemma, (sx, fx:⊤, fy           ), pos_zero)
+                add_case!(lemma, (sx, ex  , ex-(p-2):ex-3), ( : , fy, fy))
+                add_case!(lemma, (sx, ex  ,          ex-2), ( sy, fy, fy))
+                add_case!(lemma, (sx, ex  , ex           ), (~sy, fy, fy))
             end
             checker("SETZ-TwoSum-3C2-Y", diff_sign & (ey == fx + p) & (fy + 1 == ex) & (ey == ex + 1)) do lemma
-                add_case!(lemma, (sy, fy:ey-1, fx           ), pos_zero)
-                add_case!(lemma, (sy, ey     , ey-(p-2):ey-3), ( : , fx, fx))
-                add_case!(lemma, (sy, ey     ,          ey-2), ( sx, fx, fx))
-                add_case!(lemma, (sy, ey     ,          ey  ), (~sx, fx, fx))
+                add_case!(lemma, (sy, fy:⊤, fx           ), pos_zero)
+                add_case!(lemma, (sy, ey  , ey-(p-2):ey-3), ( : , fx, fx))
+                add_case!(lemma, (sy, ey  ,          ey-2), ( sx, fx, fx))
+                add_case!(lemma, (sy, ey  , ey           ), (~sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-3AB-X", diff_sign & (ex == fy + (p+1)) & (fx == ey)) do lemma
                 add_case!(lemma, (sx, ex-1:ex, ex-(p-1):ey-1), ( sy, fy, fy))
                 add_case!(lemma, (sx, ex-1:ex, ex-(p-1):ey  ), (~sy, fy, fy))
-                add_case!(lemma, (sx, ex     , ey+1    :ex  ), ( sy, fy, fy))
+                add_case!(lemma, (sx, ex     , ey+1    :⊤   ), ( sy, fy, fy))
             end
             checker("SETZ-TwoSum-3AB-Y", diff_sign & (ey == fx + (p+1)) & (fy == ex)) do lemma
                 add_case!(lemma, (sy, ey-1:ey, ey-(p-1):ex-1), ( sx, fx, fx))
                 add_case!(lemma, (sy, ey-1:ey, ey-(p-1):ex  ), (~sx, fx, fx))
-                add_case!(lemma, (sy, ey     , ex+1    :ey  ), ( sx, fx, fx))
+                add_case!(lemma, (sy, ey     , ex+1    :⊤   ), ( sx, fx, fx))
             end
 
             checker("SETZ-TwoSum-3AC-X", diff_sign & (ex == fy + p) & (fx == ey) & (ex > ey + 1)) do lemma
@@ -626,19 +626,19 @@ function check_setz_two_prod_lemmas(
             checker("SETZ-TwoProd-1A", (ex > fx + 2) & (ey > fy + 2) & (exy == fxy + (p-1)); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy        ), pos_zero)
                 add_case!(lemma, (sp, exy+1, fxy+2:exy  ), (: , fxy, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (sp, fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), (sp, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-1A1", ((ex == fx + 1) | (ey == fy + 1)) & (exy == fxy + (p-1)); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy        ), pos_zero)
                 add_case!(lemma, (sp, exy+1, fxy+2:exy-1), (: , fxy, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (sp, fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), (sp, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-1A2", (ex > fx + 1) & (ey > fy + 1) & ((ex == fx + 2) | (ey == fy + 2)) & (exy == fxy + (p-1)); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy        ), pos_zero)
                 add_case!(lemma, (sp, exy+1, fxy+2:exy-2), (: , fxy, fxy))
-                add_case!(lemma, (sp, exy+1, exy-1:exy+1), (sp, fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy-1:⊤    ), (sp, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-1B0", (ex == fx) | (ey == fy)) do lemma
@@ -650,38 +650,37 @@ function check_setz_two_prod_lemmas(
             end
 
             checker("SETZ-TwoProd-2", (ex > fx + 2) & (ey > fy + 2) & (exy > fxy + p); exact=false) do lemma
-                add_case!(lemma, (sp, exy  , exy-(p-1):exy-1), ( : , fxy:exy-(p+1), fxy))
-                add_case!(lemma, (sp, exy+1, exy-(p-2):exy  ), ( : , fxy:exy-p    , fxy))
-                add_case!(lemma, (sp, exy+1,           exy+1), ( sp, fxy:exy-p    , fxy))
-                add_case!(lemma, (sp, exy+1,           exy+1), (~sp, fxy:exy-(p+1), fxy))
+                add_case!(lemma, (sp, exy  , ⊥:exy-1), ( : , ⊥:exy-(p+1), fxy))
+                add_case!(lemma, (sp, exy+1, ⊥:exy  ), ( : , ⊥:exy-p    , fxy))
+                add_case!(lemma, (sp, exy+1, exy+1  ), ( sp, ⊥:exy-p    , fxy))
+                add_case!(lemma, (sp, exy+1, exy+1  ), (~sp, ⊥:exy-(p+1), fxy))
             end
 
             checker("SETZ-TwoProd-2A", (ex > fx + 2) & (ey > fy + 2) & (exy == fxy + p); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy+2:exy-1), (:, fxy, fxy))
-                add_case!(lemma, (sp, exy+1, fxy+2:exy  ), (:, fxy, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (:, fxy, fxy))
+                add_case!(lemma, (sp, exy+1,      :     ), (:, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-2A1", ((ex == fx + 1) | (ey == fy + 1)) & (exy == fxy + p); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy+2:exy-2), (:, fxy, fxy))
-                add_case!(lemma, (sp, exy+1, fxy+2:exy-1), (:, fxy, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (:, fxy, fxy))
+                add_case!(lemma, (sp, exy+1,     ⊥:exy-1), (:, fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), (:, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-2A2", (ex > fx + 1) & (ey > fy + 1) & ((ex == fx + 2) | (ey == fy + 2)) & (exy == fxy + p); exact=false) do lemma
                 add_case!(lemma, (sp, exy  , fxy+2:exy-1), ( : , fxy, fxy))
-                add_case!(lemma, (sp, exy+1, fxy+2:exy-2), ( : , fxy, fxy))
-                add_case!(lemma, (sp, exy+1, exy-1:exy+1), ( sp, fxy, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (~sp, fxy, fxy))
+                add_case!(lemma, (sp, exy+1,     ⊥:exy-2), ( : , fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy-1:⊤    ), ( sp, fxy, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), (~sp, fxy, fxy))
             end
 
             checker("SETZ-TwoProd-2B", ((ex == fx + 2) | (ey == fy + 2)) & (exy == fxy + (p+1)); exact=false) do lemma
-                add_case!(lemma, (sp, exy  , fxy+2:exy-1), ( : , fxy      , fxy))
-                add_case!(lemma, (sp, exy+1, fxy+3:exy-2), ( : , fxy:fxy+1, fxy))
-                add_case!(lemma, (sp, exy+1, exy-1:exy  ), ( sp, fxy      , fxy))
-                add_case!(lemma, (sp, exy+1, exy-1:exy  ), (~sp, fxy+1    , fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), ( sp, fxy:fxy+1, fxy))
-                add_case!(lemma, (sp, exy+1,       exy+1), (~sp, fxy      , fxy))
+                add_case!(lemma, (sp, exy  ,     ⊥:exy-1), ( : , fxy    , fxy))
+                add_case!(lemma, (sp, exy+1,     ⊥:exy-2), ( : , ⊥:fxy+1, fxy))
+                add_case!(lemma, (sp, exy+1, exy-1:exy  ), ( sp, fxy    , fxy))
+                add_case!(lemma, (sp, exy+1, exy-1:exy  ), (~sp,   fxy+1, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), ( sp, ⊥:fxy+1, fxy))
+                add_case!(lemma, (sp, exy+1, exy+1      ), (~sp, fxy    , fxy))
             end
 
         end

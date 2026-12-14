@@ -115,12 +115,6 @@ struct TwoProdAbstraction{A<:FloatAbstraction} <: EFTAbstraction{A}
 end
 
 
-@inline Base.isless(a::TwoSumAbstraction{A}, b::TwoSumAbstraction{A}) where
-{A<:FloatAbstraction} = isless((a.x, a.y, a.s, a.e), (b.x, b.y, b.s, b.e))
-@inline Base.isless(a::TwoProdAbstraction{A}, b::TwoProdAbstraction{A}) where
-{A<:FloatAbstraction} = isless((a.x, a.y, a.p, a.e), (b.x, b.y, b.p, b.e))
-
-
 struct SEAbstraction <: FloatAbstraction
     data::UInt32
 end
@@ -149,6 +143,12 @@ end
     isless(a.data, b.data)
 @inline Base.isless(a::SELTZOAbstraction, b::SELTZOAbstraction) =
     isless(a.data, b.data)
+
+
+@inline Base.isless(a::TwoSumAbstraction{A}, b::TwoSumAbstraction{A}) where
+{A<:FloatAbstraction} = isless((a.x, a.y, a.s, a.e), (b.x, b.y, b.s, b.e))
+@inline Base.isless(a::TwoProdAbstraction{A}, b::TwoProdAbstraction{A}) where
+{A<:FloatAbstraction} = isless((a.x, a.y, a.p, a.e), (b.x, b.y, b.p, b.e))
 
 
 ####################################################### ABSTRACTION CONSTRUCTORS
@@ -513,7 +513,7 @@ end
 ################################################################# LEMMA CHECKING
 
 
-export LemmaChecker, add_case!, SELBTZRange, SELTZORange
+export LemmaChecker, add_case!
 
 
 struct LemmaChecker{A<:FloatAbstraction,E<:EFTAbstraction{A},T<:_AnyFloat}
@@ -594,26 +594,17 @@ function add_case!(
 end
 
 
+###################################################################### SE RANGES
+
+
 const _BoolRange = Union{Bool,Colon}
-const _BitRange = Union{Int,_BoolRange}
 const _IntRange = Union{Int,UnitRange{Int}}
 const _SERange = Tuple{_BoolRange,_IntRange}
-const _SETZRange = Tuple{_BoolRange,_IntRange,_IntRange}
 
 
 @inline _to_range(x::T) where {T} = x:x
 @inline _to_range(::Colon) = false:true
 @inline _to_range(r::UnitRange{T}) where {T} = r
-
-
-@inline _to_bit_range(b::_BoolRange) = _to_range(b)
-
-@inline function _to_bit_range(b::Int)
-    if !(iszero(b) | isone(b))
-        throw(DomainError(b, "Bit must be 0 or 1."))
-    end
-    return _to_range(isone(b))
-end
 
 
 function add_case!(
@@ -651,6 +642,62 @@ function add_case!(
 end
 
 
+#################################################################### SETZ RANGES
+
+
+export ⊥, ⊤
+
+
+struct UpperBoundedRange
+    hi::Int
+end
+
+
+struct LowerBoundedRange
+    lo::Int
+end
+
+
+const _OpenRange = Union{Colon,UpperBoundedRange,LowerBoundedRange}
+
+
+@inline _bound_range(::Colon, lo::Int, hi::Int) = lo:hi
+@inline _bound_range(r::UpperBoundedRange, lo::Int, hi::Int) = lo:min(hi, r.hi)
+@inline _bound_range(r::LowerBoundedRange, lo::Int, hi::Int) = max(lo, r.lo):hi
+
+
+struct _Bottom end
+struct _Top end
+
+
+const ⊥ = _Bottom()
+const ⊤ = _Top()
+
+
+@inline Base.:(:)(::_Bottom, hi::Int) = UpperBoundedRange(hi)
+@inline Base.:(:)(lo::Int, ::_Top) = LowerBoundedRange(lo)
+
+
+const _SETZRange = Union{
+    Tuple{_BoolRange,_IntRange,_IntRange},
+    Tuple{_BoolRange,_IntRange,_OpenRange},
+    Tuple{_BoolRange,_OpenRange,_IntRange},
+}
+
+
+@inline _setz_e_range(e::_IntRange, ::_IntRange, ::Int) = _to_range(e)
+@inline _setz_e_range(e::_IntRange, ::_OpenRange, ::Int) = _to_range(e)
+@inline _setz_e_range(e::_OpenRange, f::_IntRange, p::Int) =
+    _bound_range(e, first(f), last(f) + (p - 1))
+
+
+@inline _setz_f_range(::_IntRange, f::_IntRange, ::Int, ::Int) = _to_range(f)
+@inline _setz_f_range(::_OpenRange, f::_IntRange, er::Int, p::Int) =
+    intersect(_to_range(f), (er-(p-1)):er)
+@inline _setz_f_range(::_IntRange, f::_OpenRange, er::Int, p::Int) =
+    _bound_range(f, er - (p - 1), er)
+
+
 function add_case!(
     lemma::_LemmaOutputs{SETZAbstraction,T},
     (sr_range, er_range, fr_range)::_SETZRange,
@@ -658,8 +705,8 @@ function add_case!(
 ) where {T<:_AnyFloat}
     p = precision(T)
     for sr in _to_range(sr_range)
-        for er in _to_range(er_range)
-            for fr in _to_range(fr_range)
+        for er in _setz_e_range(er_range, fr_range, p)
+            for fr in _setz_f_range(er_range, fr_range, er, p)
                 r = SETZAbstraction(sr, er, (p - 1) - (er - fr))
                 push!(lemma.claimed_outputs, (r, e))
             end
@@ -676,11 +723,11 @@ function add_case!(
 ) where {T<:_AnyFloat}
     p = precision(T)
     for sr in _to_range(sr_range)
-        for er in _to_range(er_range)
-            for fr in _to_range(fr_range)
+        for er in _setz_e_range(er_range, fr_range, p)
+            for fr in _setz_f_range(er_range, fr_range, er, p)
                 for se in _to_range(se_range)
-                    for ee in _to_range(ee_range)
-                        for fe in _to_range(fe_range)
+                    for ee in _setz_e_range(ee_range, fe_range, p)
+                        for fe in _setz_f_range(ee_range, fe_range, ee, p)
                             r = SETZAbstraction(sr, er, (p - 1) - (er - fr))
                             e = SETZAbstraction(se, ee, (p - 1) - (ee - fe))
                             push!(lemma.claimed_outputs, (r, e))
@@ -694,7 +741,24 @@ function add_case!(
 end
 
 
+################################################################## SELBTZ RANGES
+
+
+export SELBTZRange
+
+
 const _ALL_INT = typemin(Int):typemax(Int)
+const _BitRange = Union{Int,_BoolRange}
+
+
+@inline _to_bit_range(b::_BoolRange) = _to_range(b)
+
+@inline function _to_bit_range(b::Int)
+    if !(iszero(b) | isone(b))
+        throw(DomainError(b, "Bit must be 0 or 1."))
+    end
+    return _to_range(isone(b))
+end
 
 
 struct SELBTZRange
@@ -809,6 +873,12 @@ function add_case!(
     end
     return lemma
 end
+
+
+################################################################## SELTZO RANGES
+
+
+export SELTZORange
 
 
 struct SELTZORange
