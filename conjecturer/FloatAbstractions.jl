@@ -790,7 +790,7 @@ struct SELBTZRange
         if _is_unbounded(e) & _is_unbounded(f) & _is_unbounded(g)
             throw(ArgumentError("At least one of e, f, g must be bounded."))
         end
-        return new(_to_range(s), _to_bit_range(lb), er, fr, gr)
+        return new(_to_range(s), _to_bit_range(lb), e, f, g)
     end
 end
 
