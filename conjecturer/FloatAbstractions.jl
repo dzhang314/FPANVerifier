@@ -658,7 +658,8 @@ struct LowerBoundedRange
 end
 
 
-const _OpenRange = Union{Colon,UpperBoundedRange,LowerBoundedRange}
+const _OneSidedRange = Union{UpperBoundedRange,LowerBoundedRange}
+const _UnboundedRange = Union{Colon,_OneSidedRange}
 
 
 @inline _bound_range(::Colon, lo::Int, hi::Int) = lo:hi
@@ -680,21 +681,21 @@ const ⊤ = _Top()
 
 const _SETZRange = Union{
     Tuple{_BoolRange,_IntRange,_IntRange},
-    Tuple{_BoolRange,_IntRange,_OpenRange},
-    Tuple{_BoolRange,_OpenRange,_IntRange},
+    Tuple{_BoolRange,_IntRange,_UnboundedRange},
+    Tuple{_BoolRange,_UnboundedRange,_IntRange},
 }
 
 
 @inline _setz_e_range(e::_IntRange, ::_IntRange, ::Int) = _to_range(e)
-@inline _setz_e_range(e::_IntRange, ::_OpenRange, ::Int) = _to_range(e)
-@inline _setz_e_range(e::_OpenRange, f::_IntRange, p::Int) =
+@inline _setz_e_range(e::_IntRange, ::_UnboundedRange, ::Int) = _to_range(e)
+@inline _setz_e_range(e::_UnboundedRange, f::_IntRange, p::Int) =
     _bound_range(e, first(f), last(f) + (p - 1))
 
 
 @inline _setz_f_range(::_IntRange, f::_IntRange, ::Int, ::Int) = _to_range(f)
-@inline _setz_f_range(::_OpenRange, f::_IntRange, er::Int, p::Int) =
+@inline _setz_f_range(::_UnboundedRange, f::_IntRange, er::Int, p::Int) =
     intersect(_to_range(f), (er-(p-1)):er)
-@inline _setz_f_range(::_IntRange, f::_OpenRange, er::Int, p::Int) =
+@inline _setz_f_range(::_IntRange, f::_UnboundedRange, er::Int, p::Int) =
     _bound_range(f, er - (p - 1), er)
 
 
@@ -747,8 +748,16 @@ end
 export SELBTZRange
 
 
-const _ALL_INT = typemin(Int):typemax(Int)
 const _BitRange = Union{Int,_BoolRange}
+
+
+@inline _to_int_range(r::_IntRange) = _to_range(r)
+@inline _to_int_range(r::_UnboundedRange) =
+    _bound_range(r, typemin(Int), typemax(Int))
+
+
+@inline _is_unbounded(r::UnitRange{Int}) =
+    (first(r) == typemin(Int)) | (last(r) == typemax(Int))
 
 
 @inline _to_bit_range(b::_BoolRange) = _to_range(b)
@@ -768,30 +777,45 @@ struct SELBTZRange
     f_range::UnitRange{Int}
     g_range::UnitRange{Int}
 
-    @inline SELBTZRange(
-        s::_BoolRange, lb::_BitRange,
-        e::_IntRange, f::_IntRange, g::_IntRange,
-    ) = new(_to_range(s), _to_bit_range(lb),
-        _to_range(e), _to_range(f), _to_range(g))
+    @inline function SELBTZRange(
+        s::_BoolRange,
+        lb::_BitRange,
+        e::Union{_IntRange,_UnboundedRange},
+        f::Union{_IntRange,_UnboundedRange},
+        g::Union{_IntRange,_UnboundedRange},
+    )
+        e = _to_int_range(e)
+        f = _to_int_range(f)
+        g = _to_int_range(g)
+        if _is_unbounded(e) & _is_unbounded(f) & _is_unbounded(g)
+            throw(ArgumentError("At least one of e, f, g must be bounded."))
+        end
+        return new(_to_range(s), _to_bit_range(lb), er, fr, gr)
+    end
+end
 
-    @inline SELBTZRange(
-        s::_BoolRange, lb::_BitRange,
-        e::_IntRange, ::Colon, g::_IntRange,
-    ) = SELBTZRange(s, lb, e, _ALL_INT, g)
 
-    @inline SELBTZRange(
-        s::_BoolRange, lb::_BitRange,
-        e::_IntRange, f::_IntRange, ::Colon,
-    ) = SELBTZRange(s, lb, e, f, _ALL_INT)
+@inline _is_unbounded(r::SELBTZRange) = _is_unbounded(r.e_range) |
+    _is_unbounded(r.f_range) | _is_unbounded(r.g_range)
+
+
+@inline function _e_range(r::SELBTZRange, p::Int)
+    if !_is_unbounded(r.e_range)
+        return r.e_range
+    elseif !_is_unbounded(r.g_range)
+        return intersect(r.e_range, first(r.g_range):(last(r.g_range)+(p-1)))
+    else
+        return intersect(r.e_range, (first(r.f_range)+2):(last(r.f_range)+p))
+    end
 end
 
 
 @inline _g_range(r::SELBTZRange, e::Int, p::Int) =
-    (r.g_range === _ALL_INT) ? ((e-(p-1)):e) : r.g_range
+    _is_unbounded(r) ? intersect(r.g_range, (e-(p-1)):e) : r.g_range
 
 
 @inline function _f_range(r::SELBTZRange, lb::Bool, e::Int, g::Int, p::Int)
-    if (r.f_range !== _ALL_INT) & (r.g_range !== _ALL_INT)
+    if !_is_unbounded(r)
         return r.f_range
     elseif (!lb) & (e == g)
         return intersect(r.f_range, (e-p):(e-p))
@@ -802,7 +826,7 @@ end
 
 
 @inline _skip_fg(r::SELBTZRange, lb::Bool, f::Int, g::Int) =
-    lb & (f == g) & ((r.f_range === _ALL_INT) | (r.g_range === _ALL_INT))
+    lb & (f == g) & _is_unbounded(r)
 
 
 function add_case!(
@@ -813,7 +837,7 @@ function add_case!(
     p = precision(T)
     for sr in r.s_range
         for lbr in r.lb_range
-            for er in r.e_range
+            for er in _e_range(r, p)
                 for gr in _g_range(r, er, p)
                     for fr in _f_range(r, lbr, er, gr, p)
                         if _skip_fg(r, lbr, fr, gr)
@@ -840,7 +864,7 @@ function add_case!(
     p = precision(T)
     for sr in r.s_range
         for lbr in r.lb_range
-            for er in r.e_range
+            for er in _e_range(r, p)
                 for gr in _g_range(r, er, p)
                     for fr in _f_range(r, lbr, er, gr, p)
                         if _skip_fg(r, lbr, fr, gr)
@@ -848,7 +872,7 @@ function add_case!(
                         end
                         for se in e.s_range
                             for lbe in e.lb_range
-                                for ee in e.e_range
+                                for ee in _e_range(e, p)
                                     for ge in _g_range(e, ee, p)
                                         for fe in _f_range(e, lbe, ee, ge, p)
                                             if _skip_fg(e, lbe, fe, ge)
