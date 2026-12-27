@@ -637,7 +637,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LP2-X",
+            checker("SELBTZ-TwoSum-LP5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (ex > fx + 3) &
                 (fx > fy) & (fx > gy) &
@@ -645,7 +645,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx:fx+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LP2-Y",
+            checker("SELBTZ-TwoSum-LP5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (ey > fy + 3) &
                 (fy > fx) & (fy > gx) &
@@ -682,7 +682,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ex-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LC0-X",
+            checker("SELBTZ-TwoSum-LC3-X",
                 same_sign & lbx & lby & (fx == ey) &
                 (fx > gy + 1) & (gx < gy) &
                 (ex < gx + (p-1))
@@ -690,7 +690,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ⊥:fy, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gx:fx-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LC0-Y",
+            checker("SELBTZ-TwoSum-LC3-Y",
                 same_sign & lby & lbx & (fy == ex) &
                 (fy > gx + 1) & (gy < gx) &
                 (ey < gy + (p-1))
@@ -699,14 +699,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, gy:fy-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LC1-X",
+            checker("SELBTZ-TwoSum-LC5-X",
                 diff_sign & !lbx & lby & (fx == ey) &
                 (fx > gy + 1) & (gx < gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ⊥:fx-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ⊥:fy, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LC1-Y",
+            checker("SELBTZ-TwoSum-LC5-Y",
                 diff_sign & !lby & lbx & (fy == ex) &
                 (fy > gx + 1) & (gy < gx)
             ) do lemma
@@ -792,7 +792,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY L - CODIMENSION 2
 
-            checker("SELBTZ-TwoSum-LP5-X",
+            checker("SELBTZ-TwoSum-LPZ5-X",
                 diff_sign & !lbx &
                 (ex == ey + 2) &
                 (fx > gy) & (gx < gy) & (
@@ -802,7 +802,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex-1, ey-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LP5-Y",
+            checker("SELBTZ-TwoSum-LPZ5-Y",
                 diff_sign & !lby &
                 (ey == ex + 2) &
                 (fy > gx) & (gy < gx) & (
@@ -813,7 +813,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey-1, ex-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LP7-X",
+            checker("SELBTZ-TwoSum-LPZ7-X",
                 (same_sign != lbx) & (ex == ey + 2) &
                 (fx > gy) & (gx < gy) & (
                     (!lby & (fx + 1 == ey)) |
@@ -822,7 +822,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, ex-2, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LP7-Y",
+            checker("SELBTZ-TwoSum-LPZ7-Y",
                 (same_sign != lby) & (ey == ex + 2) &
                 (fy > gx) & (gy < gx) & (
                     (!lbx & (fy + 1 == ex)) |
@@ -832,23 +832,21 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey, ey-2, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LGH0-X",
-                diff_sign & !lbx & !lby &
-                (ex == ey + 1) & (fx + 1 < ey) & (fx > fy + 1) &
-                (gx == gy)
+            checker("SELBTZ-TwoSum-LGH1-X",
+                same_sign & !lbx & lby &
+                (ex == ey + 1) & (fy > fx + 1) & (gx == gy)
             ) do lemma
-                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, fx), pos_zero)
-                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx-1, gx+1:fy), pos_zero)
-                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, fy), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, gx+1:fx), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 1, ex, fy, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LGH0-Y",
-                diff_sign & !lby & !lbx &
-                (ey == ex + 1) & (fy + 1 < ex) & (fy > fx + 1) &
-                (gy == gx)
+            checker("SELBTZ-TwoSum-LGH1-Y",
+                same_sign & !lby & lbx &
+                (ey == ex + 1) & (fx > fy + 1) & (gy == gx)
             ) do lemma
-                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, fy), pos_zero)
-                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy-1, gy+1:fx), pos_zero)
-                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, fx), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, gy+1:fy), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 1, ey, fx, gy+1:fx-1), pos_zero)
             end
 
             checker("SELBTZ-TwoSum-LGH2-X",
@@ -980,20 +978,22 @@ function check_selbtz_two_sum_lemmas(
             end
 
             checker("SELBTZ-TwoSum-LGH8-X",
-                same_sign & !lbx & lby &
-                (ex == ey + 1) & (fy > fx + 1) & (gx == gy)
+                diff_sign & !lbx & !lby &
+                (ex == ey + 1) & (fx + 1 < ey) & (fx > fy + 1) &
+                (gx == gy)
             ) do lemma
-                add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, fy), pos_zero)
-                add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, gx+1:fx), pos_zero)
-                add_case!(lemma, SELBTZRange(sx, 1, ex, fy, gx+1:fy-1), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, fx), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx-1, gx+1:fy), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), pos_zero)
             end
             checker("SELBTZ-TwoSum-LGH8-Y",
-                same_sign & !lby & lbx &
-                (ey == ex + 1) & (fx > fy + 1) & (gy == gx)
+                diff_sign & !lby & !lbx &
+                (ey == ex + 1) & (fy + 1 < ex) & (fy > fx + 1) &
+                (gy == gx)
             ) do lemma
-                add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, fx), pos_zero)
-                add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, gy+1:fy), pos_zero)
-                add_case!(lemma, SELBTZRange(sy, 1, ey, fx, gy+1:fx-1), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, fy), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy-1, gy+1:fx), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), pos_zero)
             end
 
             checker("SELBTZ-TwoSum-LGH9-X",
@@ -1393,7 +1393,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ex-1, gy+1:fx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LCG0-X",
+            checker("SELBTZ-TwoSum-LCG3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == gy) & (fx > fy + 2)
             ) do lemma
@@ -1406,7 +1406,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LCG0-Y",
+            checker("SELBTZ-TwoSum-LCG3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == gx) & (fy > fx + 2)
             ) do lemma
@@ -1420,7 +1420,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LCG1-X",
+            checker("SELBTZ-TwoSum-LCG5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == gy) & (fx > fy + 2)
             ) do lemma
@@ -1431,7 +1431,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex-1, gs+1:fx-1, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LCG1-Y",
+            checker("SELBTZ-TwoSum-LCG5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == gx) & (fy > fx + 2)
             ) do lemma
@@ -1563,7 +1563,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex-1:ex, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDH-X",
+            checker("SELBTZ-TwoSum-LDH9-X",
                 diff_sign & (lbx == lby) &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx > fy + 1) &
                 (gx < gy) & (fy + 1 > gy)
@@ -1571,7 +1571,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex-1, fx-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex-1, fy:⊤, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDH-Y",
+            checker("SELBTZ-TwoSum-LDH9-Y",
                 diff_sign & (lby == lbx) &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy > fx + 1) &
                 (gy < gx) & (fx + 1 > gx)
@@ -1580,7 +1580,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey-1, fx:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHR0-X",
+            checker("SELBTZ-TwoSum-LHO0-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 1) & (ex == fy + 3) &
                 (fx < fy) & (fx + 1 > gy) &
@@ -1588,7 +1588,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-3:⊤, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHR0-Y",
+            checker("SELBTZ-TwoSum-LHO0-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 1) & (ey == fx + 3) &
                 (fy < fx) & (fy + 1 > gx) &
@@ -1597,14 +1597,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ey-3:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHR3-X",
+            checker("SELBTZ-TwoSum-LHO3-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fx < gy) & (gx < gy) &
                 (ex == fy + 3) & (fy > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, gy:fy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHR3-Y",
+            checker("SELBTZ-TwoSum-LHO3-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fy < gx) & (gy < gx) &
                 (ey == fx + 3) & (fx > gx)
@@ -1612,7 +1612,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-2, gx:fx-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHR4-X",
+            checker("SELBTZ-TwoSum-LHO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy > fx + 1) & (gx < gy) &
                 (ex == fy + 3) & (fx > gy)
@@ -1620,7 +1620,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, fx:fy-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, fy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHR4-Y",
+            checker("SELBTZ-TwoSum-LHO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx > fy + 1) & (gy < gx) &
                 (ey == fx + 3) & (fy > gx)
@@ -1776,7 +1776,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ey-3:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LAE-X",
+            checker("SELBTZ-TwoSum-LAE3-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (ex == fx + 3) &
                 (fx > fy) & (fx > gy) &
@@ -1784,7 +1784,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, :, ex-1, ex-3, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LAE-Y",
+            checker("SELBTZ-TwoSum-LAE3-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (ey == fy + 3) &
                 (fy > fx) & (fy > gx) &
@@ -1895,7 +1895,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, gx-1, fy, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEO-X",
+            checker("SELBTZ-TwoSum-LEO2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (ey == fy + 3) &
                 (fx < fy) & (fx + 1 > gy) &
@@ -1903,7 +1903,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, :, ex-1, ex-3, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEO-Y",
+            checker("SELBTZ-TwoSum-LEO2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (ex == fx + 3) &
                 (fy < fx) & (fy + 1 > gx) &
@@ -2024,7 +2024,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LFP-X",
+            checker("SELBTZ-TwoSum-LFP5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (ex > fx + 3) &
                 (fx == fy) & (fx > gy) &
@@ -2032,7 +2032,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LFP-Y",
+            checker("SELBTZ-TwoSum-LFP5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (ey > fy + 3) &
                 (fy == fx) & (fy > gx) &
@@ -2041,14 +2041,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx+1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LPV-X",
+            checker("SELBTZ-TwoSum-LPV1-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (gy > fx) & (gy > gx) & (fy + 1 == gy) &
                 (fx + 1 < ey)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LPV-Y",
+            checker("SELBTZ-TwoSum-LPV1-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (gx > fy) & (gx > gy) & (fx + 1 == gx) &
                 (fy + 1 < ex)
@@ -2148,20 +2148,20 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ⊥:fy-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LCM-X",
+            checker("SELBTZ-TwoSum-LCL-X",
                 (same_sign == lbx) & !lby &
                 (fx == gy) & (ey == gy) & (ey == fy + p) & (gx < gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ⊥:fx-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LCM-Y",
+            checker("SELBTZ-TwoSum-LCL-Y",
                 (same_sign == lby) & !lbx &
                 (fy == gx) & (ex == gx) & (ex == fx + p) & (gy < gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ⊥:fy-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGH0-X",
+            checker("SELBTZ-TwoSum-LDGH8-X",
                 diff_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx > fy + 1) &
                 (gx == gy)
@@ -2172,7 +2172,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex-1, fs, fs+1), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LDGH0-Y",
+            checker("SELBTZ-TwoSum-LDGH8-Y",
                 diff_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy > fx + 1) &
                 (gy == gx)
@@ -2213,7 +2213,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LGHR0-X",
+            checker("SELBTZ-TwoSum-LGHO0-X",
                 same_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy > fx + 1) & (gx == gy) &
                 (ex == fy + 3)
@@ -2222,7 +2222,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-3, gx+1:fx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LGHR0-Y",
+            checker("SELBTZ-TwoSum-LGHO0-Y",
                 same_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx > fy + 1) & (gy == gx) &
                 (ey == fx + 3)
@@ -2232,7 +2232,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LGHR1-X",
+            checker("SELBTZ-TwoSum-LGHO1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) &
                 (fy > fx + 1) & (gx == gy) &
                 (ex == fy + 3)
@@ -2241,7 +2241,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gx+1:fx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LGHR1-Y",
+            checker("SELBTZ-TwoSum-LGHO1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) &
                 (fx > fy + 1) & (gy == gx) &
                 (ey == fx + 3)
@@ -2251,7 +2251,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-2, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LGHR4-X",
+            checker("SELBTZ-TwoSum-LGHO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy > fx + 1) & (gx == gy) &
                 (ex == fy + 3) & (fx + 1 > gx)
@@ -2263,7 +2263,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex-2, fs, gx+1:fs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LGHR4-Y",
+            checker("SELBTZ-TwoSum-LGHO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx > fy + 1) & (gy == gx) &
                 (ey == fx + 3) & (fy + 1 > gy)
@@ -2273,29 +2273,6 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-2, fy, gy+1:fy-1), pos_zero)
                 for fs = fy+1:fx-1
                     add_case!(lemma, SELBTZRange(sy, 0, ey-2, fs, gy+1:fs), pos_zero)
-                end
-            end
-
-            checker("SELBTZ-TwoSum-LFGH0-X",
-                diff_sign & !lbx & !lby &
-                (ex == ey + 1) & (fx == fy) & (gx == gy)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, :, ex-1, :, ex-1), pos_zero)
-                for gs = gx+1:fy-1
-                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs:fy-1, gs), pos_zero)
-                    add_case!(lemma, SELBTZRange(sx, 1, ex-2, gs-1, gs), pos_zero)
-                    add_case!(lemma, SELBTZRange(sx, 1, ex-2, gs+1:fy-1, gs), pos_zero)
-                end
-            end
-            checker("SELBTZ-TwoSum-LFGH0-Y",
-                diff_sign & !lby & !lbx &
-                (ey == ex + 1) & (fy == fx) & (gy == gx)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, :, ey-1, :, ey-1), pos_zero)
-                for gs = gy+1:fx-1
-                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs:fx-1, gs), pos_zero)
-                    add_case!(lemma, SELBTZRange(sy, 1, ey-2, gs-1, gs), pos_zero)
-                    add_case!(lemma, SELBTZRange(sy, 1, ey-2, gs+1:fx-1, gs), pos_zero)
                 end
             end
 
@@ -2352,6 +2329,29 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
+            checker("SELBTZ-TwoSum-LFGH8-X",
+                diff_sign & !lbx & !lby &
+                (ex == ey + 1) & (fx == fy) & (gx == gy)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, :, ex-1, :, ex-1), pos_zero)
+                for gs = gx+1:fy-1
+                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs:fy-1, gs), pos_zero)
+                    add_case!(lemma, SELBTZRange(sx, 1, ex-2, gs-1, gs), pos_zero)
+                    add_case!(lemma, SELBTZRange(sx, 1, ex-2, gs+1:fy-1, gs), pos_zero)
+                end
+            end
+            checker("SELBTZ-TwoSum-LFGH8-Y",
+                diff_sign & !lby & !lbx &
+                (ey == ex + 1) & (fy == fx) & (gy == gx)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, :, ey-1, :, ey-1), pos_zero)
+                for gs = gy+1:fx-1
+                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs:fx-1, gs), pos_zero)
+                    add_case!(lemma, SELBTZRange(sy, 1, ey-2, gs-1, gs), pos_zero)
+                    add_case!(lemma, SELBTZRange(sy, 1, ey-2, gs+1:fx-1, gs), pos_zero)
+                end
+            end
+
             checker("SELBTZ-TwoSum-LFGH10-X",
                 diff_sign & lbx & lby &
                 (ex == ey + 1) & (fx == fy) & (gx == gy)
@@ -2372,31 +2372,6 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sy, 0, ey, gs:fx-1, gs), pos_zero)
                     add_case!(lemma, SELBTZRange(sy, 1, ey-1, gs-1, gs), pos_zero)
                     add_case!(lemma, SELBTZRange(sy, 1, ey-1, gs+1:fx-1, gs), pos_zero)
-                end
-            end
-
-            checker("SELBTZ-TwoSum-LGHI0-X",
-                diff_sign & !lbx & !lby &
-                (ex == ey + 1) & (fx + 1 < ey) & (fx == fy + 1) &
-                (gx == gy)
-            ) do lemma
-                for gs = gx+1:fx
-                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs, gs), pos_zero)
-                end
-                for gs = gx+1:fx-2
-                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs+1:fx, gs), pos_zero)
-                end
-            end
-            checker("SELBTZ-TwoSum-LGHI0-Y",
-                diff_sign & !lby & !lbx &
-                (ey == ex + 1) & (fy + 1 < ex) & (fy == fx + 1) &
-                (gy == gx)
-            ) do lemma
-                for gs = gy+1:fy
-                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs, gs), pos_zero)
-                end
-                for gs = gy+1:fy-2
-                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs+1:fy, gs), pos_zero)
                 end
             end
 
@@ -2450,6 +2425,31 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
+            checker("SELBTZ-TwoSum-LGHI8-X",
+                diff_sign & !lbx & !lby &
+                (ex == ey + 1) & (fx + 1 < ey) & (fx == fy + 1) &
+                (gx == gy)
+            ) do lemma
+                for gs = gx+1:fx
+                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs, gs), pos_zero)
+                end
+                for gs = gx+1:fx-2
+                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs+1:fx, gs), pos_zero)
+                end
+            end
+            checker("SELBTZ-TwoSum-LGHI8-Y",
+                diff_sign & !lby & !lbx &
+                (ey == ex + 1) & (fy + 1 < ex) & (fy == fx + 1) &
+                (gy == gx)
+            ) do lemma
+                for gs = gy+1:fy
+                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs, gs), pos_zero)
+                end
+                for gs = gy+1:fy-2
+                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs+1:fy, gs), pos_zero)
+                end
+            end
+
             checker("SELBTZ-TwoSum-LGHI9-X",
                 diff_sign & lbx & lby &
                 (ex == ey + 1) & (fx + 1 < ey) & (fx == fy + 1) &
@@ -2472,6 +2472,29 @@ function check_selbtz_two_sum_lemmas(
                 end
                 for gs = gy+1:fy-2
                     add_case!(lemma, SELBTZRange(sy, 1, ey-1, gs+1:fy, gs), pos_zero)
+                end
+            end
+
+            checker("SELBTZ-TwoSum-LGHK1-X",
+                same_sign & !lbx & lby &
+                (ex == ey + 1) & (fy == fx + 1) & (gx == gy)
+            ) do lemma
+                for gs = gx+1:fy
+                    add_case!(lemma, SELBTZRange(sx, 1, ex, gs-1, gs), pos_zero)
+                end
+                for gs = gx+1:fy-2
+                    add_case!(lemma, SELBTZRange(sx, 1, ex, gs+1:fy, gs), pos_zero)
+                end
+            end
+            checker("SELBTZ-TwoSum-LGHK1-Y",
+                same_sign & !lby & lbx &
+                (ey == ex + 1) & (fx == fy + 1) & (gy == gx)
+            ) do lemma
+                for gs = gy+1:fx
+                    add_case!(lemma, SELBTZRange(sy, 1, ey, gs-1, gs), pos_zero)
+                end
+                for gs = gy+1:fx-2
+                    add_case!(lemma, SELBTZRange(sy, 1, ey, gs+1:fx, gs), pos_zero)
                 end
             end
 
@@ -2524,29 +2547,6 @@ function check_selbtz_two_sum_lemmas(
                 for gs = gy+1:fy-1
                     add_case!(lemma, SELBTZRange(sy, 1, fx, gs-1, gs), pos_zero)
                     add_case!(lemma, SELBTZRange(sy, 1, fx, gs+1:⊤, gs), pos_zero)
-                end
-            end
-
-            checker("SELBTZ-TwoSum-LGHK8-X",
-                same_sign & !lbx & lby &
-                (ex == ey + 1) & (fy == fx + 1) & (gx == gy)
-            ) do lemma
-                for gs = gx+1:fy
-                    add_case!(lemma, SELBTZRange(sx, 1, ex, gs-1, gs), pos_zero)
-                end
-                for gs = gx+1:fy-2
-                    add_case!(lemma, SELBTZRange(sx, 1, ex, gs+1:fy, gs), pos_zero)
-                end
-            end
-            checker("SELBTZ-TwoSum-LGHK8-Y",
-                same_sign & !lby & lbx &
-                (ey == ex + 1) & (fx == fy + 1) & (gy == gx)
-            ) do lemma
-                for gs = gy+1:fx
-                    add_case!(lemma, SELBTZRange(sy, 1, ey, gs-1, gs), pos_zero)
-                end
-                for gs = gy+1:fx-2
-                    add_case!(lemma, SELBTZRange(sy, 1, ey, gs+1:fx, gs), pos_zero)
                 end
             end
 
@@ -2636,7 +2636,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, ex-1, gx+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEGT-X",
+            checker("SELBTZ-TwoSum-LEGT1-X",
                 diff_sign & (lbx == lby) &
                 (ex == ey) & (fy == fx + 2) & (gx == gy)
             ) do lemma
@@ -2647,7 +2647,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, :, fy, fx, gx+1:⊤), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, :, fy, :, fy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEGT-Y",
+            checker("SELBTZ-TwoSum-LEGT1-Y",
                 diff_sign & (lby == lbx) &
                 (ey == ex) & (fx == fy + 2) & (gy == gx)
             ) do lemma
@@ -2733,7 +2733,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+1:fy-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEGO-X",
+            checker("SELBTZ-TwoSum-LEGO2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fy > fx + 1) & (gx == gy) &
                 (ey == fy + 3)
@@ -2742,7 +2742,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-1, fy, fy+1), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-1, fy, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEGO-Y",
+            checker("SELBTZ-TwoSum-LEGO2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (fx > fy + 1) & (gy == gx) &
                 (ex == fx + 3)
@@ -2786,7 +2786,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGR0-X",
+            checker("SELBTZ-TwoSum-LDGI0-X",
                 same_sign & !lbx & !lby &
                 (ex > ey + 2) & (fx + 1 == ey) & (fx == fy + 1) & (gx == gy)
             ) do lemma
@@ -2794,7 +2794,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey+1, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGR0-Y",
+            checker("SELBTZ-TwoSum-LDGI0-Y",
                 same_sign & !lby & !lbx &
                 (ey > ex + 2) & (fy + 1 == ex) & (fy == fx + 1) & (gy == gx)
             ) do lemma
@@ -2803,7 +2803,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGR3-X",
+            checker("SELBTZ-TwoSum-LDGI3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (gx == gy) &
                 (fx == fy + 1)
@@ -2812,7 +2812,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGR3-Y",
+            checker("SELBTZ-TwoSum-LDGI3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (gy == gx) &
                 (fy == fx + 1)
@@ -2822,7 +2822,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGR5-X",
+            checker("SELBTZ-TwoSum-LDGI5-X",
                 diff_sign & !lbx & lby &
                 (ex > ey + 2) & (fx + 1 == ey) & (fx == fy + 1) & (gx == gy)
             ) do lemma
@@ -2830,7 +2830,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGR5-Y",
+            checker("SELBTZ-TwoSum-LDGI5-Y",
                 diff_sign & !lby & lbx &
                 (ey > ex + 2) & (fy + 1 == ex) & (fy == fx + 1) & (gy == gx)
             ) do lemma
@@ -2839,7 +2839,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGR6-X",
+            checker("SELBTZ-TwoSum-LDGI6-X",
                 diff_sign & lbx & !lby &
                 (ex > ey + 2) & (fx + 1 == ey) & (fx == fy + 1) & (gx == gy)
             ) do lemma
@@ -2847,7 +2847,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey+1, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGR6-Y",
+            checker("SELBTZ-TwoSum-LDGI6-Y",
                 diff_sign & lby & !lbx &
                 (ey > ex + 2) & (fy + 1 == ex) & (fy == fx + 1) & (gy == gx)
             ) do lemma
@@ -2933,7 +2933,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx, gx+1:fy-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LCGR0-X",
+            checker("SELBTZ-TwoSum-LCGT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == gy) & (fx == fy + 2)
             ) do lemma
@@ -2949,7 +2949,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:fx-1, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LCGR0-Y",
+            checker("SELBTZ-TwoSum-LCGT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == gx) & (fy == fx + 2)
             ) do lemma
@@ -2966,7 +2966,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LCGR1-X",
+            checker("SELBTZ-TwoSum-LCGT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == gy) & (fx == fy + 2)
             ) do lemma
@@ -2979,7 +2979,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex-1, gs+1:fx-1, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LCGR1-Y",
+            checker("SELBTZ-TwoSum-LCGT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == gx) & (fy == fx + 2)
             ) do lemma
@@ -3019,23 +3019,6 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, ex), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDHR-X",
-                diff_sign & (lbx == lby) &
-                (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
-                (gx < gy) & (fy + 1 > gy)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, lbx, ex-1, gy:⊤, gx), pos_zero)
-                add_case!(lemma, SELBTZRange(sx, ~lbx, ex-1, fy, gx), pos_zero)
-            end
-            checker("SELBTZ-TwoSum-LDHR-Y",
-                diff_sign & (lby == lbx) &
-                (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
-                (gy < gx) & (fx + 1 > gx)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, lby, ey-1, gx:⊤, gy), pos_zero)
-                add_case!(lemma, SELBTZRange(sy, ~lby, ey-1, fx, gy), pos_zero)
-            end
-
             checker("SELBTZ-TwoSum-LDHI0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gy + 1 < fy) &
@@ -3070,6 +3053,23 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ⊥:fx-1, gy), pos_zero)
             end
 
+            checker("SELBTZ-TwoSum-LDHI9-X",
+                diff_sign & (lbx == lby) &
+                (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
+                (gx < gy) & (fy + 1 > gy)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, lbx, ex-1, gy:⊤, gx), pos_zero)
+                add_case!(lemma, SELBTZRange(sx, ~lbx, ex-1, fy, gx), pos_zero)
+            end
+            checker("SELBTZ-TwoSum-LDHI9-Y",
+                diff_sign & (lby == lbx) &
+                (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
+                (gy < gx) & (fx + 1 > gx)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, lby, ey-1, gx:⊤, gy), pos_zero)
+                add_case!(lemma, SELBTZRange(sy, ~lby, ey-1, fx, gy), pos_zero)
+            end
+
             checker("SELBTZ-TwoSum-LDHV-X",
                 diff_sign & lbx & lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx > fy + 1) &
@@ -3087,7 +3087,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx+1:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHKR4-X",
+            checker("SELBTZ-TwoSum-LHKO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy == fx + 1) & (gx < gy) &
                 (ex == fy + 3) & (fx > gy)
@@ -3095,7 +3095,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, fx, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, gy:fy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHKR4-Y",
+            checker("SELBTZ-TwoSum-LHKO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (gy < gx) &
                 (ey == fx + 3) & (fy > gx)
@@ -3104,14 +3104,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-2, gx:fx-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LFHR-X",
+            checker("SELBTZ-TwoSum-LFHO-X",
                 (same_sign != lbx) & !lby & (ex == ey + 1) &
                 (fx == fy) & (gx < gy) &
                 (ex == fy + 3)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, gy:fy, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LFHR-Y",
+            checker("SELBTZ-TwoSum-LFHO-Y",
                 (same_sign != lby) & !lbx & (ey == ex + 1) &
                 (fy == fx) & (gy < gx) &
                 (ey == fx + 3)
@@ -3119,7 +3119,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, gx:fx, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHMR-X",
+            checker("SELBTZ-TwoSum-LHMO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy > fx + 1) & (gx < gy) &
                 (ex == fy + 3) & (fx == gy)
@@ -3127,7 +3127,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, gy+1:fy-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, fy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHMR-Y",
+            checker("SELBTZ-TwoSum-LHMO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx > fy + 1) & (gy < gx) &
                 (ey == fx + 3) & (fy == gx)
@@ -3213,14 +3213,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ⊥:gx-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHIM0-X",
+            checker("SELBTZ-TwoSum-LHIM7-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (ex < gx + (p-1)) &
                 (fx == fy + 1) & (gy == fx) & (gy > gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gx:fx-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHIM0-Y",
+            checker("SELBTZ-TwoSum-LHIM7-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (ey < gy + (p-1)) &
                 (fy == fx + 1) & (gx == fy) & (gx > gy)
@@ -3254,13 +3254,13 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-2, ⊥:fx-2, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LHKM-X",
+            checker("SELBTZ-TwoSum-LHKM1-X",
                 (same_sign != lbx) & lby & (ex == ey + 1) &
                 (fy == fx + 1) & (fx == gy) & (gx < gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LHKM-Y",
+            checker("SELBTZ-TwoSum-LHKM1-Y",
                 (same_sign != lby) & lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (fy == gx) & (gy < gx)
             ) do lemma
@@ -3307,7 +3307,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-2, :, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEFO-X",
+            checker("SELBTZ-TwoSum-LEFO2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fx == fy) & (gx < gy) &
                 (ey == fy + 3) &
@@ -3315,7 +3315,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, gy:⊤, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEFO-Y",
+            checker("SELBTZ-TwoSum-LEFO2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (fy == fx) & (gy < gx) &
                 (ex == fx + 3) &
@@ -3347,7 +3347,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-2, gx:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LBER-X",
+            checker("SELBTZ-TwoSum-LBER1-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (ey == fy + 2) &
                 (gx < gy) & (fx + 1 == gy) & (fy + 1 > gy)
@@ -3356,7 +3356,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, gx+1:gy-2, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, gy+1:⊤, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LBER-Y",
+            checker("SELBTZ-TwoSum-LBER1-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (ex == fx + 2) &
                 (gy < gx) & (fy + 1 == gx) & (fx + 1 > gx)
@@ -3415,14 +3415,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(:, :, ⊥:fy-2, :, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEKV-X",
+            checker("SELBTZ-TwoSum-LEKV8-X",
                 diff_sign & lbx & lby & (ex == ey) &
                 (fy + 1 == gy) &
                 (fx + 2 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, gy-1, :, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEKV-Y",
+            checker("SELBTZ-TwoSum-LEKV8-Y",
                 diff_sign & lby & lbx & (ey == ex) &
                 (fx + 1 == gx) &
                 (fy + 2 == gx)
@@ -3430,7 +3430,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, gx-1, :, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEKM-X",
+            checker("SELBTZ-TwoSum-LEKM2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fy == fx + 1) & (gx < gy) &
                 (ey > fy + 3) &
@@ -3438,7 +3438,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-1, fy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEKM-Y",
+            checker("SELBTZ-TwoSum-LEKM2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (fx == fy + 1) & (gy < gx) &
                 (ex > fx + 3) &
@@ -3447,14 +3447,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-1, fx+1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEIM-X",
+            checker("SELBTZ-TwoSum-LEMV3-X",
                 same_sign & lby & lbx & (ey == ex) & (ex < gx + (p-1)) &
                 (gy == fx) & (gy > gx) & (fy + 1 == gy) &
                 (fx + 1 < ey)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, gy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEIM-Y",
+            checker("SELBTZ-TwoSum-LEMV3-Y",
                 same_sign & lbx & lby & (ex == ey) & (ey < gy + (p-1)) &
                 (gx == fy) & (gx > gy) & (fx + 1 == gx) &
                 (fy + 1 < ex)
@@ -3462,14 +3462,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, gx+1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LIMP-X",
+            checker("SELBTZ-TwoSum-LMPV1-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (gy == fx) & (gy > gx) & (fy + 1 == gy) &
                 (fx + 1 < ey)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, gy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LIMP-Y",
+            checker("SELBTZ-TwoSum-LMPV1-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (gx == fy) & (gx > gy) & (fx + 1 == gx) &
                 (fy + 1 < ex)
@@ -3477,14 +3477,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, gx+1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LCPV-X",
+            checker("SELBTZ-TwoSum-LCPV1-X",
                 (same_sign != lbx) & lby &
                 (ex == ey + 2) & (fx == ey) &
                 (gx < gy) & (fy + 1 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fy+1:⊤, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LCPV-Y",
+            checker("SELBTZ-TwoSum-LCPV1-Y",
                 (same_sign != lby) & lbx &
                 (ey == ex + 2) & (fy == ex) &
                 (gy < gx) & (fx + 1 == gx)
@@ -3492,20 +3492,20 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, fx+1:⊤, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LKMP-X",
+            checker("SELBTZ-TwoSum-LKMP5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (fy == fx + 1) & (fx == gy) & (gx < gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LKMP-Y",
+            checker("SELBTZ-TwoSum-LKMP5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (fx == fy + 1) & (fy == gx) & (gy < gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx+1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LBCV0-X",
+            checker("SELBTZ-TwoSum-LBCT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (ex < gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -3513,7 +3513,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ⊥:gy-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ⊥:gy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LBCV0-Y",
+            checker("SELBTZ-TwoSum-LBCT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (ey < gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -3522,7 +3522,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ⊥:gx-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LBCV1-X",
+            checker("SELBTZ-TwoSum-LBCT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -3530,7 +3530,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ⊥:gy-1, gx), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ⊥:gy-1, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LBCV1-Y",
+            checker("SELBTZ-TwoSum-LBCT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -3539,7 +3539,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ⊥:gx-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LAGJS0-X",
+            checker("SELBTZ-TwoSum-LGJS0-X",
                 same_sign & !lbx & !lby &
                 (fx > fy + 1) & (gx == gy) &
                 (fx > gy) & (
@@ -3551,7 +3551,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-3, gy+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+1:fx-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LAGJS0-Y",
+            checker("SELBTZ-TwoSum-LGJS0-Y",
                 same_sign & !lby & !lbx &
                 (fy > fx + 1) & (gy == gx) &
                 (fy > gx) & (
@@ -3564,7 +3564,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gx+1:fy-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LAGJS5-X",
+            checker("SELBTZ-TwoSum-LGJS1-X",
                 diff_sign & lbx & !lby &
                 (fx > fy + 1) & (gx == gy) &
                 (fx > gy) & (
@@ -3576,7 +3576,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gy+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+1:fx-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LAGJS5-Y",
+            checker("SELBTZ-TwoSum-LGJS1-Y",
                 diff_sign & lby & !lbx &
                 (fy > fx + 1) & (gy == gx) &
                 (fy > gx) & (
@@ -3625,14 +3625,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LELW-X",
+            checker("SELBTZ-TwoSum-LELW2-X",
                 diff_sign & lbx & !lby & (ex == ey) &
                 (ey == gy) & (ey == fy + p) &
                 (fx + 2 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, :, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LELW-Y",
+            checker("SELBTZ-TwoSum-LELW2-Y",
                 diff_sign & lby & !lbx & (ey == ex) &
                 (ex == gx) & (ex == fx + p) &
                 (fy + 2 == gx)
@@ -3640,14 +3640,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, :, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LCMP-X",
+            checker("SELBTZ-TwoSum-LCLP-X",
                 (same_sign != lbx) & !lby & (ex == ey + 2) &
                 (fx == gy) & (gx < gy) &
                 (ey == gy) & (ey == fy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LCMP-Y",
+            checker("SELBTZ-TwoSum-LCLP-Y",
                 (same_sign != lby) & !lbx & (ey == ex + 2) &
                 (fy == gx) & (gy < gx) &
                 (ex == gx) & (ex == fx + p)
@@ -3670,36 +3670,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ⊥:fy-1, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGHR0-X",
-                diff_sign & !lbx & !lby &
-                (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
-                (gx == gy)
-            ) do lemma
-                for gs = gx+1:fy
-                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs, gs), pos_zero)
-                end
-                add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx-1, fx), pos_zero)
-                for gs = gx+1:fx-2
-                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs+1:fy, gs), pos_zero)
-                end
-                add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, gx+1:fy-1), pos_zero)
-            end
-            checker("SELBTZ-TwoSum-LDGHR0-Y",
-                diff_sign & !lby & !lbx &
-                (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
-                (gy == gx)
-            ) do lemma
-                for gs = gy+1:fx
-                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs, gs), pos_zero)
-                end
-                add_case!(lemma, SELBTZRange(sy, 1, ey-1, fy-1, fy), pos_zero)
-                for gs = gy+1:fy-2
-                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs+1:fx, gs), pos_zero)
-                end
-                add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx, gy+1:fx-1), pos_zero)
-            end
-
-            checker("SELBTZ-TwoSum-LDGHR1-X",
+            checker("SELBTZ-TwoSum-LDGHI0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
                 (gx == gy)
@@ -3714,7 +3685,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex, gs-1, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LDGHR1-Y",
+            checker("SELBTZ-TwoSum-LDGHI0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
                 (gy == gx)
@@ -3730,7 +3701,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LDGHR5-X",
+            checker("SELBTZ-TwoSum-LDGHI1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
                 (gx == gy)
@@ -3745,7 +3716,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LDGHR5-Y",
+            checker("SELBTZ-TwoSum-LDGHI1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
                 (gy == gx)
@@ -3761,7 +3732,36 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LDGHR9-X",
+            checker("SELBTZ-TwoSum-LDGHI8-X",
+                diff_sign & !lbx & !lby &
+                (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
+                (gx == gy)
+            ) do lemma
+                for gs = gx+1:fy
+                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs, gs), pos_zero)
+                end
+                add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx-1, fx), pos_zero)
+                for gs = gx+1:fx-2
+                    add_case!(lemma, SELBTZRange(sx, 0, ex-1, gs+1:fy, gs), pos_zero)
+                end
+                add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, gx+1:fy-1), pos_zero)
+            end
+            checker("SELBTZ-TwoSum-LDGHI8-Y",
+                diff_sign & !lby & !lbx &
+                (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
+                (gy == gx)
+            ) do lemma
+                for gs = gy+1:fx
+                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs, gs), pos_zero)
+                end
+                add_case!(lemma, SELBTZRange(sy, 1, ey-1, fy-1, fy), pos_zero)
+                for gs = gy+1:fy-2
+                    add_case!(lemma, SELBTZRange(sy, 0, ey-1, gs+1:fx, gs), pos_zero)
+                end
+                add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx, gy+1:fx-1), pos_zero)
+            end
+
+            checker("SELBTZ-TwoSum-LDGHI9-X",
                 diff_sign & lbx & lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) &
                 (gx == gy)
@@ -3774,7 +3774,7 @@ function check_selbtz_two_sum_lemmas(
                 end
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGHR9-Y",
+            checker("SELBTZ-TwoSum-LDGHI9-Y",
                 diff_sign & lby & lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) &
                 (gy == gx)
@@ -3788,7 +3788,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LFGHR0-X",
+            checker("SELBTZ-TwoSum-LFGHO0-X",
                 same_sign & !lbx & !lby & (ex == ey + 1) &
                 (fx == fy) & (gx == gy) &
                 (ex == fy + 3)
@@ -3799,7 +3799,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex, gs+1:fy, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LFGHR0-Y",
+            checker("SELBTZ-TwoSum-LFGHO0-Y",
                 same_sign & !lby & !lbx & (ey == ex + 1) &
                 (fy == fx) & (gy == gx) &
                 (ey == fx + 3)
@@ -3811,7 +3811,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LFGHR5-X",
+            checker("SELBTZ-TwoSum-LFGHO1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) &
                 (fx == fy) & (gx == gy) &
                 (ex == fy + 3)
@@ -3820,7 +3820,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs:fy, gs), pos_zero)
                 end
             end
-            checker("SELBTZ-TwoSum-LFGHR5-Y",
+            checker("SELBTZ-TwoSum-LFGHO1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) &
                 (fy == fx) & (gy == gx) &
                 (ey == fx + 3)
@@ -3830,7 +3830,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LGHKR4-X",
+            checker("SELBTZ-TwoSum-LGHKO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy == fx + 1) & (gx == gy) &
                 (ex == fy + 3) & (fx + 1 > gx)
@@ -3843,7 +3843,7 @@ function check_selbtz_two_sum_lemmas(
                 end
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, fx, gx+1:fx-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LGHKR4-Y",
+            checker("SELBTZ-TwoSum-LGHKO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (gy == gx) &
                 (ey == fx + 3) & (fy + 1 > gy)
@@ -3880,7 +3880,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gy+1:ey-5), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LGHJO5-X",
+            checker("SELBTZ-TwoSum-LGHJO1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) &
                 (gx == gy) & (
                     ((ex == fy + 3) & (fy == fx + 1)) |
@@ -3891,7 +3891,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gx+1:ex-4), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gx+1:ex-5), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LGHJO5-Y",
+            checker("SELBTZ-TwoSum-LGHJO1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) &
                 (gy == gx) & (
                     ((ey == fx + 3) & (fx == fy + 1)) |
@@ -3903,7 +3903,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-2, gy+1:ey-5), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEFGO",
+            checker("SELBTZ-TwoSum-LEFGO2",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fx == fy) & (gx == gy) &
                 (ey == fy + 3)
@@ -3913,7 +3913,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LEGKO-X",
+            checker("SELBTZ-TwoSum-LEGKO2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fy == fx + 1) & (gx == gy) &
                 (ey == fy + 3)
@@ -3922,7 +3922,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-1, fy, fy+1), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-1, fy, gx+1:fx-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEGKO-Y",
+            checker("SELBTZ-TwoSum-LEGKO2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (fx == fy + 1) & (gy == gx) &
                 (ex == fx + 3)
@@ -4000,7 +4000,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-LDGPR0-X",
+            checker("SELBTZ-TwoSum-LDGIP0-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 2) & (fx + 1 == ey) & (fx == fy + 1) & (gx == gy)
             ) do lemma
@@ -4008,7 +4008,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ey, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGPR0-Y",
+            checker("SELBTZ-TwoSum-LDGIP0-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 2) & (fy + 1 == ex) & (fy == fx + 1) & (gy == gx)
             ) do lemma
@@ -4017,7 +4017,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gy+1:fx-1), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LDGPR5-X",
+            checker("SELBTZ-TwoSum-LDGIP5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (fx + 1 == ey) & (fx == fy + 1) & (gx == gy)
             ) do lemma
@@ -4025,7 +4025,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gx+1:fy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fy-1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LDGPR5-Y",
+            checker("SELBTZ-TwoSum-LDGIP5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (fy + 1 == ex) & (fy == fx + 1) & (gy == gx)
             ) do lemma
@@ -4166,7 +4166,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-2, :, gy), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-LEKMO-X",
+            checker("SELBTZ-TwoSum-LEKMO2-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (fy == fx + 1) & (gx < gy) &
                 (ey == fy + 3) &
@@ -4174,7 +4174,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, fy, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LEKMO-Y",
+            checker("SELBTZ-TwoSum-LEKMO2-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (fx == fy + 1) & (gy < gx) &
                 (ex == fx + 3) &
@@ -4221,14 +4221,14 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY L - CODIMENSION 5
 
-            checker("SELBTZ-TwoSum-LCGMP-X",
+            checker("SELBTZ-TwoSum-LCGLP-X",
                 same_sign & !lbx & !lby & (ex == ey + 2) &
                 (fx == gy) & (gx == gy) &
                 (ey == gy) & (ey == fy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ey+1), pos_zero)
             end
-            checker("SELBTZ-TwoSum-LCGMP-Y",
+            checker("SELBTZ-TwoSum-LCGLP-Y",
                 same_sign & !lby & !lbx & (ey == ex + 2) &
                 (fy == gx) & (gy == gx) &
                 (ex == gx) & (ex == fx + p)
@@ -4918,13 +4918,13 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy:fy+1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CP6-X",
+            checker("SELBTZ-TwoSum-CP5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (fx < fy) & (gx < fy) & (gx > gy) & (ex < gy + (p+1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy:fy+1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CP6-Y",
+            checker("SELBTZ-TwoSum-CP5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (fy < fx) & (gy < fx) & (gy > gx) & (ey < gx + (p+1))
             ) do lemma
@@ -5016,7 +5016,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gx:fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CZ6-X",
+            checker("SELBTZ-TwoSum-CA6-X",
                 (same_sign != lbx) & lby &
                 (ex > fx + 2) & (fx == ey + 1) &
                 (gx < ey) & (gx > fy) & (gx > gy) &
@@ -5024,7 +5024,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, fx+1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CZ6-Y",
+            checker("SELBTZ-TwoSum-CA6-Y",
                 (same_sign != lby) & lbx &
                 (ey > fy + 2) & (fy == ex + 1) &
                 (gy < ex) & (gy > fx) & (gy > gx) &
@@ -5077,7 +5077,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey+1, fy+1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CP7-X",
+            checker("SELBTZ-TwoSum-CPZ7-X",
                 (same_sign != lbx) &
                 (ex == ey + 2) & (gx > gy) &
                 (ex < gy + p) & (
@@ -5087,7 +5087,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, ey, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CP7-Y",
+            checker("SELBTZ-TwoSum-CPZ7-Y",
                 (same_sign != lby) &
                 (ey == ex + 2) & (gy > gx) &
                 (ey < gx + p) & (
@@ -5128,7 +5128,26 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CQ6-X",
+            checker("SELBTZ-TwoSum-CAQ0-X",
+                diff_sign & (gx == ey) & (fy > gy) &
+                (ex < gy + (p+1)) & (
+                    (!lbx & !lby & (fx == gx)) |
+                    (lbx & (ex == gx + 1) & (fx + 1 == gx))
+                )
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, ~lby, ex-1, fy, gy), pos_zero)
+            end
+            checker("SELBTZ-TwoSum-CAQ0-Y",
+                diff_sign & (gy == ex) & (fx > gx) &
+                (ey < gx + (p+1)) & (
+                    (!lby & !lbx & (fy == gy)) |
+                    (lby & (ey == gy + 1) & (fy + 1 == gy))
+                )
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, ~lbx, ey-1, fx, gx), pos_zero)
+            end
+
+            checker("SELBTZ-TwoSum-CAQ6-X",
                 (same_sign != lbx) &
                 (ex > fx + 2) & (fx == ey + 1) &
                 (gx == ey) & (gx > gy) &
@@ -5136,7 +5155,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, fx+1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CQ6-Y",
+            checker("SELBTZ-TwoSum-CAQ6-Y",
                 (same_sign != lby) &
                 (ey > fy + 2) & (fy == ex + 1) &
                 (gy == ex) & (gy > gx) &
@@ -5145,14 +5164,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, fy+1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CQ7-X",
+            checker("SELBTZ-TwoSum-CAQ7-X",
                 (same_sign == lbx) & (fx == ey + 1) &
                 (gx == ey) & (gx > gy) &
                 (ex < gy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, fx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CQ7-Y",
+            checker("SELBTZ-TwoSum-CAQ7-Y",
                 (same_sign == lby) & (fy == ex + 1) &
                 (gy == ex) & (gy > gx) &
                 (ey < gx + p)
@@ -5160,7 +5179,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CW-X",
+            checker("SELBTZ-TwoSum-CAW6-X",
                 (same_sign != lbx) & lby &
                 (ex == fx + 2) & (fx == ey + 1) &
                 (gx < ey) & (gx > fy) & (gx > gy) &
@@ -5168,7 +5187,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CW-Y",
+            checker("SELBTZ-TwoSum-CAW6-Y",
                 (same_sign != lby) & lbx &
                 (ey == fy + 2) & (fy == ex + 1) &
                 (gy < ex) & (gy > fx) & (gy > gx) &
@@ -5275,14 +5294,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey-1, gy:fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHT1-X",
+            checker("SELBTZ-TwoSum-CHK1-X",
                 (same_sign != lbx) & lby & (ex == ey + 1) &
                 (fy == fx + 1) & (gx < fy) & (gx > gy) &
                 (ex < gy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, gx:fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHT1-Y",
+            checker("SELBTZ-TwoSum-CHK1-Y",
                 (same_sign != lby) & lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (gy < fx) & (gy > gx) &
                 (ey < gx + p)
@@ -5290,14 +5309,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, gy:fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHT4-X",
+            checker("SELBTZ-TwoSum-CHK4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy == fx + 1) & (gx > gy) &
                 (ex > fy + 3) & (fx + 1 > gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, gx:fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHT4-Y",
+            checker("SELBTZ-TwoSum-CHK4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (gy > gx) &
                 (ey > fx + 3) & (fy + 1 > gy)
@@ -5420,7 +5439,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey-1, ex-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHR-X",
+            checker("SELBTZ-TwoSum-CHN-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 1) & (ex == fx + 3) &
                 (fx > fy) &
@@ -5429,7 +5448,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-3:⊤, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHR-Y",
+            checker("SELBTZ-TwoSum-CHN-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 1) & (ey == fy + 3) &
                 (fy > fx) &
@@ -5530,14 +5549,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, fy, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CET9-X",
+            checker("SELBTZ-TwoSum-CEK9-X",
                 diff_sign & (lbx == lby) & (ex == ey) & (fy == fx + 1) &
                 (gx + 1 < fx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, :, gx:fx, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, fy, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CET9-Y",
+            checker("SELBTZ-TwoSum-CEK9-Y",
                 diff_sign & (lby == lbx) & (ey == ex) & (fx == fy + 1) &
                 (gy + 1 < fy) & (gy > gx)
             ) do lemma
@@ -5611,7 +5630,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, gy-1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEM-X",
+            checker("SELBTZ-TwoSum-CEM8-X",
                 diff_sign & (lbx == lby) & (ex == ey) &
                 (fx > gx) & (gx == fy + 1) & (gx > gy)
             ) do lemma
@@ -5620,7 +5639,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx != lbx, 0, fx, gx+1:⊤, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx != lbx, 1, fx, gx:⊤, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEM-Y",
+            checker("SELBTZ-TwoSum-CEM8-Y",
                 diff_sign & (lby == lbx) & (ey == ex) &
                 (fy > gy) & (gy == fx + 1) & (gy > gx)
             ) do lemma
@@ -5630,7 +5649,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy != lby, 1, fy, gy:⊤, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEN-X",
+            checker("SELBTZ-TwoSum-CER-X",
                 diff_sign & (lbx != lby) &
                 (ex == ey) & (ey == fy + 2) &
                 (fy > fx + 1) & (fx > gx) &
@@ -5639,7 +5658,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-2, ⊥:fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEN-Y",
+            checker("SELBTZ-TwoSum-CER-Y",
                 diff_sign & (lby != lbx) &
                 (ey == ex) & (ex == fx + 2) &
                 (fx > fy + 1) & (fy > gy) &
@@ -5702,7 +5721,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, gy+1:ey-3, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CCP3-X",
+            checker("SELBTZ-TwoSum-CCP6-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 2) & (fx == ey) &
                 (gx < ey + 1) & (gx > fy) & (gx > gy) &
@@ -5710,7 +5729,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CCP3-Y",
+            checker("SELBTZ-TwoSum-CCP6-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 2) & (fy == ex) &
                 (gy < ex + 1) & (gy > fx) & (gy > gx) &
@@ -5719,7 +5738,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CCL0-X",
+            checker("SELBTZ-TwoSum-CCL3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx > fy + 2) & (gx > gy) &
@@ -5728,7 +5747,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ⊥:fy-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy:fx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CCL0-Y",
+            checker("SELBTZ-TwoSum-CCL3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy > fx + 2) & (gy > gx) &
@@ -5738,7 +5757,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx:fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CCL1-X",
+            checker("SELBTZ-TwoSum-CCL5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx > fy + 2) & (gx > gy) &
@@ -5747,7 +5766,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy:fx-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ⊥:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CCL1-Y",
+            checker("SELBTZ-TwoSum-CCL5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy > fx + 2) & (gy > gx) &
@@ -5836,7 +5855,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey-1, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CDQ-X",
+            checker("SELBTZ-TwoSum-CDQ1-X",
                 same_sign & lbx & !lby &
                 (fx + 1 == ey) & (gx == ey) &
                 (gx > fy) & (gx > gy) &
@@ -5844,7 +5863,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CDQ-Y",
+            checker("SELBTZ-TwoSum-CDQ1-Y",
                 same_sign & lby & !lbx &
                 (fy + 1 == ex) & (gy == ex) &
                 (gy > fx) & (gy > gx) &
@@ -6009,25 +6028,6 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, fx:fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CAQ0-X",
-                diff_sign & (gx == ey) & (fy > gy) &
-                (ex < gy + (p+1)) & (
-                    (!lbx & !lby & (fx == gx)) |
-                    (lbx & (ex == gx + 1) & (fx + 1 == gx))
-                )
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, ~lby, ex-1, fy, gy), pos_zero)
-            end
-            checker("SELBTZ-TwoSum-CAQ0-Y",
-                diff_sign & (gy == ex) & (fx > gx) &
-                (ey < gx + (p+1)) & (
-                    (!lby & !lbx & (fy == gy)) |
-                    (lby & (ey == gy + 1) & (fy + 1 == gy))
-                )
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, ~lbx, ey-1, fx, gx), pos_zero)
-            end
-
             checker("SELBTZ-TwoSum-CAM0-X",
                 same_sign & !lby & (gx == fy + 1) &
                 (ex < gy + p) & (
@@ -6089,7 +6089,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lbx, ey-1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CAQ1-X",
+            checker("SELBTZ-TwoSum-CAQV0-X",
                 diff_sign & !lby & (gx == ey) & (fy == gy) &
                 (ex < gy + (p+1)) & (
                     (!lbx & (fx == gx)) |
@@ -6098,7 +6098,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, gy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CAQ1-Y",
+            checker("SELBTZ-TwoSum-CAQV0-Y",
                 diff_sign & !lbx & (gy == ex) & (fx == gx) &
                 (ey < gx + (p+1)) & (
                     (!lby & (fy == gy)) |
@@ -6159,7 +6159,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey-1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CDHL-X",
+            checker("SELBTZ-TwoSum-CDHL9-X",
                 diff_sign & (lbx == lby) &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx > fy + 1) &
                 (gx == fy) & (gx > gy)
@@ -6167,7 +6167,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex-1, fx-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex-1, fy+1:⊤, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CDHL-Y",
+            checker("SELBTZ-TwoSum-CDHL9-Y",
                 diff_sign & (lby == lbx) &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy > fx + 1) &
                 (gy == fx) & (gy > gx)
@@ -6176,14 +6176,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey-1, fx+1:⊤, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CDIL0-X",
+            checker("SELBTZ-TwoSum-CDIL3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx == fy) & (gx > gy) &
                 (ex < gy + (p-1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CDIL0-Y",
+            checker("SELBTZ-TwoSum-CDIL3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy == fx) & (gy > gx) &
                 (ey < gx + (p-1))
@@ -6191,14 +6191,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CDIL1-X",
+            checker("SELBTZ-TwoSum-CDIL5-X",
                 diff_sign & !lbx & lby & (ex > ey + 1) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx == fy) & (gx > gy) &
                 (ex < gy + (p+1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CDIL1-Y",
+            checker("SELBTZ-TwoSum-CDIL5-Y",
                 diff_sign & !lby & lbx & (ey > ex + 1) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy == fx) & (gy > gx) &
                 (ey < gx + (p+1))
@@ -6262,14 +6262,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ex-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CLPT-X",
+            checker("SELBTZ-TwoSum-CLPT5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex < gy + (p+1)) &
                 (fx + 1 < ey) & ((fx == fy) | (fx == fy + 1)) & (gx == fy) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx+1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CLPT-Y",
+            checker("SELBTZ-TwoSum-CLPT5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey < gx + (p+1)) &
                 (fy + 1 < ex) & ((fy == fx) | (fy == fx + 1)) & (gy == fx) & (gy > gx)
@@ -6277,7 +6277,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy+1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CQW-X",
+            checker("SELBTZ-TwoSum-CAQW6-X",
                 (same_sign != lbx) &
                 (ex == fx + 2) & (fx == ey + 1) &
                 (gx == ey) & (gx > gy) &
@@ -6285,7 +6285,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CQW-Y",
+            checker("SELBTZ-TwoSum-CAQW6-Y",
                 (same_sign != lby) &
                 (ey == fy + 2) & (fy == ex + 1) &
                 (gy == ex) & (gy > gx) &
@@ -6294,14 +6294,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHQ0-X",
+            checker("SELBTZ-TwoSum-CBH0-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 1) &
                 !lby & (ey > fy + 2) & (fy > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHQ0-Y",
+            checker("SELBTZ-TwoSum-CBH0-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 1) &
                 !lbx & (ex > fx + 2) & (fx > gx)
@@ -6309,14 +6309,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-2, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHQ1-X",
+            checker("SELBTZ-TwoSum-CBH1-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 1) &
                 lby & (fy + 1 > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, fy, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHQ1-Y",
+            checker("SELBTZ-TwoSum-CBH1-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 1) &
                 lbx & (fx + 1 > gx)
@@ -6375,7 +6375,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHUV-X",
+            checker("SELBTZ-TwoSum-CHUV1-X",
                 diff_sign & lby &
                 (ex == ey + 1) & (fy + 1 == gy) &
                 (gx > gy + 1) & (
@@ -6385,7 +6385,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, gx, gy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHUV-Y",
+            checker("SELBTZ-TwoSum-CHUV1-Y",
                 diff_sign & lbx &
                 (ey == ex + 1) & (fx + 1 == gx) &
                 (gy > gx + 1) & (
@@ -6396,14 +6396,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, gy, gx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHMU-X",
+            checker("SELBTZ-TwoSum-CHMU8-X",
                 diff_sign & (lbx == lby) & (ex == ey + 1) &
                 (gx < ey) & (gx == fy + 1) & (gx > gy + 1) &
                 ((!lbx & (fx == gx)) | (lbx & (fx + 1 == gx)))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex-1, ⊥:gx-2, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHMU-Y",
+            checker("SELBTZ-TwoSum-CHMU8-Y",
                 diff_sign & (lby == lbx) & (ey == ex + 1) &
                 (gy < ex) & (gy == fx + 1) & (gy > gx + 1) &
                 ((!lby & (fy == gy)) | (lby & (fy + 1 == gy)))
@@ -6411,20 +6411,20 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey-1, ⊥:gy-2, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHR-X",
+            checker("SELBTZ-TwoSum-CHNQ1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex < gy + p) &
                 (fx > fy) & (gx + 1 == ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHR-Y",
+            checker("SELBTZ-TwoSum-CHNQ1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey < gx + p) &
                 (fy > fx) & (gy + 1 == ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, 0, ey, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHOT4-X",
+            checker("SELBTZ-TwoSum-CHKO4-X",
                 diff_sign & !lbx & !lby & (ex == ey + 1) &
                 (fy == fx + 1) & (gx > gy) &
                 (ex == fy + 3) & (fx + 1 > gx)
@@ -6432,7 +6432,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, fx, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, gx:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHOT4-Y",
+            checker("SELBTZ-TwoSum-CHKO4-Y",
                 diff_sign & !lby & !lbx & (ey == ex + 1) &
                 (fx == fy + 1) & (gy > gx) &
                 (ey == fx + 3) & (fy + 1 > gy)
@@ -6441,14 +6441,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-2, gy:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CELT-X",
+            checker("SELBTZ-TwoSum-CEKL1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey) & (fy == fx + 1) & (gx == fy) &
                 (gx > gy) & (ey > fy + 3)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy+1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CELT-Y",
+            checker("SELBTZ-TwoSum-CEKL1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex) & (fx == fy + 1) & (gy == fx) &
                 (gy > gx) & (ex > fx + 3)
@@ -6469,14 +6469,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, :, gy, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CELU-X",
+            checker("SELBTZ-TwoSum-CELU1-X",
                 diff_sign & (lbx == lby) & (ex == ey) &
                 (gx == fy) & (gx > gy) &
                 ((!lbx & (fx == gx)) | (lbx & (fx + 1 == gx)))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, :, ⊥:fy-1, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CELU-Y",
+            checker("SELBTZ-TwoSum-CELU1-Y",
                 diff_sign & (lby == lbx) & (ey == ex) &
                 (gy == fx) & (gy > gx) &
                 ((!lby & (fy == gy)) | (lby & (fy + 1 == gy)))
@@ -6484,14 +6484,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, :, ⊥:fx-1, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CETU-X",
+            checker("SELBTZ-TwoSum-CEKU9-X",
                 diff_sign & (lbx == lby) & (ex == ey) & (fy == fx + 1) &
                 (gx + 1 == fx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx == lbx, :, gx:fx, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, fy, ⊥:gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CETU-Y",
+            checker("SELBTZ-TwoSum-CEKU9-Y",
                 diff_sign & (lby == lbx) & (ey == ex) & (fx == fy + 1) &
                 (gy + 1 == fy) & (gy > gx)
             ) do lemma
@@ -6514,20 +6514,20 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, fy, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEQR-X",
+            checker("SELBTZ-TwoSum-CENQ1-X",
                 diff_sign & lbx & !lby & (ex == ey) &
                 (fx > fy) & (gx + 2 == ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEQR-Y",
+            checker("SELBTZ-TwoSum-CENQ1-Y",
                 diff_sign & lby & !lbx & (ey == ex) &
                 (fy > fx) & (gy + 2 == ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEGU-X",
+            checker("SELBTZ-TwoSum-CEGU1-X",
                 diff_sign & (lbx == lby) & (ex == ey) &
                 (gx + 1 == fy) & (gx > gy) &
                 ((!lbx & (fx == gx)) | (lbx & (fx + 1 == gx)))
@@ -6535,7 +6535,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, :, gx, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, fy, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEGU-Y",
+            checker("SELBTZ-TwoSum-CEGU1-Y",
                 diff_sign & (lby == lbx) & (ey == ex) &
                 (gy + 1 == fx) & (gy > gx) &
                 ((!lby & (fy == gy)) | (lby & (fy + 1 == gy)))
@@ -6544,7 +6544,26 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 0, fx, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CENU-X",
+            checker("SELBTZ-TwoSum-CEGU8-X",
+                diff_sign & !lby & (ex == ey) &
+                (gx == fy + 2) & (fy > gy) & (
+                    (!lbx & (fx == gx)) |
+                    (lbx & (ex == gx + 1) & (fx + 1 == gx))
+                )
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, 0, fy+1, :, gy), pos_zero)
+            end
+            checker("SELBTZ-TwoSum-CEGU8-Y",
+                diff_sign & !lbx & (ey == ex) &
+                (gy == fx + 2) & (fx > gx) & (
+                    (!lby & (fy == gy)) |
+                    (lby & (ey == gy + 1) & (fy + 1 == gy))
+                )
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, 0, fx+1, :, gx), pos_zero)
+            end
+
+            checker("SELBTZ-TwoSum-CERU-X",
                 diff_sign & (lbx != lby) & (ex == ey) & (ey == fy + 2) &
                 (gx + 1 < fy) & (gx > gy) &
                 ((!lbx & (fx == gx)) | (lbx & (fx + 1 == gx)))
@@ -6552,7 +6571,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-2, ⊥:gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CENU-Y",
+            checker("SELBTZ-TwoSum-CERU-Y",
                 diff_sign & (lby != lbx) & (ey == ex) & (ex == fx + 2) &
                 (gy + 1 < fx) & (gy > gx) &
                 ((!lby & (fy == gy)) | (lby & (fy + 1 == gy)))
@@ -6561,7 +6580,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-2, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEKU-X",
+            checker("SELBTZ-TwoSum-CEUV0-X",
                 diff_sign & !lby &
                 (ex == ey) & (fy == gy) &
                 (gx > gy + 1) & (
@@ -6571,7 +6590,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, gx-1, gy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEKU-Y",
+            checker("SELBTZ-TwoSum-CEUV0-Y",
                 diff_sign & !lbx &
                 (ey == ex) & (fx == gx) &
                 (gy > gx + 1) & (
@@ -6599,7 +6618,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, fx+1:⊤, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CCLT0-X",
+            checker("SELBTZ-TwoSum-CCLT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -6608,7 +6627,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ⊥:fy-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CCLT0-Y",
+            checker("SELBTZ-TwoSum-CCLT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -6618,7 +6637,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CCLT1-X",
+            checker("SELBTZ-TwoSum-CCLT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -6627,7 +6646,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ⊥:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CCLT1-Y",
+            checker("SELBTZ-TwoSum-CCLT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -6652,14 +6671,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, gy+1:fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBPQ0-X",
+            checker("SELBTZ-TwoSum-CBP0-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 2) & (ex < gy + (p+1)) &
                 !lby & (ey < fy + (p-1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, ey-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBPQ0-Y",
+            checker("SELBTZ-TwoSum-CBP0-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 2) & (ey < gx + (p+1)) &
                 !lbx & (ex < fx + (p-1))
@@ -6667,14 +6686,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ex-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBPQ1-X",
+            checker("SELBTZ-TwoSum-CBP1-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 2) & (ex < gy + (p+1)) &
                 lby & (fy + 1 > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBPQ1-Y",
+            checker("SELBTZ-TwoSum-CBP1-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 2) & (ey < gx + (p+1)) &
                 lbx & (fx + 1 > gx)
@@ -6701,7 +6720,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ⊥:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CGSTU-X",
+            checker("SELBTZ-TwoSum-CGSU-X",
                 diff_sign & (lbx != lby) & (gx > gy) &
                 ((lby & (ex == ey + 1)) | (lbx & (ey == ex + 1))) & (
                     ((fx == gx + 1) & (gx + 2 == fy)) |
@@ -6711,7 +6730,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx != lbx, 0, gx+3, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx != lbx, 1, gx+2, ⊥:gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CGSTU-Y",
+            checker("SELBTZ-TwoSum-CGSU-Y",
                 diff_sign & (lby != lbx) & (gy > gx) &
                 ((lbx & (ey == ex + 1)) | (lby & (ex == ey + 1))) & (
                     ((fy == gy + 1) & (gy + 2 == fx)) |
@@ -6722,7 +6741,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy != lby, 1, gy+2, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEGTU0-X",
+            checker("SELBTZ-TwoSum-CEMU8-X",
                 diff_sign & !lby & (ex == ey) &
                 (gx == fy + 1) & (fy + 1 > gy) & (
                     (!lbx & (fx == gx)) |
@@ -6732,7 +6751,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, :, gy, :, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, :, gy+1:fy-1, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEGTU0-Y",
+            checker("SELBTZ-TwoSum-CEMU8-Y",
                 diff_sign & !lbx & (ey == ex) &
                 (gy == fx + 1) & (fx + 1 > gx) & (
                     (!lby & (fy == gy)) |
@@ -6743,26 +6762,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, gx+1:fx-1, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEGTU8-X",
-                diff_sign & !lby & (ex == ey) &
-                (gx == fy + 2) & (fy > gy) & (
-                    (!lbx & (fx == gx)) |
-                    (lbx & (ex == gx + 1) & (fx + 1 == gx))
-                )
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, 0, fy+1, :, gy), pos_zero)
-            end
-            checker("SELBTZ-TwoSum-CEGTU8-Y",
-                diff_sign & !lbx & (ey == ex) &
-                (gy == fx + 2) & (fx > gx) & (
-                    (!lby & (fy == gy)) |
-                    (lby & (ey == gy + 1) & (fy + 1 == gy))
-                )
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, 0, fx+1, :, gx), pos_zero)
-            end
-
-            checker("SELBTZ-TwoSum-CALNT0-X",
+            checker("SELBTZ-TwoSum-CALT0-X",
                 same_sign & !lby & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
                 (ex < gy + (p-1)) & (
@@ -6773,7 +6773,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ⊥:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CALNT0-Y",
+            checker("SELBTZ-TwoSum-CALT0-Y",
                 same_sign & !lbx & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
                 (ey < gx + (p-1)) & (
@@ -6785,7 +6785,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ⊥:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CALNT1-X",
+            checker("SELBTZ-TwoSum-CALT1-X",
                 diff_sign & !lby & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
                 (ex < gy + p) & (
@@ -6796,7 +6796,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ⊥:fy-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CALNT1-Y",
+            checker("SELBTZ-TwoSum-CALT1-Y",
                 diff_sign & !lbx & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
                 (ey < gx + p) & (
@@ -6825,13 +6825,13 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex-1, ex), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHLQ-X",
+            checker("SELBTZ-TwoSum-CHKLO1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex < gy + p) &
                 (gx == fy) & (ex == fy + 3) & (fy == fx + 1) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHLQ-Y",
+            checker("SELBTZ-TwoSum-CHKLO1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey < gx + p) &
                 (gy == fx) & (ey == fx + 3) & (fx == fy + 1) & (gy > gx)
             ) do lemma
@@ -6853,7 +6853,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ⊥:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBDHI0-X",
+            checker("SELBTZ-TwoSum-CDGHI0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy) &
                 (gx > gy) & (ex < gy + (p-1))
@@ -6861,7 +6861,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ⊥:gx-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ⊥:fx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBDHI0-Y",
+            checker("SELBTZ-TwoSum-CDGHI0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx) &
                 (gy > gx) & (ey < gx + (p-1))
@@ -6870,7 +6870,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ⊥:fy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBDHI1-X",
+            checker("SELBTZ-TwoSum-CDGHI1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy) &
                 (gx > gy) & (ex < gy + p)
@@ -6878,7 +6878,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ⊥:fx-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ⊥:gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBDHI1-Y",
+            checker("SELBTZ-TwoSum-CDGHI1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx) &
                 (gy > gx) & (ey < gx + p)
@@ -6887,13 +6887,13 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CHLNR-X",
+            checker("SELBTZ-TwoSum-CHILN-X",
                 (same_sign != lbx) & !lby & (ex == ey + 1) & (ex < gy + p) &
                 (gx == fy) & (ex == fx + 3) & (fx == fy + 1) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, fx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CHLNR-Y",
+            checker("SELBTZ-TwoSum-CHILN-Y",
                 (same_sign != lby) & !lbx & (ey == ex + 1) & (ey < gx + p) &
                 (gy == fx) & (ey == fy + 3) & (fy == fx + 1) & (gy > gx)
             ) do lemma
@@ -6923,14 +6923,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lbx, ey-1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHOQ-X",
+            checker("SELBTZ-TwoSum-CBHO0-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 1) &
                 !lby & (ey == fy + 2) & (fy > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-2, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHOQ-Y",
+            checker("SELBTZ-TwoSum-CBHO0-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 1) &
                 !lbx & (ex == fx + 2) & (fx > gx)
@@ -6938,14 +6938,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-2, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHKQ-X",
+            checker("SELBTZ-TwoSum-CBHV0-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 1) &
                 !lby & (fy == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-2, gy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHKQ-Y",
+            checker("SELBTZ-TwoSum-CBHV0-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 1) &
                 !lbx & (fx == gx)
@@ -6953,14 +6953,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-2, gx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBHQV-X",
+            checker("SELBTZ-TwoSum-CBHV1-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 1) &
                 lby & (fy + 1 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, gy, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBHQV-Y",
+            checker("SELBTZ-TwoSum-CBHV1-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 1) &
                 lbx & (fx + 1 == gx)
@@ -6968,14 +6968,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, gx, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CFHMR-X",
+            checker("SELBTZ-TwoSum-CFHNQ1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex < gy + p) &
                 (fx == fy) & (gx + 1 == ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gy, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gy+1:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CFHMR-Y",
+            checker("SELBTZ-TwoSum-CFHNQ1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey < gx + p) &
                 (fy == fx) & (gy + 1 == ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -6983,14 +6983,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gx+1:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CELNT-X",
+            checker("SELBTZ-TwoSum-CEKLO1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey) & (fy == fx + 1) & (gx == fy) &
                 (gx > gy) & (ey == fy + 3)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CELNT-Y",
+            checker("SELBTZ-TwoSum-CEKLO1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex) & (fx == fy + 1) & (gy == fx) &
                 (gy > gx) & (ex == fx + 3)
@@ -6998,14 +6998,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CELQR-X",
+            checker("SELBTZ-TwoSum-CEKLR1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey) & (fy == fx + 1) & (gx == fy) &
                 (gx > gy) & (ey == fy + 2)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex-2, :, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CELQR-Y",
+            checker("SELBTZ-TwoSum-CEKLR1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex) & (fx == fy + 1) & (gy == fx) &
                 (gy > gx) & (ex == fx + 2)
@@ -7013,14 +7013,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey-2, :, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEMQR-X",
+            checker("SELBTZ-TwoSum-CEFNQ1-X",
                 diff_sign & lbx & !lby & (ex == ey) &
                 (fx == fy) & (gx + 2 == ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, gy, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, gy+1:fy-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEMQR-Y",
+            checker("SELBTZ-TwoSum-CEFNQ1-Y",
                 diff_sign & lby & !lbx & (ey == ex) &
                 (fy == fx) & (gy + 2 == ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -7028,7 +7028,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, gx+1:fx-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CEGNU-X",
+            checker("SELBTZ-TwoSum-CEGRU-X",
                 diff_sign & (lbx != lby) & (ex == ey) & (ey == fy + 2) &
                 (gx + 1 == fy) & (gx > gy) &
                 ((!lbx & (fx == gx)) | (lbx & (fx + 1 == gx)))
@@ -7036,7 +7036,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx == lbx, 0, ex-1, ⊥:gx-1, gy), pos_zero)
                 add_case!(lemma, SELBTZRange(sx == lbx, 1, ex-2, ⊥:gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CEGNU-Y",
+            checker("SELBTZ-TwoSum-CEGRU-Y",
                 diff_sign & (lby != lbx) & (ey == ex) & (ex == fx + 2) &
                 (gy + 1 == fx) & (gy > gx) &
                 ((!lby & (fy == gy)) | (lby & (fy + 1 == gy)))
@@ -7045,14 +7045,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy == lby, 1, ey-2, ⊥:gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-CBPQV-X",
+            checker("SELBTZ-TwoSum-CBPV1-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 2) & (ex < gy + (p+1)) &
                 lby & (fy + 1 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, gy, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-CBPQV-Y",
+            checker("SELBTZ-TwoSum-CBPV1-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 2) & (ey < gx + (p+1)) &
                 lbx & (fx + 1 == gx)
@@ -7092,13 +7092,13 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gy-1, gx), pos_zero)
             end
 
-            checker("SELBTZ-TwoSum-TU1-X",
+            checker("SELBTZ-TwoSum-TU-X",
                 diff_sign & (gx > ey + 1) & (ex < gy + p) &
                 lbx & (ex > gx + 1) & (fx + 1 == gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-TU1-Y",
+            checker("SELBTZ-TwoSum-TU-Y",
                 diff_sign & (gy > ex + 1) & (ey < gx + p) &
                 lby & (ey > gy + 1) & (fy + 1 == gy)
             ) do lemma
@@ -7107,13 +7107,13 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY T - CODIMENSION 2
 
-            checker("SELBTZ-TwoSum-TU0-X",
+            checker("SELBTZ-TwoSum-TUW-X",
                 diff_sign & (gx > ey + 1) & (ex < gy + p) &
                 lbx & (ex == gx + 1) & (fx + 1 == gx)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gx-1, gy), pos_zero)
             end
-            checker("SELBTZ-TwoSum-TU0-Y",
+            checker("SELBTZ-TwoSum-TUW-Y",
                 diff_sign & (gy > ex + 1) & (ey < gx + p) &
                 lby & (ey == gy + 1) & (fy + 1 == gy)
             ) do lemma
@@ -7422,14 +7422,14 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY M - CODIMENSION 2
 
-            checker("SELBTZ-TwoSum-MB5-X",
+            checker("SELBTZ-TwoSum-MBV4-X",
                 (same_sign == lbx) & lby &
                 (fx == ey + 1) & (gx < gy) &
                 (fy + 1 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, gy:fx, gx), pos_zero)
             end
-            checker("SELBTZ-TwoSum-MB5-Y",
+            checker("SELBTZ-TwoSum-MBV4-Y",
                 (same_sign == lby) & lbx &
                 (fy == ex + 1) & (gy < gx) &
                 (fx + 1 == gx)
@@ -8077,7 +8077,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, fy, gy+1:⊤), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JW-X",
+            checker("SELBTZ-TwoSum-1JW0-X",
                 same_sign & !lbx & lby &
                 (gx == ey + 1) & (ex == fx + 2) & (fx + 1 > gx) &
                 (fy + 1 > gy) & (ex > fy + p)
@@ -8085,7 +8085,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, :, fy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, :, fy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1JW-Y",
+            checker("SELBTZ-TwoSum-1JW0-Y",
                 same_sign & !lby & lbx &
                 (gy == ex + 1) & (ey == fy + 2) & (fy + 1 > gy) &
                 (fx + 1 > gx) & (ey > fx + p)
@@ -8094,7 +8094,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(~sx, :, fx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JQ-X",
+            checker("SELBTZ-TwoSum-1JU-X",
                 (same_sign == lbx) & !lby &
                 (gx == ey + 1) & (ex < fy + (p+1)) & (
                     (!lbx & (fx == gx) & (ex > gy + (p+1))) |
@@ -8105,7 +8105,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey-1, ⊥:fy-1), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey-1, fy+1), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-1JQ-Y",
+            checker("SELBTZ-TwoSum-1JU-Y",
                 (same_sign == lby) & !lbx &
                 (gy == ex + 1) & (ey < fx + (p+1)) & (
                     (!lby & (fy == gy) & (ey > gx + (p+1))) |
@@ -8223,7 +8223,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, fy, ex+1), SELBTZRange(~sx, 0, ex-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1PU-X",
+            checker("SELBTZ-TwoSum-1PU0-X",
                 diff_sign & (gx > ey + 1) & (fy > gy) &
                 (ex < fy + (p+1)) & (ex == gy + p) & (
                     (!lbx & (fx == gx)) |
@@ -8234,7 +8234,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gx-1, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gx-1, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1PU-Y",
+            checker("SELBTZ-TwoSum-1PU0-Y",
                 diff_sign & (gy > ex + 1) & (fx > gx) &
                 (ey < fx + (p+1)) & (ey == gx + p) & (
                     (!lby & (fy == gy)) |
@@ -8246,7 +8246,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gy-1, fx+1), SELBTZRange(sx == lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1FP-X",
+            checker("SELBTZ-TwoSum-1FP0-X",
                 diff_sign & (gx > ey) & (fy > gy) &
                 (ex < fy + (p+1)) & (ex == gy + p) &
                 lbx & (ex > gx + 1) & (fx + 1 == gx)
@@ -8255,7 +8255,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1FP-Y",
+            checker("SELBTZ-TwoSum-1FP0-Y",
                 diff_sign & (gy > ex) & (fx > gx) &
                 (ey < fx + (p+1)) & (ey == gx + p) &
                 lby & (ey > gy + 1) & (fy + 1 == gy)
@@ -8288,7 +8288,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy-1, fy), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1UV-X",
+            checker("SELBTZ-TwoSum-1UV1-X",
                 diff_sign & lby & (gx > ey + 1) &
                 (fy + 1 == gy) &
                 (ex < ey + (p+1)) & (ex > fy + p) & (
@@ -8298,7 +8298,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gx-1, ey+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1UV-Y",
+            checker("SELBTZ-TwoSum-1UV1-Y",
                 diff_sign & lbx & (gy > ex + 1) &
                 (fx + 1 == gx) &
                 (ey < ex + (p+1)) & (ey > fx + p) & (
@@ -8309,7 +8309,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gy-1, ex+1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1FV-X",
+            checker("SELBTZ-TwoSum-1FV1-X",
                 diff_sign & lby & (gx > ey + 1) &
                 (fy + 1 == gy) &
                 (ex < ey + (p+1)) & (ex > fy + p) &
@@ -8317,7 +8317,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx, ey+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1FV-Y",
+            checker("SELBTZ-TwoSum-1FV1-Y",
                 diff_sign & lbx & (gy > ex + 1) &
                 (fx + 1 == gx) &
                 (ey < ex + (p+1)) & (ey > fx + p) &
@@ -8343,14 +8343,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy-1, fy), SELBTZRange(~sx, 1, ex-1, fx, gx))
             end
 
-            checker("SELBTZ-TwoSum-1BL-X",
+            checker("SELBTZ-TwoSum-1BH-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (fx == ey + 1) &
                 !lby & (ey > fy + 2) & (fy > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx-1, fx), SELBTZRange(~sy, 1, ey-1, fy, gy))
             end
-            checker("SELBTZ-TwoSum-1BL-Y",
+            checker("SELBTZ-TwoSum-1BH-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (fy == ex + 1) &
                 !lbx & (ex > fx + 2) & (fx > gx)
@@ -8407,7 +8407,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy-1, fy), SELBTZRange(~sx, 1, ex-1, gx-1, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JNW-X",
+            checker("SELBTZ-TwoSum-1JNW0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + p) & (gx == ey + 1) & (ex == fx + 2) &
                 (ey > fy + 2) & (fy > gy)
@@ -8415,7 +8415,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, 1, ey-1, fy, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, 1, ey-1, fy, gy))
             end
-            checker("SELBTZ-TwoSum-1JNW-Y",
+            checker("SELBTZ-TwoSum-1JNW0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + p) & (gy == ex + 1) & (ey == fy + 2) &
                 (ex > fx + 2) & (fx > gx)
@@ -8424,7 +8424,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(~sx, 1, ex-1, fx, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JVW-X",
+            checker("SELBTZ-TwoSum-1JVW0-X",
                 same_sign & !lbx & lby &
                 (gx == ey + 1) & (ex == fx + 2) & (fx + 1 > gx) &
                 (fy + 1 == gy) & (ex > fy + p)
@@ -8432,7 +8432,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1JVW-Y",
+            checker("SELBTZ-TwoSum-1JVW0-Y",
                 same_sign & !lby & lbx &
                 (gy == ex + 1) & (ey == fy + 2) & (fy + 1 > gy) &
                 (fx + 1 == gx) & (ey > fx + p)
@@ -8555,14 +8555,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, fx+1, fx+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1BJV-X",
+            checker("SELBTZ-TwoSum-1BJV1-X",
                 diff_sign & !lbx & lby &
                 (gx == ey + 1) & (fx == gx) &
                 (fy + 1 == gy) & (ex > fy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, :, ex), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1BJV-Y",
+            checker("SELBTZ-TwoSum-1BJV1-Y",
                 diff_sign & !lby & lbx &
                 (gy == ex + 1) & (fy == gy) &
                 (fx + 1 == gx) & (ey > fx + p)
@@ -8712,14 +8712,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy-1, fy), SELBTZRange(~sx, 1, ex-1, gx-1, gx))
             end
 
-            checker("SELBTZ-TwoSum-1BKL-X",
+            checker("SELBTZ-TwoSum-1BHK-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (fx == ey + 1) &
                 !lby & (fy == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx-1, fx), SELBTZRange(~sy, 1, ey-1, gy-1, gy))
             end
-            checker("SELBTZ-TwoSum-1BKL-Y",
+            checker("SELBTZ-TwoSum-1BHK-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (fy == ex + 1) &
                 !lbx & (fx == gx)
@@ -8742,14 +8742,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy-1, fy), SELBTZRange(~sx, 0, ex-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1BLR-X",
+            checker("SELBTZ-TwoSum-1BHR-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (fx == ey + 1) &
                 !lby & (ey == fy + 2) & (fy > gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx-1, fx), SELBTZRange(~sy, 0, ey-1, :, gy))
             end
-            checker("SELBTZ-TwoSum-1BLR-Y",
+            checker("SELBTZ-TwoSum-1BHR-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (fy == ex + 1) &
                 !lbx & (ex == fx + 2) & (fx > gx)
@@ -8757,7 +8757,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fy-1, fy), SELBTZRange(~sx, 0, ex-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JKNW-X",
+            checker("SELBTZ-TwoSum-1JKNW0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + p) & (gx == ey + 1) & (ex == fx + 2) &
                 (fy == gy)
@@ -8765,7 +8765,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, 1, ey-1, gy-1, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, 1, ey-1, gy-1, gy))
             end
-            checker("SELBTZ-TwoSum-1JKNW-Y",
+            checker("SELBTZ-TwoSum-1JKNW0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + p) & (gy == ex + 1) & (ey == fy + 2) &
                 (fx == gx)
@@ -8774,7 +8774,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(~sx, 1, ex-1, gx-1, gx))
             end
 
-            checker("SELBTZ-TwoSum-1JNRW-X",
+            checker("SELBTZ-TwoSum-1JNRW0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + p) & (gx == ey + 1) & (ex == fx + 2) &
                 (ey == fy + 2) & (fy > gy)
@@ -8782,7 +8782,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, 0, ey-1, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, 0, ey-1, :, gy))
             end
-            checker("SELBTZ-TwoSum-1JNRW-Y",
+            checker("SELBTZ-TwoSum-1JNRW0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + p) & (gy == ex + 1) & (ey == fy + 2) &
                 (ex == fx + 2) & (fx > gx)
@@ -8823,7 +8823,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 1 - CODIMENSION 5
 
-            checker("SELBTZ-TwoSum-1JNPW-X",
+            checker("SELBTZ-TwoSum-1JNPW0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + p) & (gx == ey + 1) & (ex == fx + 2) &
                 (ey == gy) & (ey == fy + p)
@@ -8831,7 +8831,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-1JNPW-Y",
+            checker("SELBTZ-TwoSum-1JNPW0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + p) & (gy == ex + 1) & (ey == fy + 2) &
                 (ex == gx) & (ex == fx + p)
@@ -9038,21 +9038,6 @@ function check_selbtz_two_sum_lemmas(
             end
 
             checker("SELBTZ-TwoSum-2W0-X",
-                (same_sign != lbx) & !lby & (ex == fx + 2) &
-                (ex > ey + 1) & (fx > ey) & (gx < ey) & (gx > gy + 1) &
-                (ex > gy + (p-1)) & ((ex > fy + p) | (fy == gy))
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, :, ex, fx, gx), SELBTZRange(sy, :, fy, :, gy))
-            end
-            checker("SELBTZ-TwoSum-2W0-Y",
-                (same_sign != lby) & !lbx & (ey == fy + 2) &
-                (ey > ex + 1) & (fy > ex) & (gy < ex) & (gy > gx + 1) &
-                (ey > gx + (p-1)) & ((ey > fx + p) | (fx == gx))
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, :, ey, fy, gy), SELBTZRange(sx, :, fx, :, gx))
-            end
-
-            checker("SELBTZ-TwoSum-2W1-X",
                 (same_sign != lbx) & (ex == fx + 2) &
                 (fx > ey) & (gx < ey + 1) & ((fx > ey + 1) | (!lby & (gx < ey))) &
                 (gx > fy + 1) & (fy > gy) &
@@ -9062,7 +9047,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, ⊥:fy-1), SELBTZRange(sy == lby, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, fy+1), SELBTZRange(sy == lby, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-2W1-Y",
+            checker("SELBTZ-TwoSum-2W0-Y",
                 (same_sign != lby) & (ey == fy + 2) &
                 (fy > ex) & (gy < ex + 1) & ((fy > ex + 1) | (!lbx & (gy < ex))) &
                 (gy > fx + 1) & (fx > gx) &
@@ -9073,7 +9058,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey, fy, fx+1), SELBTZRange(sx == lbx, :, ⊥:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-2W2-X",
+            checker("SELBTZ-TwoSum-2W1-X",
                 (same_sign != lbx) & lby & (fy + 1 > gy) &
                 (ex == fx + 2) &
                 (fx > ey + 1) & (gx < ey + 1) & (gx > gy + 1) &
@@ -9081,13 +9066,28 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, gx), SELBTZRange(~sy, :, fy, :, gy))
             end
-            checker("SELBTZ-TwoSum-2W2-Y",
+            checker("SELBTZ-TwoSum-2W1-Y",
                 (same_sign != lby) & lbx & (fx + 1 > gx) &
                 (ey == fy + 2) &
                 (fy > ex + 1) & (gy < ex + 1) & (gy > gx + 1) &
                 (ey > fx + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, :, ey, fy, gy), SELBTZRange(~sx, :, fx, :, gx))
+            end
+
+            checker("SELBTZ-TwoSum-2W2-X",
+                (same_sign != lbx) & !lby & (ex == fx + 2) &
+                (ex > ey + 1) & (fx > ey) & (gx < ey) & (gx > gy + 1) &
+                (ex > gy + (p-1)) & ((ex > fy + p) | (fy == gy))
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, :, ex, fx, gx), SELBTZRange(sy, :, fy, :, gy))
+            end
+            checker("SELBTZ-TwoSum-2W2-Y",
+                (same_sign != lby) & !lbx & (ey == fy + 2) &
+                (ey > ex + 1) & (fy > ex) & (gy < ex) & (gy > gx + 1) &
+                (ey > gx + (p-1)) & ((ey > fx + p) | (fx == gx))
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, :, ey, fy, gy), SELBTZRange(sx, :, fx, :, gx))
             end
 
             checker("SELBTZ-TwoSum-2P0-X",
@@ -9479,7 +9479,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ⊥:fy-1, gy), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-2PW-X",
+            checker("SELBTZ-TwoSum-2PW0-X",
                 (same_sign != lbx) & (ex == fx + 2) &
                 (fx > ey) & (gx < ey + 1) & ((fx > ey + 1) | (!lby & (gx < ey))) &
                 (gx > fy + 1) & (fy > gy) &
@@ -9489,7 +9489,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-2PW-Y",
+            checker("SELBTZ-TwoSum-2PW0-Y",
                 (same_sign != lby) & (ey == fy + 2) &
                 (fy > ex) & (gy < ex + 1) & ((fy > ex + 1) | (!lbx & (gy < ex))) &
                 (gy > fx + 1) & (fx > gx) &
@@ -9500,7 +9500,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey, fy, fx+1), SELBTZRange(sx == lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-2CW-X",
+            checker("SELBTZ-TwoSum-2CW0-X",
                 same_sign & !lbx & !lby &
                 (gx == ey) & (ex == fx + 2) &
                 (ex > gy + (p-1)) & ((ex > fy + p) | (fy == gy))
@@ -9508,7 +9508,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gx+1:fx-1), SELBTZRange(sy, :, fy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fx, fx+1), SELBTZRange(sy, :, fy, :, gy))
             end
-            checker("SELBTZ-TwoSum-2CW-Y",
+            checker("SELBTZ-TwoSum-2CW0-Y",
                 same_sign & !lby & !lbx &
                 (gy == ex) & (ey == fy + 2) &
                 (ey > gx + (p-1)) & ((ey > fx + p) | (fx == gx))
@@ -9517,7 +9517,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(sx, :, fx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-2VW-X",
+            checker("SELBTZ-TwoSum-2VW1-X",
                 (same_sign != lbx) & lby & (fy + 1 == gy) &
                 (ex == fx + 2) &
                 (fx > ey + 1) & (gx < ey + 1) & (gx > gy + 1) &
@@ -9525,7 +9525,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, fx, gx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-2VW-Y",
+            checker("SELBTZ-TwoSum-2VW1-Y",
                 (same_sign != lby) & lbx & (fx + 1 == gx) &
                 (ey == fy + 2) &
                 (fy > ex + 1) & (gy < ex + 1) & (gy > gx + 1) &
@@ -9536,7 +9536,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 2 - CODIMENSION 3
 
-            checker("SELBTZ-TwoSum-2BOW-X",
+            checker("SELBTZ-TwoSum-2BOW1-X",
                 (same_sign != lbx) & (ex == fx + 2) &
                 (fx == ey + 1) & ((lby & (gx < ey)) | (gx == ey)) &
                 (gx > fy + 1) & (fy > gy) &
@@ -9546,7 +9546,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-2BOW-Y",
+            checker("SELBTZ-TwoSum-2BOW1-Y",
                 (same_sign != lby) & (ey == fy + 2) &
                 (fy == ex + 1) & ((lbx & (gy < ex)) | (gy == ex)) &
                 (gy > fx + 1) & (fx > gx) &
@@ -10582,7 +10582,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+1:fy-1), SELBTZRange(sx, 1, gy-1, fx, gx))
             end
 
-            checker("SELBTZ-TwoSum-3V0-X",
+            checker("SELBTZ-TwoSum-3V1-X",
                 (same_sign != lbx) & lby & (fy + 1 == gy) &
                 (ex > ey + 2) &
                 (fx < ey + 1) & (gx < ey + 1) & (gx > gy + 1) &
@@ -10590,7 +10590,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey+1, gx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3V0-Y",
+            checker("SELBTZ-TwoSum-3V1-Y",
                 (same_sign != lby) & lbx & (fx + 1 == gx) &
                 (ey > ex + 2) &
                 (fy < ex + 1) & (gy < ex + 1) & (gy > gx + 1) &
@@ -10833,7 +10833,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex-1, gy), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3OW-X",
+            checker("SELBTZ-TwoSum-3OW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (fx < ey) & (gx < ey) & (gx > fy + 1) &
                 (ex < fy + (p+2)) & (ex == gy + (p+1))
@@ -10842,7 +10842,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3OW-Y",
+            checker("SELBTZ-TwoSum-3OW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (fy < ex) & (gy < ex) & (gy > fx + 1) &
                 (ey < fx + (p+2)) & (ey == gx + (p+1))
@@ -11205,7 +11205,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+1:fy-1), SELBTZRange(sx, :, ⊥:fx-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3FM0-X",
+            checker("SELBTZ-TwoSum-3FM1-X",
                 diff_sign & lbx & !lby & (ex > ey + 1) & (ex > gy + p) &
                 (fx == fy) & (gx + 1 < ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
@@ -11213,7 +11213,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy), SELBTZRange(sy, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy-1), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-3FM0-Y",
+            checker("SELBTZ-TwoSum-3FM1-Y",
                 diff_sign & lby & !lbx & (ey > ex + 1) & (ey > gx + p) &
                 (fy == fx) & (gy + 1 < ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -11241,7 +11241,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, ⊥:fx-1), SELBTZRange(sx, :, ⊥:ey-p, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CP-X",
+            checker("SELBTZ-TwoSum-3CP2-X",
                 (same_sign == lbx) & !lby &
                 (fx == ey) & (gx < ey) & (gx > fy + 1) & (fy > gy) &
                 (ex < fy + (p+1)) & (ex == gy + p) &
@@ -11254,7 +11254,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, gx+1:fx-1, gy+2:fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, gx+1:fx-1, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3CP-Y",
+            checker("SELBTZ-TwoSum-3CP2-Y",
                 (same_sign == lby) & !lbx &
                 (fy == ex) & (gy < ex) & (gy > fx + 1) & (fx > gx) &
                 (ey < fx + (p+1)) & (ey == gx + p) &
@@ -11382,7 +11382,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, gy+1:fy-1, ⊥:fx-1), SELBTZRange(sx, :, ⊥:ey-(p+2), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3DE-X",
+            checker("SELBTZ-TwoSum-3DE2-X",
                 same_sign & lbx & !lby & (ex == gx + (p-1)) &
                 (fx + 1 == ey) & (fx + 1 > gx) &
                 (gx > fy + 2) & (fy > gy)
@@ -11392,7 +11392,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(~sy, 1, gx-1, fy, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3DE-Y",
+            checker("SELBTZ-TwoSum-3DE2-Y",
                 same_sign & lby & !lbx & (ey == gy + (p-1)) &
                 (fy + 1 == ex) & (fy + 1 > gy) &
                 (gy > fx + 2) & (fx > gx)
@@ -11505,7 +11505,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex-1, gy+1:fy), SELBTZRange(~sx, 1, gy-1, gx-1, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CE-X",
+            checker("SELBTZ-TwoSum-3CE3-X",
                 same_sign & lbx & lby & (ex == gx + (p-1)) &
                 (fx == ey) & (fx + 1 > gx) & (gx > fy + 2)
             ) do lemma
@@ -11514,7 +11514,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(sy, 1, gx-1, fy, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3CE-Y",
+            checker("SELBTZ-TwoSum-3CE3-Y",
                 same_sign & lby & lbx & (ey == gy + (p-1)) &
                 (fy == ex) & (fy + 1 > gy) & (gy > fx + 2)
             ) do lemma
@@ -11750,7 +11750,22 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ex+1, ⊥:fx-1), SELBTZRange(sx, :, ⊥:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CQU1-X",
+            checker("SELBTZ-TwoSum-3QU1-X",
+                diff_sign & !lbx & !lby &
+                (gx == ey) & (fx == gx) &
+                (ex > gy + p) & ((ex > fy + (p+1)) | (fy == gy))
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, :, ex, :, ex), SELBTZRange(sy, :, fy, :, gy))
+            end
+            checker("SELBTZ-TwoSum-3QU1-Y",
+                diff_sign & !lby & !lbx &
+                (gy == ex) & (fy == gy) &
+                (ey > gx + p) & ((ey > fx + (p+1)) | (fx == gx))
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, :, ey, :, ey), SELBTZRange(sx, :, fx, :, gx))
+            end
+
+            checker("SELBTZ-TwoSum-3QU2-X",
                 diff_sign & !lbx & !lby &
                 (gx == ey) & (fx == gx) &
                 (fy > gy + 1) & (ex < fy + (p+1)) & (ex > gy + (p+1))
@@ -11759,7 +11774,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, ⊥:fy-1), SELBTZRange(:, :, ⊥:ex-(p+2), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy-1, fy), SELBTZRange(sy, :, ⊥:ex-(p+2), :, gy))
             end
-            checker("SELBTZ-TwoSum-3CQU1-Y",
+            checker("SELBTZ-TwoSum-3QU2-Y",
                 diff_sign & !lby & !lbx &
                 (gy == ex) & (fy == gy) &
                 (fx > gx + 1) & (ey < fx + (p+1)) & (ey > gx + (p+1))
@@ -11767,21 +11782,6 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx, fx+1), SELBTZRange(~sx, :, ⊥:ey-(p+2), :, gx))
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx, ⊥:fx-1), SELBTZRange(:, :, ⊥:ey-(p+2), :, gx))
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx-1, fx), SELBTZRange(sx, :, ⊥:ey-(p+2), :, gx))
-            end
-
-            checker("SELBTZ-TwoSum-3CQU2-X",
-                diff_sign & !lbx & !lby &
-                (gx == ey) & (fx == gx) &
-                (ex > gy + p) & ((ex > fy + (p+1)) | (fy == gy))
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, :, ex, :, ex), SELBTZRange(sy, :, fy, :, gy))
-            end
-            checker("SELBTZ-TwoSum-3CQU2-Y",
-                diff_sign & !lby & !lbx &
-                (gy == ex) & (fy == gy) &
-                (ey > gx + p) & ((ey > fx + (p+1)) | (fx == gx))
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, :, ey, :, ey), SELBTZRange(sx, :, fx, :, gx))
             end
 
             checker("SELBTZ-TwoSum-3EN2-X",
@@ -11856,7 +11856,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, fx), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3EL-X",
+            checker("SELBTZ-TwoSum-3EL0-X",
                 same_sign & lbx & !lby & (ex == gx + (p-1)) &
                 (fx + 1 < ey) & (ey == gy) & (ey == fy + p) &
                 (ex + 1 > ey) & (fx > gx)
@@ -11865,7 +11865,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey-1, gx+2:fx), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey-1, gx+2:fx-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-3EL-Y",
+            checker("SELBTZ-TwoSum-3EL0-Y",
                 same_sign & lby & !lbx & (ey == gy + (p-1)) &
                 (fy + 1 < ex) & (ex == gx) & (ex == fx + p) &
                 (ey + 1 > ex) & (fy > gy)
@@ -12024,7 +12024,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3FMO-X",
+            checker("SELBTZ-TwoSum-3FMO3-X",
                 same_sign & lbx & lby &
                 (ex > ey) & (fx < ey) & (gx < ey) & (fx == fy) & (gx == fy + 1) &
                 (ex < fy + p) & (ex == gy + (p-1))
@@ -12033,7 +12033,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3FMO-Y",
+            checker("SELBTZ-TwoSum-3FMO3-Y",
                 same_sign & lby & lbx &
                 (ey > ex) & (fy < ex) & (gy < ex) & (fy == fx) & (gy == fx + 1) &
                 (ey < fx + p) & (ey == gx + (p-1))
@@ -12043,7 +12043,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3MOW-X",
+            checker("SELBTZ-TwoSum-3MOW5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (fx + 1 < ey) & (gx == fy + 1) & (ex == gy + (p+1))
             ) do lemma
@@ -12052,7 +12052,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3MOW-Y",
+            checker("SELBTZ-TwoSum-3MOW5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (fy + 1 < ex) & (gy == fx + 1) & (ey == gx + (p+1))
             ) do lemma
@@ -12062,7 +12062,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CNO-X",
+            checker("SELBTZ-TwoSum-3CNO5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy + 2) & (gx > gy + 1) &
                 (ex < fy + (p+2)) & (ex == gy + (p+1))
@@ -12074,7 +12074,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, gx+1:fx-1, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, gx+1:fx-1, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3CNO-Y",
+            checker("SELBTZ-TwoSum-3CNO5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx + 2) & (gy > gx + 1) &
                 (ey < fx + (p+2)) & (ey == gx + (p+1))
@@ -12087,7 +12087,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, gy+1:fy-1, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3COS-X",
+            checker("SELBTZ-TwoSum-3COS1-X",
                 (same_sign != lbx) & (ex == ey + 2) &
                 (gx < ey + 1) & (gx > fy + 1) & (fy > gy) &
                 ((ex == gy + p) | (ex == gy + (p+1))) &
@@ -12100,7 +12100,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, gx+1:fx-1, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, gx+1:fx-1, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3COS-Y",
+            checker("SELBTZ-TwoSum-3COS1-Y",
                 (same_sign != lby) & (ey == ex + 2) &
                 (gy < ex + 1) & (gy > fx + 1) & (fx > gx) &
                 ((ey == gx + p) | (ey == gx + (p+1))) &
@@ -12182,7 +12182,22 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ⊥:fy-1, gy), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3OSV-X",
+            checker("SELBTZ-TwoSum-3OSV0-X",
+                same_sign & !lbx & lby &
+                (ex == ey + 1) & ((ex == gy + (p-1)) | (ex == gy + p)) &
+                (fx + 1 > gx) & (gx > gy + 1) & (fy + 1 == gy)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx), SELBTZRange(~sy, :, gy, :, gy))
+            end
+            checker("SELBTZ-TwoSum-3OSV0-Y",
+                same_sign & !lby & lbx &
+                (ey == ex + 1) & ((ey == gx + (p-1)) | (ey == gx + p)) &
+                (fy + 1 > gy) & (gy > gx + 1) & (fx + 1 == gx)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gy), SELBTZRange(~sx, :, gx, :, gx))
+            end
+
+            checker("SELBTZ-TwoSum-3OSV1-X",
                 (same_sign != lbx) & (ex > fx + 2) & (gx + 1 < ex) & (gx > gy + 1) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
                     (!lby & (ex == ey + 1) & (fy == gy)) |
@@ -12191,7 +12206,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, gx), SELBTZRange(sy != lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3OSV-Y",
+            checker("SELBTZ-TwoSum-3OSV1-Y",
                 (same_sign != lby) & (ey > fy + 2) & (gy + 1 < ey) & (gy > gx + 1) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
                     (!lbx & (ey == ex + 1) & (fx == gx)) |
@@ -12201,7 +12216,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ey-2, gy), SELBTZRange(sx != lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BHO-X",
+            checker("SELBTZ-TwoSum-3BHO5-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex > ey + 2) & (fy > gy) &
                 (ex < fy + (p+2)) & (ex == gy + (p+1))
@@ -12210,7 +12225,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BHO-Y",
+            checker("SELBTZ-TwoSum-3BHO5-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey > ex + 2) & (fx > gx) &
                 (ey < fx + (p+2)) & (ey == gx + (p+1))
@@ -12312,7 +12327,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex-1, gx+2:fx-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3OSU-X",
+            checker("SELBTZ-TwoSum-3OSU0-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & ((ex == gy + (p-1)) | (ex == gy + p)) &
                 (fx == gx) & (gx > fy + 1) & (fy > gy)
@@ -12321,7 +12336,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gx-1, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gx-1, fy+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3OSU-Y",
+            checker("SELBTZ-TwoSum-3OSU0-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & ((ey == gx + (p-1)) | (ey == gx + p)) &
                 (fy == gy) & (gy > fx + 1) & (fx > gx)
@@ -12331,7 +12346,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, gy-1, fx+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CEM-X",
+            checker("SELBTZ-TwoSum-3CEM3-X",
                 same_sign & lbx & lby &
                 (ex > ey) & (fx == ey) & (gx < ey) & (fx > fy) & (gx == fy + 1) &
                 (ex == fy + p) & (ex > gy + (p-1))
@@ -12341,7 +12356,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(sy, :, ⊥:fy-1, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3CEM-Y",
+            checker("SELBTZ-TwoSum-3CEM3-Y",
                 same_sign & lby & lbx &
                 (ey > ex) & (fy == ex) & (gy < ex) & (fy > fx) & (gy == fx + 1) &
                 (ey == fx + p) & (ey > gx + (p-1))
@@ -12352,7 +12367,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3DEM-X",
+            checker("SELBTZ-TwoSum-3DEM2-X",
                 same_sign & lbx & !lby &
                 (fx + 1 == ey) & (fx > fy) & (gx == fy + 1) &
                 (ex == fy + p) & (ex > gy + (p-1))
@@ -12364,7 +12379,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(~sy, :, gy+1:fy-1, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3DEM-Y",
+            checker("SELBTZ-TwoSum-3DEM2-Y",
                 same_sign & lby & !lbx &
                 (fy + 1 == ex) & (fy > fx) & (gy == fx + 1) &
                 (ey == fx + p) & (ey > gx + (p-1))
@@ -12467,7 +12482,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3FMP-X",
+            checker("SELBTZ-TwoSum-3FMP1-X",
                 diff_sign & lbx & !lby & (ex > ey + 1) & (ex == gy + p) &
                 (fx == fy) & (gx + 1 < ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
@@ -12475,7 +12490,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3FMP-Y",
+            checker("SELBTZ-TwoSum-3FMP1-Y",
                 diff_sign & lby & !lbx & (ey > ex + 1) & (ey == gx + p) &
                 (fy == fx) & (gy + 1 < ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -12599,14 +12614,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), SELBTZRange(~sx, 1, ex-1, fx, gx))
             end
 
-            checker("SELBTZ-TwoSum-3CFI-X",
+            checker("SELBTZ-TwoSum-3CFI2-X",
                 same_sign & lbx & lby &
                 (gx == ey + 1) & (fx + 1 == gx) &
                 (fy + 1 > gy) & (ex == fy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(sy, :, ⊥:fy-1, :, gy))
             end
-            checker("SELBTZ-TwoSum-3CFI-Y",
+            checker("SELBTZ-TwoSum-3CFI2-Y",
                 same_sign & lby & lbx &
                 (gy == ex + 1) & (fy + 1 == gy) &
                 (fx + 1 > gx) & (ey == fx + p)
@@ -12696,7 +12711,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3ANP-X",
+            checker("SELBTZ-TwoSum-3ANP0-X",
                 same_sign & !lby &
                 (gx == fy + 2) &
                 (fy > gy) & (ex == gy + p) & (
@@ -12711,7 +12726,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx+1:fx-1, gy+2:fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, gx+1:fx-1, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3ANP-Y",
+            checker("SELBTZ-TwoSum-3ANP0-Y",
                 same_sign & !lbx &
                 (gy == fx + 2) &
                 (fx > gx) & (ey == gx + p) & (
@@ -12727,7 +12742,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, gy+1:fy-1, gx+2:fx-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3NPV-X",
+            checker("SELBTZ-TwoSum-3NPV1-X",
                 (same_sign != lbx) & lby &
                 (ex > fx + 2) & (fx < ey + 1) &
                 (ex > ey + 2) & (fx > gx) &
@@ -12735,7 +12750,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey+1, gx+1:fx), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3NPV-Y",
+            checker("SELBTZ-TwoSum-3NPV1-Y",
                 (same_sign != lby) & lbx &
                 (ey > fy + 2) & (fy < ex + 1) &
                 (ey > ex + 2) & (fy > gy) &
@@ -12744,7 +12759,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex+1, gy+1:fy), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BHP-X",
+            checker("SELBTZ-TwoSum-3BHP2-X",
                 same_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex > ey + 1) & (fy > gy) &
                 (ex < fy + (p+1)) & (ex == gy + p)
@@ -12753,7 +12768,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gy+2:fy-1), SELBTZRange(sy == lby, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, fy+1), SELBTZRange(sy == lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BHP-Y",
+            checker("SELBTZ-TwoSum-3BHP2-Y",
                 same_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey > ex + 1) & (fx > gx) &
                 (ey < fx + (p+1)) & (ey == gx + p)
@@ -12888,7 +12903,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+1), SELBTZRange(sx, 0, gy-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3COQU-X",
+            checker("SELBTZ-TwoSum-3OQU2-X",
                 diff_sign & !lbx & !lby &
                 (gx == ey) & (fx == gx) &
                 (fy > gy + 1) & (ex < fy + (p+1)) & (ex == gy + (p+1))
@@ -12897,7 +12912,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy-1, fy), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3COQU-Y",
+            checker("SELBTZ-TwoSum-3OQU2-Y",
                 diff_sign & !lby & !lbx &
                 (gy == ex) & (fy == gy) &
                 (fx > gx + 1) & (ey < fx + (p+1)) & (ey == gx + (p+1))
@@ -12907,14 +12922,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx-1, fx), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3IOVW-X",
+            checker("SELBTZ-TwoSum-3OVW1-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) & (fy + 1 == gy) &
                 (fx + 1 > gx) & (fx < ey)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3IOVW-Y",
+            checker("SELBTZ-TwoSum-3OVW1-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) & (fx + 1 == gx) &
                 (fy + 1 > gy) & (fy < ex)
@@ -12922,22 +12937,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3IOSV-X",
-                same_sign & !lbx & lby &
-                (ex == ey + 1) & ((ex == gy + (p-1)) | (ex == gy + p)) &
-                (fx + 1 > gx) & (gx > gy + 1) & (fy + 1 == gy)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx), SELBTZRange(~sy, :, gy, :, gy))
-            end
-            checker("SELBTZ-TwoSum-3IOSV-Y",
-                same_sign & !lby & lbx &
-                (ey == ex + 1) & ((ey == gx + (p-1)) | (ey == gx + p)) &
-                (fy + 1 > gy) & (gy > gx + 1) & (fx + 1 == gx)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gy), SELBTZRange(~sx, :, gx, :, gx))
-            end
-
-            checker("SELBTZ-TwoSum-3CIQU-X",
+            checker("SELBTZ-TwoSum-3IQU-X",
                 diff_sign & !lbx & !lby &
                 (gx == ey) & (fx == gx) & (
                     ((fy > gy) & (ex == fy + (p+1))) |
@@ -12946,7 +12946,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, fy+1), SELBTZRange(~sy, :, ⊥:fy-1, :, gy))
             end
-            checker("SELBTZ-TwoSum-3CIQU-Y",
+            checker("SELBTZ-TwoSum-3IQU-Y",
                 diff_sign & !lby & !lbx &
                 (gy == ex) & (fy == gy) & (
                     ((fx > gx) & (ey == fx + (p+1))) |
@@ -12956,7 +12956,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx, fx+1), SELBTZRange(~sx, :, ⊥:fx-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3DEN-X",
+            checker("SELBTZ-TwoSum-3DEN2-X",
                 same_sign & lbx & !lby & (ex == gx + (p-1)) &
                 (fx + 1 == ey) & (fx + 1 > gx) &
                 (gx == fy + 2) & (fy > gy)
@@ -12966,7 +12966,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(~sy, 0, gx-1, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3DEN-Y",
+            checker("SELBTZ-TwoSum-3DEN2-Y",
                 same_sign & lby & !lbx & (ey == gy + (p-1)) &
                 (fy + 1 == ex) & (fy + 1 > gy) &
                 (gy == fx + 2) & (fx > gx)
@@ -12977,7 +12977,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3CEN-X",
+            checker("SELBTZ-TwoSum-3CEN3-X",
                 same_sign & lbx & lby & (ex > ey) &
                 (fx == ey) & (fx + 1 > gx) & (gx == fy + 2) &
                 ((ex == gx + (p-1)) | ((ex == gx + (p-2)) & (fy + 1 == gy)))
@@ -12987,7 +12987,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(sy, 0, gx-1, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3CEN-Y",
+            checker("SELBTZ-TwoSum-3CEN3-Y",
                 same_sign & lby & lbx & (ey > ex) &
                 (fy == ex) & (fy + 1 > gy) & (gy == fx + 2) &
                 ((ey == gy + (p-1)) | ((ey == gy + (p-2)) & (fx + 1 == gx)))
@@ -12998,13 +12998,13 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3DEF-X",
+            checker("SELBTZ-TwoSum-3DEF3-X",
                 same_sign & lbx & lby & (ex == gx + (p-1)) &
                 (fx + 1 == ey) & (fx + 1 == gx) & (gx > fy + 2)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, :, ex+1), SELBTZRange(sy, 1, gx-1, fy, gy))
             end
-            checker("SELBTZ-TwoSum-3DEF-Y",
+            checker("SELBTZ-TwoSum-3DEF3-Y",
                 same_sign & lby & lbx & (ey == gy + (p-1)) &
                 (fy + 1 == ex) & (fy + 1 == gy) & (gy > fx + 2)
             ) do lemma
@@ -13013,7 +13013,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 3 - CODIMENSION 4
 
-            checker("SELBTZ-TwoSum-3LMS-X",
+            checker("SELBTZ-TwoSum-3ELS0-X",
                 same_sign & !lbx & !lby & (ex == ey) &
                 (ey == gy) & (ey == fy + p) &
                 (ex < fx + (p-1)) & (ex == gx + (p-1))
@@ -13022,7 +13022,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+2:fx-1), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx+1, fx+1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-3LMS-Y",
+            checker("SELBTZ-TwoSum-3ELS0-Y",
                 same_sign & !lby & !lbx & (ey == ex) &
                 (ex == gx) & (ex == fx + p) &
                 (ey < fy + (p-1)) & (ey == gy + (p-1))
@@ -13032,7 +13032,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy+1, fy+1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-3DEL-X",
+            checker("SELBTZ-TwoSum-3DEL0-X",
                 same_sign & lbx & !lby & (ex == gx + (p-1)) &
                 (fx + 1 == ey) & (ey == gy) & (ey == fy + p) &
                 (ex + 1 > ey) & (fx > gx)
@@ -13046,7 +13046,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:fx-1, gs), SELBTZRange(:, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-3DEL-Y",
+            checker("SELBTZ-TwoSum-3DEL0-Y",
                 same_sign & lby & !lbx & (ey == gy + (p-1)) &
                 (fy + 1 == ex) & (ex == gx) & (ex == fx + p) &
                 (ey + 1 > ex) & (fy > gy)
@@ -13061,14 +13061,14 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3IPQ-X",
+            checker("SELBTZ-TwoSum-3IPQ1-X",
                 same_sign & lby & (gx == ey + 1) &
                 (ex == gy + p) & (fy == gy + 1) &
                 ((!lbx & (ex == gx) & (ex == fx + p)) | (lbx & (fx + 1 == gx)))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3IPQ-Y",
+            checker("SELBTZ-TwoSum-3IPQ1-Y",
                 same_sign & lbx & (gy == ex + 1) &
                 (ey == gx + p) & (fx == gx + 1) &
                 ((!lby & (ey == gy) & (ey == fy + p)) | (lby & (fy + 1 == gy)))
@@ -13076,7 +13076,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx, fx+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3PQR-X",
+            checker("SELBTZ-TwoSum-3PQR0-X",
                 same_sign & !lby & (gx == ey + 1) &
                 (ex == gy + p) & (ey == fy + 2) & (fy > gy) &
                 ((!lbx & (ex == gx) & (ex == fx + p)) | (lbx & (fx + 1 == gx)))
@@ -13085,7 +13085,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey-1, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3PQR-Y",
+            checker("SELBTZ-TwoSum-3PQR0-Y",
                 same_sign & !lbx & (gy == ex + 1) &
                 (ey == gx + p) & (ex == fx + 2) & (fx > gx) &
                 ((!lby & (ey == gy) & (ey == fy + p)) | (lby & (fy + 1 == gy)))
@@ -13155,14 +13155,14 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3DEFN-X",
+            checker("SELBTZ-TwoSum-3DEFN3-X",
                 same_sign & lbx & lby & (ex > ey) &
                 (fx + 1 == ey) & (fx + 1 == gx) & (gx == fy + 2) &
                 ((ex == gx + (p-1)) | ((ex == gx + (p-2)) & (fy + 1 == gy)))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, :, ex+1), SELBTZRange(sy, 0, gx-1, :, gy))
             end
-            checker("SELBTZ-TwoSum-3DEFN-Y",
+            checker("SELBTZ-TwoSum-3DEFN3-Y",
                 same_sign & lby & lbx & (ey > ex) &
                 (fy + 1 == ex) & (fy + 1 == gy) & (gy == fx + 2) &
                 ((ey == gy + (p-1)) | ((ey == gy + (p-2)) & (fx + 1 == gx)))
@@ -13187,14 +13187,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ex, ex+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3NOSV-X",
+            checker("SELBTZ-TwoSum-3NOSV0-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (fx > gx) &
                 (gx == gy + 1) & (fy + 1 == gy) & (ex == gy + (p-1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+1:⊤), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3NOSV-Y",
+            checker("SELBTZ-TwoSum-3NOSV0-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (fy > gy) &
                 (gy == gx + 1) & (fx + 1 == gx) & (ey == gx + (p-1))
@@ -13202,14 +13202,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gy+1:⊤), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3NPUV-X",
+            checker("SELBTZ-TwoSum-3NPUV1-X",
                 same_sign & !lbx & lby &
                 (ex > ey + 2) & (fx == gx) &
                 (gx == gy + 1) & (fy + 1 == gy) & (ex == gy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey+1, ey+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3NPUV-Y",
+            checker("SELBTZ-TwoSum-3NPUV1-Y",
                 same_sign & !lby & lbx &
                 (ey > ex + 2) & (fy == gy) &
                 (gy == gx + 1) & (fx + 1 == gx) & (ey == gx + p)
@@ -13283,7 +13283,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3JOSV0-X",
+            checker("SELBTZ-TwoSum-3JOSV1-X",
                 (same_sign != lbx) & (ex == fx + 2) & (gx + 1 < ex) & (gx > gy + 1) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
                     (!lby & (ex == ey + 1) & (fy == gy)) |
@@ -13292,7 +13292,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ⊥:fx-1, gx), SELBTZRange(sy != lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3JOSV0-Y",
+            checker("SELBTZ-TwoSum-3JOSV1-Y",
                 (same_sign != lby) & (ey == fy + 2) & (gy + 1 < ey) & (gy > gx + 1) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
                     (!lbx & (ey == ex + 1) & (fx == gx)) |
@@ -13302,7 +13302,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ⊥:fy-1, gy), SELBTZRange(sx != lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3JOSV1-X",
+            checker("SELBTZ-TwoSum-3JOSV2-X",
                 (same_sign != lbx) & (ex == fx + 2) & (gx + 2 < ex) & (gx > gy + 1) &
                 ((ex == gy + p) | (ex == gy + (p+1)) | (ex == gy + (p+2))) & (
                     (!lby & (ex == ey + 2) & (fy == gy)) |
@@ -13311,7 +13311,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, gx), SELBTZRange(sy != lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3JOSV1-Y",
+            checker("SELBTZ-TwoSum-3JOSV2-Y",
                 (same_sign != lby) & (ey == fy + 2) & (gy + 2 < ey) & (gy > gx + 1) &
                 ((ey == gx + p) | (ey == gx + (p+1)) | (ey == gx + (p+2))) & (
                     (!lbx & (ey == ex + 2) & (fx == gx)) |
@@ -13359,7 +13359,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fx+1, fx+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3DJMW-X",
+            checker("SELBTZ-TwoSum-3DMOW5-X",
                 diff_sign & !lbx & lby & (ex == ey + 2) &
                 (fx + 1 == ey) & (gx == fy + 1) & (ex == gy + (p+1))
             ) do lemma
@@ -13368,7 +13368,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3DJMW-Y",
+            checker("SELBTZ-TwoSum-3DMOW5-Y",
                 diff_sign & !lby & lbx & (ey == ex + 2) &
                 (fy + 1 == ex) & (gy == fx + 1) & (ey == gx + (p+1))
             ) do lemma
@@ -13378,7 +13378,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3FMPW-X",
+            checker("SELBTZ-TwoSum-3FMPW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (fx == fy) & (gx + 1 < ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
@@ -13386,7 +13386,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3FMPW-Y",
+            checker("SELBTZ-TwoSum-3FMPW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (fy == fx) & (gy + 1 < ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -13485,14 +13485,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex+1, ex+1), SELBTZRange(~sx, 0, ex-1, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3DFKO-X",
+            checker("SELBTZ-TwoSum-3DFKO2-X",
                 same_sign & lbx & !lby &
                 (fx + 1 == ey) & (gx == ey) & (gx > fy + 1) & (fy == gy) &
                 (ex < fy + p) & (ex == gy + (p-1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, :, ex+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3DFKO-Y",
+            checker("SELBTZ-TwoSum-3DFKO2-Y",
                 same_sign & lby & !lbx &
                 (fy + 1 == ex) & (gy == ex) & (gy > fx + 1) & (fx == gx) &
                 (ey < fx + p) & (ey == gx + (p-1))
@@ -13500,7 +13500,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BFPW-X",
+            checker("SELBTZ-TwoSum-3FPQW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (fx > fy) & (gx + 1 == ey) & (fx + 1 == gx) & (fy > gy)
             ) do lemma
@@ -13508,7 +13508,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, fx, fy+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BFPW-Y",
+            checker("SELBTZ-TwoSum-3FPQW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (fy > fx) & (gy + 1 == ex) & (fy + 1 == gy) & (fx > gx)
             ) do lemma
@@ -13517,7 +13517,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, fy, fx+1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3AJMOS0-X",
+            checker("SELBTZ-TwoSum-3JMOS0-X",
                 same_sign & !lbx & !lby &
                 (gx == fy + 1) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
@@ -13530,7 +13530,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3AJMOS0-Y",
+            checker("SELBTZ-TwoSum-3JMOS0-Y",
                 same_sign & !lby & !lbx &
                 (gy == fx + 1) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
@@ -13544,7 +13544,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gy+1:fy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3AJMOS1-X",
+            checker("SELBTZ-TwoSum-3JMOS1-X",
                 diff_sign & lbx & !lby &
                 (fx > fy + 1) & (gx == fy + 1) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
@@ -13557,7 +13557,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3AJMOS1-Y",
+            checker("SELBTZ-TwoSum-3JMOS1-Y",
                 diff_sign & lby & !lbx &
                 (fy > fx + 1) & (gy == fx + 1) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
@@ -13618,7 +13618,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), SELBTZRange(sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-3CFOSV-X",
+            checker("SELBTZ-TwoSum-3CFOSV1-X",
                 diff_sign & lby & (gx == ey + 1) &
                 (fy + 1 == gy) &
                 ((ex == gy + p) | (ex == gy + (p+1))) &
@@ -13626,7 +13626,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex, :, ex), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3CFOSV-Y",
+            checker("SELBTZ-TwoSum-3CFOSV1-Y",
                 diff_sign & lbx & (gy == ex + 1) &
                 (fx + 1 == gx) &
                 ((ey == gx + p) | (ey == gx + (p+1))) &
@@ -13635,7 +13635,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey, :, ey), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3FMPRW-X",
+            checker("SELBTZ-TwoSum-3FMPQW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (fx == fy) & (gx + 1 == ey) & (fx + 1 == gx) & (gx > gy)
             ) do lemma
@@ -13648,7 +13648,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs+1:fy-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-3FMPRW-Y",
+            checker("SELBTZ-TwoSum-3FMPQW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (fy == fx) & (gy + 1 == ex) & (fy + 1 == gy) & (gy > gx)
             ) do lemma
@@ -13662,14 +13662,14 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-3NOSUV-X",
+            checker("SELBTZ-TwoSum-3NOSUV0-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (fx == gx) &
                 (gx == gy + 1) & (fy + 1 == gy) & (ex == gy + (p-1))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, :, ex+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3NOSUV-Y",
+            checker("SELBTZ-TwoSum-3NOSUV0-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (fy == gy) &
                 (gy == gx + 1) & (fx + 1 == gx) & (ey == gx + (p-1))
@@ -13677,14 +13677,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3NPSUV-X",
+            checker("SELBTZ-TwoSum-3NPSUV1-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 2) & (fx == gx) &
                 (gx == gy + 1) & (fy + 1 == gy) & (ex == gy + p)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ey+1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3NPSUV-Y",
+            checker("SELBTZ-TwoSum-3NPSUV1-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 2) & (fy == gy) &
                 (gy == gx + 1) & (fx + 1 == gx) & (ey == gx + p)
@@ -13709,7 +13709,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fy, fy+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BHOSV-X",
+            checker("SELBTZ-TwoSum-3BHOSV1-X",
                 same_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
                     (!lby & (ex == ey + 1) & (fy == gy)) |
@@ -13718,7 +13718,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, ex-1), SELBTZRange(sy != lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BHOSV-Y",
+            checker("SELBTZ-TwoSum-3BHOSV1-Y",
                 same_sign & !lby & (ey == gy) & (ey == fy + p) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
                     (!lbx & (ey == ex + 1) & (fx == gx)) |
@@ -13728,7 +13728,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, ey-1), SELBTZRange(sx != lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BHOVW-X",
+            checker("SELBTZ-TwoSum-3BHSVW0-X",
                 same_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ey == gy + (p-1)) & (
                     (!lby & (ex == ey) & (fy == gy)) |
@@ -13737,7 +13737,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex+1, :, ex+1), SELBTZRange(sy != lby, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BHOVW-Y",
+            checker("SELBTZ-TwoSum-3BHSVW0-Y",
                 same_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ex == gx + (p-1)) & (
                     (!lbx & (ey == ex) & (fx == gx)) |
@@ -13747,14 +13747,14 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, :, ey+1, :, ey+1), SELBTZRange(sx != lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-3BHIOVW-X",
+            checker("SELBTZ-TwoSum-3BHOVW1-X",
                 diff_sign & !lbx & (ex == gx) & (ex == fx + p) &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 lby & (fy + 1 == gy)
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, :, ex-1, :, ex-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-3BHIOVW-Y",
+            checker("SELBTZ-TwoSum-3BHOVW1-Y",
                 diff_sign & !lby & (ey == gy) & (ey == fy + p) &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 lbx & (fx + 1 == gx)
@@ -16113,23 +16113,6 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5P0-X",
-                (same_sign != lbx) & !lby &
-                (ex > ey + 1) & (fx + 1 < ey) & (fx > fy) & (gx < fy) &
-                (ex == gy + p)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, fx+1), SELBTZRange(:, :, gy, :, gy))
-                add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
-            end
-            checker("SELBTZ-TwoSum-5P0-Y",
-                (same_sign != lby) & !lbx &
-                (ey > ex + 1) & (fy + 1 < ex) & (fy > fx) & (gy < fx) &
-                (ey == gx + p)
-            ) do lemma
-                add_case!(lemma, SELBTZRange(sy, lby, ey, ex, fy+1), SELBTZRange(:, :, gx, :, gx))
-                add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
-            end
-
             checker("SELBTZ-TwoSum-5P1-X",
                 (same_sign != lbx) & (ex > ey + 2) &
                 (fx > fy) & (gx < fy) &
@@ -16145,6 +16128,23 @@ function check_selbtz_two_sum_lemmas(
                 ((lbx & (fy < ex)) | (fy == ex))
             ) do lemma
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex+1, gx+2:fy), SELBTZRange(:, :, gx, :, gx))
+            end
+
+            checker("SELBTZ-TwoSum-5P3-X",
+                (same_sign != lbx) & !lby &
+                (ex > ey + 1) & (fx + 1 < ey) & (fx > fy) & (gx < fy) &
+                (ex == gy + p)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, fx+1), SELBTZRange(:, :, gy, :, gy))
+                add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
+            end
+            checker("SELBTZ-TwoSum-5P3-Y",
+                (same_sign != lby) & !lbx &
+                (ey > ex + 1) & (fy + 1 < ex) & (fy > fx) & (gy < fx) &
+                (ey == gx + p)
+            ) do lemma
+                add_case!(lemma, SELBTZRange(sy, lby, ey, ex, fy+1), SELBTZRange(:, :, gx, :, gx))
+                add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
             checker("SELBTZ-TwoSum-5Z2-X",
@@ -16193,7 +16193,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 5 - CODIMENSION 2
 
-            checker("SELBTZ-TwoSum-5CM0-X",
+            checker("SELBTZ-TwoSum-5CM3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (ex == gx + (p-1)) &
                 (fx > fy + 2) & (gy + 1 < fx) & (gy > gx)
@@ -16212,7 +16212,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, fs, gx+2:fs-1), SELBTZRange(sy, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-5CM0-Y",
+            checker("SELBTZ-TwoSum-5CM3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (ey == gy + (p-1)) &
                 (fy > fx + 2) & (gx + 1 < fy) & (gx > gy)
@@ -16232,7 +16232,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5CO0-X",
+            checker("SELBTZ-TwoSum-5CO3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx < fy) &
                 (fx > fy + 2) & (gx > gy) &
@@ -16244,7 +16244,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CO0-Y",
+            checker("SELBTZ-TwoSum-5CO3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy < fx) &
                 (fy > fx + 2) & (gy > gx) &
@@ -16276,7 +16276,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5OW1-X",
+            checker("SELBTZ-TwoSum-5OW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 < ey) & (fx > fy + 1) & (gx < fy)
@@ -16285,7 +16285,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx+1, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5OW1-Y",
+            checker("SELBTZ-TwoSum-5OW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 < ex) & (fy > fx + 1) & (gy < fx)
@@ -16864,7 +16864,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5CR3-X",
+            checker("SELBTZ-TwoSum-5CT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx < fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -16897,7 +16897,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs, gs), SELBTZRange(:, :, ⊥:ex-p, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CR3-Y",
+            checker("SELBTZ-TwoSum-5CT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy < fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -16931,7 +16931,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5CR4-X",
+            checker("SELBTZ-TwoSum-5CT4-X",
                 diff_sign & !lbx & !lby &
                 (fx == ey) & (gx < fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -16964,7 +16964,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs, gs), SELBTZRange(:, :, ⊥:ex-(p+1), :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CR4-Y",
+            checker("SELBTZ-TwoSum-5CT4-Y",
                 diff_sign & !lby & !lbx &
                 (fy == ex) & (gy < fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -16998,7 +16998,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5CR5-X",
+            checker("SELBTZ-TwoSum-5CT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx < fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -17033,7 +17033,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 1, ex-1, gs-1, gs), SELBTZRange(:, :, gy+1:ex-(p+2), :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CR5-Y",
+            checker("SELBTZ-TwoSum-5CT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy < fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -17303,7 +17303,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex+1, gy+1:fy), SELBTZRange(sx != lbx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DR0-X",
+            checker("SELBTZ-TwoSum-5DI0-X",
                 same_sign & !lbx & !lby &
                 (ex > ey + 2) & (ex > gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -17312,7 +17312,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey+1, ⊥:fy), SELBTZRange(:, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, ⊥:fy-1), SELBTZRange(:, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DR0-Y",
+            checker("SELBTZ-TwoSum-5DI0-Y",
                 same_sign & !lby & !lbx &
                 (ey > ex + 2) & (ey > gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -17322,7 +17322,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex, ⊥:fx-1), SELBTZRange(:, :, ⊥:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DR3-X",
+            checker("SELBTZ-TwoSum-5DI3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex > gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 < fy) & (gx > gy)
@@ -17331,7 +17331,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, ⊥:fy), SELBTZRange(:, :, ⊥:ex-p, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ⊥:fy-1), SELBTZRange(:, :, ⊥:ex-p, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DR3-Y",
+            checker("SELBTZ-TwoSum-5DI3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey > gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 < fx) & (gy > gx)
@@ -17341,7 +17341,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, ⊥:fx-1), SELBTZRange(:, :, ⊥:ey-p, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DR5-X",
+            checker("SELBTZ-TwoSum-5DI5-X",
                 diff_sign & !lbx & lby &
                 (ex > ey + 2) & (ex > gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -17350,7 +17350,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, ⊥:fy), SELBTZRange(:, :, ⊥:ex-(p+2), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, ⊥:fy-1), SELBTZRange(:, :, ⊥:ex-(p+2), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DR5-Y",
+            checker("SELBTZ-TwoSum-5DI5-Y",
                 diff_sign & !lby & lbx &
                 (ey > ex + 2) & (ey > gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -17360,7 +17360,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, ⊥:fx-1), SELBTZRange(:, :, ⊥:ey-(p+2), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DR6-X",
+            checker("SELBTZ-TwoSum-5DI6-X",
                 diff_sign & lbx & !lby &
                 (ex > ey + 2) & (ex > gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -17369,7 +17369,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey+1, ⊥:fy), SELBTZRange(:, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy-1), SELBTZRange(:, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DR6-Y",
+            checker("SELBTZ-TwoSum-5DI6-Y",
                 diff_sign & lby & !lbx &
                 (ey > ex + 2) & (ey > gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -17501,7 +17501,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5PW-X",
+            checker("SELBTZ-TwoSum-5PW3-X",
                 (same_sign != lbx) & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (fx > fy) & (gx < fy) &
                 (ex > fx + 3) & (ex > fy + 3)
@@ -17509,7 +17509,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, fx+1), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ex-2, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5PW-Y",
+            checker("SELBTZ-TwoSum-5PW3-Y",
                 (same_sign != lby) & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (fy > fx) & (gy < fx) &
                 (ey > fy + 3) & (ey > fx + 3)
@@ -17520,7 +17520,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 5 - CODIMENSION 3
 
-            checker("SELBTZ-TwoSum-5CMR0-X",
+            checker("SELBTZ-TwoSum-5CMT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 < fx) & (gy > gx)
@@ -17542,7 +17542,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, fs, gx+2:fs-2), SELBTZRange(sy, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-5CMR0-Y",
+            checker("SELBTZ-TwoSum-5CMT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 < fy) & (gx > gy)
@@ -17565,7 +17565,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5COR0-X",
+            checker("SELBTZ-TwoSum-5COT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx < fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -17588,7 +17588,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, fs, gy+2:fs-2), SELBTZRange(sy, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5COR0-Y",
+            checker("SELBTZ-TwoSum-5COT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy < fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -17631,7 +17631,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5IOW1-X",
+            checker("SELBTZ-TwoSum-5IOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 < ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -17640,7 +17640,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx+1, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5IOW1-Y",
+            checker("SELBTZ-TwoSum-5IOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 < ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -17782,7 +17782,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ex, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLO0-X",
+            checker("SELBTZ-TwoSum-5CLO3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx > fy + 2) & (gx > gy) &
@@ -17795,7 +17795,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs:fx-1, gs), SELBTZRange(~sy, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CLO0-Y",
+            checker("SELBTZ-TwoSum-5CLO3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy > fx + 2) & (gy > gx) &
@@ -17934,7 +17934,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5LOW1-X",
+            checker("SELBTZ-TwoSum-5LOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 < ey) & (fx > fy + 1) & (gx == fy)
@@ -17944,7 +17944,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx:fx+1, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5LOW1-Y",
+            checker("SELBTZ-TwoSum-5LOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 < ex) & (fy > fx + 1) & (gy == fx)
@@ -17955,7 +17955,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DMR-X",
+            checker("SELBTZ-TwoSum-5DIM3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy + 1 < fy) & (gy > gx)
@@ -17964,7 +17964,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+2:fy), SELBTZRange(:, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5DMR-Y",
+            checker("SELBTZ-TwoSum-5DIM3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx + 1 < fx) & (gx > gy)
@@ -17974,7 +17974,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5DOR3-X",
+            checker("SELBTZ-TwoSum-5DIO3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex == gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 < fy) & (gx > gy)
@@ -17983,7 +17983,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DOR3-Y",
+            checker("SELBTZ-TwoSum-5DIO3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey == gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 < fx) & (gy > gx)
@@ -17993,7 +17993,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DOR5-X",
+            checker("SELBTZ-TwoSum-5DIO5-X",
                 diff_sign & !lbx & lby &
                 (ex > ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -18002,7 +18002,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DOR5-Y",
+            checker("SELBTZ-TwoSum-5DIO5-Y",
                 diff_sign & !lby & lbx &
                 (ey > ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -18012,7 +18012,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DPR0-X",
+            checker("SELBTZ-TwoSum-5DIP0-X",
                 same_sign & !lbx & !lby &
                 (ex > ey + 2) & (ex == gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -18021,7 +18021,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey+1, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DPR0-Y",
+            checker("SELBTZ-TwoSum-5DIP0-Y",
                 same_sign & !lby & !lbx &
                 (ey > ex + 2) & (ey == gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -18031,7 +18031,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DPR6-X",
+            checker("SELBTZ-TwoSum-5DIP6-X",
                 diff_sign & lbx & !lby &
                 (ex > ey + 2) & (ex == gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -18040,7 +18040,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey+1, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DPR6-Y",
+            checker("SELBTZ-TwoSum-5DIP6-Y",
                 diff_sign & lby & !lbx &
                 (ey > ex + 2) & (ey == gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -18121,7 +18121,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DOW-X",
+            checker("SELBTZ-TwoSum-5DOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx > fy + 1) & (gx < fy)
@@ -18130,7 +18130,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fx-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DOW-Y",
+            checker("SELBTZ-TwoSum-5DOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy > fx + 1) & (gy < fx)
@@ -18181,7 +18181,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy-1, fy-1), SELBTZRange(:, :, ⊥:ey-p, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5IOS-X",
+            checker("SELBTZ-TwoSum-5IOS0-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & ((ex == gy + (p-1)) | (ex == gy + p)) &
                 (fx == fy + 1) & (gx < fy) & (gx > gy)
@@ -18198,7 +18198,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+3:fy, gs), SELBTZRange(sy, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5IOS-Y",
+            checker("SELBTZ-TwoSum-5IOS0-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & ((ey == gx + (p-1)) | (ey == gx + p)) &
                 (fy == fx + 1) & (gy < fx) & (gy > gx)
@@ -18266,7 +18266,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-2, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLP1-X",
+            checker("SELBTZ-TwoSum-5CLP5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx > fy + 2) & (gx > gy) &
@@ -18282,7 +18282,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs+1:fy-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CLP1-Y",
+            checker("SELBTZ-TwoSum-5CLP5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy > fx + 2) & (gy > gx) &
@@ -18377,7 +18377,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx, fx+1), SELBTZRange(sx, :, gx+1:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLR3-X",
+            checker("SELBTZ-TwoSum-5CLT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -18398,7 +18398,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy-1, fy), SELBTZRange(sy, :, gy+1:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5CLR3-Y",
+            checker("SELBTZ-TwoSum-5CLT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -18420,7 +18420,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx-1, fx), SELBTZRange(sx, :, gx+1:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLR4-X",
+            checker("SELBTZ-TwoSum-5CLT4-X",
                 diff_sign & !lbx & !lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -18441,7 +18441,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy-1, fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy-1, fy), SELBTZRange(~sy, :, gy+1:ex-(p+2), :, gy))
             end
-            checker("SELBTZ-TwoSum-5CLR4-Y",
+            checker("SELBTZ-TwoSum-5CLT4-Y",
                 diff_sign & !lby & !lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -18463,7 +18463,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, fx-1, fx), SELBTZRange(~sx, :, gx+1:ey-(p+2), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLR5-X",
+            checker("SELBTZ-TwoSum-5CLT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -18482,7 +18482,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, fy+1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fy, fy+1), SELBTZRange(~sy, :, gy+1:ex-(p+2), :, gy))
             end
-            checker("SELBTZ-TwoSum-5CLR5-Y",
+            checker("SELBTZ-TwoSum-5CLT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -18554,7 +18554,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ey-2, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKR0-X",
+            checker("SELBTZ-TwoSum-5DIK0-X",
                 same_sign & !lbx & !lby &
                 (ex > ey + 2) & (ex > gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -18564,7 +18564,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, ⊥:fy-1), SELBTZRange(sy, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, ⊥:fy-2), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKR0-Y",
+            checker("SELBTZ-TwoSum-5DIK0-Y",
                 same_sign & !lby & !lbx &
                 (ey > ex + 2) & (ey > gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -18575,7 +18575,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex, ⊥:fx-2), SELBTZRange(~sx, :, ⊥:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKR3-X",
+            checker("SELBTZ-TwoSum-5DIK3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex > gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 == fy) & (gx > gy)
@@ -18585,7 +18585,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ⊥:fy-1), SELBTZRange(~sy, :, ⊥:ex-p, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ⊥:fy-2), SELBTZRange(sy, :, ⊥:ex-p, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKR3-Y",
+            checker("SELBTZ-TwoSum-5DIK3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey > gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 == fx) & (gy > gx)
@@ -18596,7 +18596,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, ⊥:fx-2), SELBTZRange(sx, :, ⊥:ey-p, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKR5-X",
+            checker("SELBTZ-TwoSum-5DIK5-X",
                 diff_sign & !lbx & lby &
                 (ex > ey + 2) & (ex > gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -18606,7 +18606,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, ⊥:fy-1), SELBTZRange(~sy, :, ⊥:ex-(p+2), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, ⊥:fy-2), SELBTZRange(sy, :, ⊥:ex-(p+2), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKR5-Y",
+            checker("SELBTZ-TwoSum-5DIK5-Y",
                 diff_sign & !lby & lbx &
                 (ey > ex + 2) & (ey > gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -18617,7 +18617,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, ⊥:fx-2), SELBTZRange(sx, :, ⊥:ey-(p+2), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKR6-X",
+            checker("SELBTZ-TwoSum-5DIK6-X",
                 diff_sign & lbx & !lby &
                 (ex > ey + 2) & (ex > gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -18627,7 +18627,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy-1), SELBTZRange(sy, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy-2), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKR6-Y",
+            checker("SELBTZ-TwoSum-5DIK6-Y",
                 diff_sign & lby & !lbx &
                 (ey > ex + 2) & (ey > gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -18780,7 +18780,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5EIM-X",
+            checker("SELBTZ-TwoSum-5HIM7-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy < fx) & (gy > gx)
@@ -18797,7 +18797,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+3:fy, gs), SELBTZRange(sy, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-5EIM-Y",
+            checker("SELBTZ-TwoSum-5HIM7-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx < fy) & (gx > gy)
@@ -18838,7 +18838,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gy+1:fy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DLOW-X",
+            checker("SELBTZ-TwoSum-5DLOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx > fy + 1) & (gx == fy)
@@ -18848,7 +18848,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, :, ex-1, fx, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DLOW-Y",
+            checker("SELBTZ-TwoSum-5DLOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy > fx + 1) & (gy == fx)
@@ -18859,7 +18859,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gy+1:fy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLOR0-X",
+            checker("SELBTZ-TwoSum-5CLOT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -18870,7 +18870,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy+1, fy+1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5CLOR0-Y",
+            checker("SELBTZ-TwoSum-5CLOT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -18882,7 +18882,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx+1, fx+1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5ILOS-X",
+            checker("SELBTZ-TwoSum-5ILOS0-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & ((ex == gy + (p-1)) | (ex == gy + p)) &
                 (fx == fy + 1) & (gx == fy) & (gx > gy)
@@ -18891,7 +18891,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gx, gy+2:gx-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, fx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5ILOS-Y",
+            checker("SELBTZ-TwoSum-5ILOS0-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & ((ey == gx + (p-1)) | (ey == gx + p)) &
                 (fy == fx + 1) & (gy == fx) & (gy > gx)
@@ -18992,7 +18992,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5DMRV-X",
+            checker("SELBTZ-TwoSum-5DIMV3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy + 1 == fy) & (gy > gx)
@@ -19002,7 +19002,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gx+2:gy), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gx+2:gy-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5DMRV-Y",
+            checker("SELBTZ-TwoSum-5DIMV3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx + 1 == fx) & (gx > gy)
@@ -19013,7 +19013,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gy+2:gx-1), SELBTZRange(sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5DKOR3-X",
+            checker("SELBTZ-TwoSum-5DIKO3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex == gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 == fy) & (gx > gy)
@@ -19023,7 +19023,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, gy+2:fy-2), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKOR3-Y",
+            checker("SELBTZ-TwoSum-5DIKO3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey == gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 == fx) & (gy > gx)
@@ -19034,7 +19034,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, gx+2:fx-2), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKOR5-X",
+            checker("SELBTZ-TwoSum-5DIKO5-X",
                 diff_sign & !lbx & lby &
                 (ex > ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19044,7 +19044,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, ey, gy+2:fy-2), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKOR5-Y",
+            checker("SELBTZ-TwoSum-5DIKO5-Y",
                 diff_sign & !lby & lbx &
                 (ey > ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19055,7 +19055,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, gx+2:fx-2), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKPR0-X",
+            checker("SELBTZ-TwoSum-5DIKP0-X",
                 same_sign & !lbx & !lby &
                 (ex > ey + 2) & (ex == gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19065,7 +19065,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gy+2:fy-2), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKPR0-Y",
+            checker("SELBTZ-TwoSum-5DIKP0-Y",
                 same_sign & !lby & !lbx &
                 (ey > ex + 2) & (ey == gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19076,7 +19076,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ex, gx+2:fx-2), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKPR6-X",
+            checker("SELBTZ-TwoSum-5DIKP6-X",
                 diff_sign & lbx & !lby &
                 (ex > ey + 2) & (ex == gy + p) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19086,7 +19086,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy-2), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKPR6-Y",
+            checker("SELBTZ-TwoSum-5DIKP6-Y",
                 diff_sign & lby & !lbx &
                 (ey > ex + 2) & (ey == gx + p) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19097,7 +19097,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ex, gx+2:fx-2), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DORS-X",
+            checker("SELBTZ-TwoSum-5DIOS-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 2) & ((ex == gy + p) | (ex == gy + (p+1))) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -19106,7 +19106,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, ~lbx, ex, ey, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DORS-Y",
+            checker("SELBTZ-TwoSum-5DIOS-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 2) & ((ey == gx + p) | (ey == gx + (p+1))) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -19116,7 +19116,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DORW-X",
+            checker("SELBTZ-TwoSum-5DIOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 < fy)
@@ -19125,7 +19125,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex-1, fx, gy+2:fy), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DORW-Y",
+            checker("SELBTZ-TwoSum-5DIOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 < fx)
@@ -19156,7 +19156,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5IKOW1-X",
+            checker("SELBTZ-TwoSum-5IKOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 < ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19166,7 +19166,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-2), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5IKOW1-Y",
+            checker("SELBTZ-TwoSum-5IKOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 < ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19177,7 +19177,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gx+2:fx-2), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CKMR2-X",
+            checker("SELBTZ-TwoSum-5CKMT2-X",
                 same_sign & lbx & !lby &
                 (fx == ey) & (gx + 1 == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -19194,7 +19194,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(:, :, gy+1:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5CKMR2-Y",
+            checker("SELBTZ-TwoSum-5CKMT2-Y",
                 same_sign & lby & !lbx &
                 (fy == ex) & (gy + 1 == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -19212,7 +19212,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx, fx+1), SELBTZRange(:, :, gx+1:ey-(p+1), :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5CLPR1-X",
+            checker("SELBTZ-TwoSum-5CLPT5-X",
                 diff_sign & !lbx & lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -19228,7 +19228,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs+1:fy-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-5CLPR1-Y",
+            checker("SELBTZ-TwoSum-5CLPT5-Y",
                 diff_sign & !lby & lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -19245,7 +19245,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5CLMR2-X",
+            checker("SELBTZ-TwoSum-5CLMT2-X",
                 same_sign & lbx & !lby &
                 (fx == ey) & (gx == fy) &
                 (fx == fy + 2) & (gx > gy) &
@@ -19256,7 +19256,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy, fy+1), SELBTZRange(sy, :, gy+1:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-5CLMR2-Y",
+            checker("SELBTZ-TwoSum-5CLMT2-Y",
                 same_sign & lby & !lbx &
                 (fy == ex) & (gy == fx) &
                 (fy == fx + 2) & (gy > gx) &
@@ -19295,7 +19295,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, fx+1, fx+1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5BCMR-X",
+            checker("SELBTZ-TwoSum-5BCMT3-X",
                 same_sign & lbx & lby &
                 (fx == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -19310,7 +19310,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:gy-1, gs), SELBTZRange(:, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-5BCMR-Y",
+            checker("SELBTZ-TwoSum-5BCMT3-Y",
                 same_sign & lby & lbx &
                 (fy == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -19326,7 +19326,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5EIMV-X",
+            checker("SELBTZ-TwoSum-5EIMV4-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy + 1 == fy) & (gy > gx)
@@ -19336,7 +19336,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx, gx+2:gy), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx, gx+2:gy-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5EIMV-Y",
+            checker("SELBTZ-TwoSum-5EIMV4-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx + 1 == fx) & (gx > gy)
@@ -19347,7 +19347,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, fy, gy+2:gx-1), SELBTZRange(sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5BDMV-X",
+            checker("SELBTZ-TwoSum-5BDMT3-X",
                 same_sign & lbx & lby &
                 (fx + 1 == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -19358,7 +19358,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+2:gy), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx, gx+2:gy-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5BDMV-Y",
+            checker("SELBTZ-TwoSum-5BDMT3-Y",
                 same_sign & lby & lbx &
                 (fy + 1 == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -19370,7 +19370,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy, gy+2:gx-1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5BEMV0-X",
+            checker("SELBTZ-TwoSum-5BHMT7-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (ex == gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -19381,7 +19381,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gy, gx+2:gy), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gy, gx+2:gy-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5BEMV0-Y",
+            checker("SELBTZ-TwoSum-5BHMT7-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (ey == gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -19393,7 +19393,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, gx, gy+2:gx-1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5BEMV1-X",
+            checker("SELBTZ-TwoSum-5BEMT4-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 2) & (gy + 1 == fx) & (gy > gx)
@@ -19404,7 +19404,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx+1, gx+2:gy), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx+1, gx+2:gy-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5BEMV1-Y",
+            checker("SELBTZ-TwoSum-5BEMT4-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 2) & (gx + 1 == fy) & (gx > gy)
@@ -19416,7 +19416,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, fy+1, gy+2:gx-1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5BEIM0-X",
+            checker("SELBTZ-TwoSum-5BHIM7-X",
                 same_sign & !lbx & lby &
                 (ex == ey + 1) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy == fx) & (gy > gx)
@@ -19430,7 +19430,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:fx-1, gs), SELBTZRange(:, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-5BEIM0-Y",
+            checker("SELBTZ-TwoSum-5BHIM7-Y",
                 same_sign & !lby & lbx &
                 (ey == ex + 1) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx == fy) & (gx > gy)
@@ -19445,7 +19445,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-5BEIM2-X",
+            checker("SELBTZ-TwoSum-5BEMV2-X",
                 same_sign & lby & !lbx & (ey == ex) & (ey == gx + (p-1)) &
                 (gy == fx) & (gy > gx) & (fy + 1 == gy)
             ) do lemma
@@ -19453,7 +19453,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, ex-1, gx+2:fx), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, ex-1, gx+2:fx-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5BEIM2-Y",
+            checker("SELBTZ-TwoSum-5BEMV2-Y",
                 same_sign & lbx & !lby & (ex == ey) & (ex == gy + (p-1)) &
                 (gx == fy) & (gx > gy) & (fx + 1 == gx)
             ) do lemma
@@ -19464,7 +19464,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 5 - CODIMENSION 5
 
-            checker("SELBTZ-TwoSum-5DEHR-X",
+            checker("SELBTZ-TwoSum-5BDHIM0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gy + 1 == fy) &
                 (gx < gy) & (ex == gx + (p-1))
@@ -19478,7 +19478,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx-1, gx+2:gy-1), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx-1, fx-1), SELBTZRange(:, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5DEHR-Y",
+            checker("SELBTZ-TwoSum-5BDHIM0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gx + 1 == fx) &
                 (gy < gx) & (ey == gy + (p-1))
@@ -19493,7 +19493,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy-1, fy-1), SELBTZRange(:, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-5DKORS0-X",
+            checker("SELBTZ-TwoSum-5DIKOS-X",
                 (same_sign != lbx) & !lby &
                 (ex == ey + 2) & ((ex == gy + p) | (ex == gy + (p+1))) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19503,7 +19503,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, lbx, ex, ey, gy+2:fy-2), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKORS0-Y",
+            checker("SELBTZ-TwoSum-5DIKOS-Y",
                 (same_sign != lby) & !lbx &
                 (ey == ex + 2) & ((ey == gx + p) | (ey == gx + (p+1))) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19514,7 +19514,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey, ex, gx+2:fx-2), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKORS1-X",
+            checker("SELBTZ-TwoSum-5DHIKO0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy) &
                 (gx > gy) & (ex == gy + (p-1))
@@ -19528,7 +19528,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx-1, gy+2:gx-1), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx-1, fx-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKORS1-Y",
+            checker("SELBTZ-TwoSum-5DHIKO0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx) &
                 (gy > gx) & (ey == gx + (p-1))
@@ -19543,7 +19543,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy-1, fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKORW-X",
+            checker("SELBTZ-TwoSum-5DIKOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy)
@@ -19553,7 +19553,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx, gy+2:fy-2), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKORW-Y",
+            checker("SELBTZ-TwoSum-5DIKOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx)
@@ -19564,7 +19564,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, fy, gx+2:fx-2), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKPRW0-X",
+            checker("SELBTZ-TwoSum-5DHIKP0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy) &
                 (gx > gy) & (ex == gy + p)
@@ -19581,7 +19581,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fy-1, fy-1), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, fy-2, fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKPRW0-Y",
+            checker("SELBTZ-TwoSum-5DHIKP0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx) &
                 (gy > gx) & (ey == gx + p)
@@ -19599,7 +19599,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, fx-2, fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5DKPRW6-X",
+            checker("SELBTZ-TwoSum-5DHIKP1-X",
                 diff_sign & lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gx + 1 == fy) &
                 (gx > gy) & (ex == gy + p)
@@ -19611,7 +19611,7 @@ function check_selbtz_two_sum_lemmas(
                 end
                 add_case!(lemma, SELBTZRange(sx, 0, ex, gx, gx), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-5DKPRW6-Y",
+            checker("SELBTZ-TwoSum-5DHIKP1-Y",
                 diff_sign & lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gy + 1 == fx) &
                 (gy > gx) & (ey == gx + p)
@@ -19624,7 +19624,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, gy, gy), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-5BDEHR-X",
+            checker("SELBTZ-TwoSum-5DHIMV0-X",
                 same_sign & !lbx & !lby &
                 (ex == ey + 1) & (fx + 1 == ey) & (fx == fy + 1) & (gy == fy) &
                 (gx < gy) & (ex == gx + (p-1))
@@ -19636,7 +19636,7 @@ function check_selbtz_two_sum_lemmas(
                 end
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, fx-1, fx-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-5BDEHR-Y",
+            checker("SELBTZ-TwoSum-5DHIMV0-Y",
                 same_sign & !lby & !lbx &
                 (ey == ex + 1) & (fy + 1 == ex) & (fy == fx + 1) & (gx == fx) &
                 (gy < gx) & (ey == gy + (p-1))
@@ -19929,7 +19929,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey-1, ex, gx+2:fx), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6Z0-X",
+            checker("SELBTZ-TwoSum-6Z2-X",
                 same_sign & lbx & (ex > ey) & (
                     (!lby & (fx < fy)) |
                     (lby & (fx == fy))
@@ -19940,7 +19940,7 @@ function check_selbtz_two_sum_lemmas(
             ) do lemma
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ex-(p-3):fy), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
             end
-            checker("SELBTZ-TwoSum-6Z0-Y",
+            checker("SELBTZ-TwoSum-6Z2-Y",
                 same_sign & lby & (ey > ex) & (
                     (!lbx & (fy < fx)) |
                     (lbx & (fy == fx))
@@ -19952,7 +19952,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex, ey-(p-3):fx), SELBTZRange(:, :, ey-(p-1), :, ey-(p-1)))
             end
 
-            checker("SELBTZ-TwoSum-6Z1-X",
+            checker("SELBTZ-TwoSum-6Z3-X",
                 same_sign & lbx & lby & (ex > ey) &
                 (fx < fy) & (
                     ((ex == gx + (p-1)) & (gx < gy) & (gy < fx)) |
@@ -19962,7 +19962,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, fy+1), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ex-(p-3):fy-1), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
             end
-            checker("SELBTZ-TwoSum-6Z1-Y",
+            checker("SELBTZ-TwoSum-6Z3-Y",
                 same_sign & lby & lbx & (ey > ex) &
                 (fy < fx) & (
                     ((ey == gy + (p-1)) & (gy < gx) & (gx < fy)) |
@@ -19975,7 +19975,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 6 - CODIMENSION 2
 
-            checker("SELBTZ-TwoSum-6F12-X",
+            checker("SELBTZ-TwoSum-6FZ11-X",
                 same_sign & lbx & !lby &
                 (ex > ey) & (fx == fy) & (
                     ((ex == gx + (p-1)) & (fy > gy + 1) & (gy > gx)) |
@@ -19985,7 +19985,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey, ey), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey-1:ey, ex-(p-3):fy-1), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
             end
-            checker("SELBTZ-TwoSum-6F12-Y",
+            checker("SELBTZ-TwoSum-6FZ11-Y",
                 same_sign & lby & !lbx &
                 (ey > ex) & (fy == fx) & (
                     ((ey == gy + (p-1)) & (fx > gx + 1) & (gx > gy)) |
@@ -20506,7 +20506,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6OW1-X",
+            checker("SELBTZ-TwoSum-6OW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fy > fx + 1) & (gx < fx)
@@ -20516,7 +20516,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx:fx), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6OW1-Y",
+            checker("SELBTZ-TwoSum-6OW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fx > fy + 1) & (gy < fy)
@@ -20550,7 +20550,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ex+1, fx, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KL0-X",
+            checker("SELBTZ-TwoSum-6KL1-X",
                 diff_sign & lbx & !lby & (ex > ey + 1) & (ex > gy + p) &
                 (gx == fy) & (ex > fy + 3) & (fy == fx + 1) & (gx > gy)
             ) do lemma
@@ -20558,7 +20558,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy), SELBTZRange(~sy, :, ⊥:ex-(p+1), :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, ⊥:fy-1), SELBTZRange(sy, :, ⊥:ex-(p+1), :, gy))
             end
-            checker("SELBTZ-TwoSum-6KL0-Y",
+            checker("SELBTZ-TwoSum-6KL1-Y",
                 diff_sign & lby & !lbx & (ey > ex + 1) & (ey > gx + p) &
                 (gy == fx) & (ey > fx + 3) & (fx == fy + 1) & (gy > gx)
             ) do lemma
@@ -20603,7 +20603,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 6 - CODIMENSION 3
 
-            checker("SELBTZ-TwoSum-6F13-X",
+            checker("SELBTZ-TwoSum-6FGZ11-X",
                 same_sign & lbx & !lby &
                 (ex > ey) & (fx == fy) & (
                     ((ex == gx + (p-1)) & (fy == gy + 1) & (gy > gx)) |
@@ -20616,7 +20616,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey-1, ex-(p-3):fy-1), SELBTZRange(sy, :, ex-(p-1), :, ex-(p-1)))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ey-1, ex-(p-3):fy-2), SELBTZRange(~sy, :, ex-(p-1), :, ex-(p-1)))
             end
-            checker("SELBTZ-TwoSum-6F13-Y",
+            checker("SELBTZ-TwoSum-6FGZ11-Y",
                 same_sign & lby & !lbx &
                 (ey > ex) & (fy == fx) & (
                     ((ey == gy + (p-1)) & (fx == gx + 1) & (gx > gy)) |
@@ -20630,7 +20630,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ex-1, ey-(p-3):fx-2), SELBTZRange(~sx, :, ey-(p-1), :, ey-(p-1)))
             end
 
-            checker("SELBTZ-TwoSum-6EF0",
+            checker("SELBTZ-TwoSum-6EFZ0",
                 same_sign & (lbx == lby) &
                 (ex == ey) & (fx == fy) &
                 (fx > gx) & (fy > gy) & (
@@ -20641,7 +20641,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, lbx, ex+1, fx+1, ex-(p-3):fx), SELBTZRange(:, :, ex-(p-1), :, ex-(p-1)))
             end
 
-            checker("SELBTZ-TwoSum-6EF1",
+            checker("SELBTZ-TwoSum-6EFZ11",
                 same_sign & (lbx != lby) &
                 (ex == ey) & (fx == fy) & (
                     ((ex == gx + (p-1)) & (fy > gy + 1) & (gy > gx)) |
@@ -20704,7 +20704,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ex, gy+1:fy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6EKM0-X",
+            checker("SELBTZ-TwoSum-6EKM3-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 < fx) & (gy > gx)
@@ -20713,7 +20713,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy+1, gx+2:fx), SELBTZRange(:, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6EKM0-Y",
+            checker("SELBTZ-TwoSum-6EKM3-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 < fy) & (gx > gy)
@@ -20723,7 +20723,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, fx, gy+2:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-6EMT-X",
+            checker("SELBTZ-TwoSum-6EIM4-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fx == fy + 1) & (gy + 1 < fy) & (gy > gx)
@@ -20732,7 +20732,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx+1, gx+2:fy), SELBTZRange(:, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fx, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6EMT-Y",
+            checker("SELBTZ-TwoSum-6EIM4-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fy == fx + 1) & (gx + 1 < fx) & (gx > gy)
@@ -21213,7 +21213,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-6KLP-X",
+            checker("SELBTZ-TwoSum-6KLP1-X",
                 diff_sign & lbx & !lby & (ex > ey + 1) & (ex == gy + p) &
                 (gx == fy) & (ex > fy + 3) & (fy == fx + 1) & (gx > gy)
             ) do lemma
@@ -21221,7 +21221,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ey, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6KLP-Y",
+            checker("SELBTZ-TwoSum-6KLP1-Y",
                 diff_sign & lby & !lbx & (ey > ex + 1) & (ey == gx + p) &
                 (gy == fx) & (ey > fx + 3) & (fx == fy + 1) & (gy > gx)
             ) do lemma
@@ -21365,7 +21365,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, lby, ey+1, fx, gx), SELBTZRange(sx != lbx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-6EMV-X",
+            checker("SELBTZ-TwoSum-6EMV2-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) & (fy + 1 == gy) &
                 (fx + 1 < gy) & (fx > gx)
@@ -21374,7 +21374,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, gy, gx+2:fx), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, gy, gx+2:fx-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6EMV-Y",
+            checker("SELBTZ-TwoSum-6EMV2-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) & (fx + 1 == gx) &
                 (fy + 1 < gx) & (fy > gy)
@@ -21485,7 +21485,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+2:fy-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KOW1-X",
+            checker("SELBTZ-TwoSum-6KOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fy == fx + 1) & (gx + 1 < fx)
@@ -21495,7 +21495,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx:fx), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx:fx-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6KOW1-Y",
+            checker("SELBTZ-TwoSum-6KOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fx == fy + 1) & (gy + 1 < fy)
@@ -21527,7 +21527,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+2:fx-1), SELBTZRange(:, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6OUW1-X",
+            checker("SELBTZ-TwoSum-6OUW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fy > fx + 1) & (gx == fx)
@@ -21537,7 +21537,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx:fy-1), SELBTZRange(:, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6OUW1-Y",
+            checker("SELBTZ-TwoSum-6OUW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fx > fy + 1) & (gy == fy)
@@ -21584,7 +21584,7 @@ function check_selbtz_two_sum_lemmas(
 
             ########################################### FAMILY 6 - CODIMENSION 4
 
-            checker("SELBTZ-TwoSum-6EF2",
+            checker("SELBTZ-TwoSum-6EFGZ11",
                 same_sign & (lbx != lby) &
                 (ex == ey) & (fx == fy) & (
                     ((ex == gx + (p-1)) & (fy == gy + 1) & (gy > gx)) |
@@ -21598,7 +21598,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, ex-1, ex-(p-3):fx-2), SELBTZRange(~sy, :, ex-(p-1), :, ex-(p-1)))
             end
 
-            checker("SELBTZ-TwoSum-6FHM0-X",
+            checker("SELBTZ-TwoSum-6FHMV0-X",
                 same_sign & !lbx & lby &
                 (fy == fx) & (fy == gy + 1) &
                 (gy > gx) & (ex == ey + 1) & (ex == gx + (p-1))
@@ -21613,7 +21613,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:gy-1, gs), SELBTZRange(:, :, gx, :, gx))
                 end
             end
-            checker("SELBTZ-TwoSum-6FHM0-Y",
+            checker("SELBTZ-TwoSum-6FHMV0-Y",
                 same_sign & !lby & lbx &
                 (fx == fy) & (fx == gx + 1) &
                 (gx > gy) & (ey == ex + 1) & (ey == gy + (p-1))
@@ -21629,7 +21629,7 @@ function check_selbtz_two_sum_lemmas(
                 end
             end
 
-            checker("SELBTZ-TwoSum-6FHO0-X",
+            checker("SELBTZ-TwoSum-6FHOU0-X",
                 same_sign & !lbx & lby &
                 (fx == fy) & (fx == gx + 1) &
                 (gx > gy) & (ex == ey + 1) & (ex == gy + (p-1))
@@ -21644,7 +21644,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex+1, gs+1:gx-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-6FHO0-Y",
+            checker("SELBTZ-TwoSum-6FHOU0-Y",
                 same_sign & !lby & lbx &
                 (fy == fx) & (fy == gy + 1) &
                 (gy > gx) & (ey == ex + 1) & (ey == gx + (p-1))
@@ -21865,7 +21865,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey-1, ex-1, gx+2:gy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6GOS-X",
+            checker("SELBTZ-TwoSum-6GOS0-X",
                 same_sign & !lbx & (ex == ey + 2) &
                 ((ex == gy + p) | (ex == gy + (p+1))) & (
                     (!lby & (fx + 1 == ey) & (gx == fy + 1)) |
@@ -21877,7 +21877,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ey, gx+1:fx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6GOS-Y",
+            checker("SELBTZ-TwoSum-6GOS0-Y",
                 same_sign & !lby & (ey == ex + 2) &
                 ((ey == gx + p) | (ey == gx + (p+1))) & (
                     (!lbx & (fy + 1 == ex) & (gy == fx + 1)) |
@@ -21915,7 +21915,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, ~lby, ey, ex, gx+2:gy-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KLPW0-X",
+            checker("SELBTZ-TwoSum-6KLPW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (gx == fy) & (ex > fy + 3) & (fy == fx + 1) & (gx > gy)
             ) do lemma
@@ -21923,7 +21923,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6KLPW0-Y",
+            checker("SELBTZ-TwoSum-6KLPW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (gy == fx) & (ey > fx + 3) & (fx == fy + 1) & (gy > gx)
             ) do lemma
@@ -21932,7 +21932,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-2, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KLPW1-X",
+            checker("SELBTZ-TwoSum-6LPUW1-X",
                 diff_sign & lbx & lby & (ex == ey + 1) & (ex == gy + p) &
                 (gx == fy) & (fx + 1 == gx)
             ) do lemma
@@ -21945,7 +21945,7 @@ function check_selbtz_two_sum_lemmas(
                     add_case!(lemma, SELBTZRange(sx, 0, ex, gs+1:fy-1, gs), SELBTZRange(:, :, gy, :, gy))
                 end
             end
-            checker("SELBTZ-TwoSum-6KLPW1-Y",
+            checker("SELBTZ-TwoSum-6LPUW1-Y",
                 diff_sign & lby & lbx & (ey == ex + 1) & (ey == gx + p) &
                 (gy == fx) & (fy + 1 == gy)
             ) do lemma
@@ -22146,7 +22146,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, ey-1, gy+2:fy-1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-6BEKM-X",
+            checker("SELBTZ-TwoSum-6BEKM3-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fy == fx + 1) & (gy == fx) & (gy > gx)
@@ -22155,7 +22155,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy+1, gx+2:fx), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy+1, gx+2:fx-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6BEKM-Y",
+            checker("SELBTZ-TwoSum-6BEKM3-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fx == fy + 1) & (gx == fy) & (gx > gy)
@@ -22165,7 +22165,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, fx+1, gy+2:fy-1), SELBTZRange(~sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-6EKM1-X",
+            checker("SELBTZ-TwoSum-6DEKM3-X",
                 same_sign & lbx & lby &
                 (ex == ey) & (ex == gx + (p-1)) &
                 (fy == fx + 1) & (gy + 1 == fx) & (gy > gx)
@@ -22175,7 +22175,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy, gx+2:gy), SELBTZRange(~sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 1, ex+1, fy, gx+2:gy-1), SELBTZRange(sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6EKM1-Y",
+            checker("SELBTZ-TwoSum-6DEKM3-Y",
                 same_sign & lby & lbx &
                 (ey == ex) & (ey == gy + (p-1)) &
                 (fx == fy + 1) & (gx + 1 == fy) & (gx > gy)
@@ -22186,7 +22186,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey+1, fx, gy+2:gx-1), SELBTZRange(sx, :, gy, :, gy))
             end
 
-            checker("SELBTZ-TwoSum-6BMNV-X",
+            checker("SELBTZ-TwoSum-6BMNV3-X",
                 same_sign & lby & lbx & (ey < ex) & (ex == gx + (p-1)) &
                 (gy == fx) & (gy > gx) & (fy + 1 == gy) &
                 (fx + 1 == ey)
@@ -22195,7 +22195,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gy, gx+2:fx), SELBTZRange(sy, :, gx, :, gx))
                 add_case!(lemma, SELBTZRange(sx, 0, ex+1, gy, gx+2:fx-1), SELBTZRange(~sy, :, gx, :, gx))
             end
-            checker("SELBTZ-TwoSum-6BMNV-Y",
+            checker("SELBTZ-TwoSum-6BMNV3-Y",
                 same_sign & lbx & lby & (ex < ey) & (ey == gy + (p-1)) &
                 (gx == fy) & (gx > gy) & (fx + 1 == gx) &
                 (fy + 1 == ex)
@@ -22226,7 +22226,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6GKOW1-X",
+            checker("SELBTZ-TwoSum-6GKOW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fy == fx + 1) & (gx + 1 == fx)
@@ -22236,7 +22236,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx:fx), SELBTZRange(:, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6GKOW1-Y",
+            checker("SELBTZ-TwoSum-6GKOW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fx == fy + 1) & (gy + 1 == fy)
@@ -22270,7 +22270,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fx, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KOUW1-X",
+            checker("SELBTZ-TwoSum-6KOUW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fy == fx + 1) & (gx == fx)
@@ -22280,7 +22280,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy+1, gx), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fy, gx), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6KOUW1-Y",
+            checker("SELBTZ-TwoSum-6KOUW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fx == fy + 1) & (gy == fy)
@@ -22310,7 +22310,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey+1, fy+1, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6LOTW1-X",
+            checker("SELBTZ-TwoSum-6LOTW5-X",
                 diff_sign & !lbx & lby &
                 (ex == ey + 2) & (ex == gy + (p+1)) &
                 (fx + 1 < ey) & ((fx == fy) | (fx == fy + 1)) & (gx == fy) & (gx > gy)
@@ -22319,7 +22319,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx+1, gy+2:fy), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex-1, fx+1, gy+2:fy-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6LOTW1-Y",
+            checker("SELBTZ-TwoSum-6LOTW5-Y",
                 diff_sign & !lby & lbx &
                 (ey == ex + 2) & (ey == gx + (p+1)) &
                 (fy + 1 < ex) & ((fy == fx) | (fy == fx + 1)) & (gy == fx) & (gy > gx)
@@ -22371,7 +22371,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-2, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6KLNPW-X",
+            checker("SELBTZ-TwoSum-6KLNPW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (gx == fy) & (ex == fy + 3) & (fy == fx + 1) & (gx > gy)
             ) do lemma
@@ -22379,7 +22379,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6KLNPW-Y",
+            checker("SELBTZ-TwoSum-6KLNPW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (gy == fx) & (ey == fx + 3) & (fx == fy + 1) & (gy > gx)
             ) do lemma
@@ -22388,7 +22388,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-3, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6AGKPW0-X",
+            checker("SELBTZ-TwoSum-6KNPUW0-X",
                 same_sign & !lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (ex == fy + 3) & (fy == fx + 1) & (gx == fx)
             ) do lemma
@@ -22398,7 +22398,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+2:gx), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+2:gx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6AGKPW0-Y",
+            checker("SELBTZ-TwoSum-6KNPUW0-Y",
                 same_sign & !lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (ey == fx + 3) & (fx == fy + 1) & (gy == fy)
             ) do lemma
@@ -22409,7 +22409,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6ALNPW0-X",
+            checker("SELBTZ-TwoSum-6ILNPW0-X",
                 same_sign & !lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (gx == fy) & (ex == fx + 3) & (fx == fy + 1)
             ) do lemma
@@ -22417,7 +22417,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-3, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-3, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6ALNPW0-Y",
+            checker("SELBTZ-TwoSum-6ILNPW0-Y",
                 same_sign & !lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (gy == fx) & (ey == fy + 3) & (fy == fx + 1)
             ) do lemma
@@ -22426,7 +22426,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-3, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6ALNPW1-X",
+            checker("SELBTZ-TwoSum-6ILNPW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (gx == fy) & (ex == fx + 3) & (fx == fy + 1)
             ) do lemma
@@ -22434,7 +22434,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gy+2:fy), SELBTZRange(~sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-3, gy+2:fy-1), SELBTZRange(sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6ALNPW1-Y",
+            checker("SELBTZ-TwoSum-6ILNPW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (gy == fx) & (ey == fy + 3) & (fy == fx + 1)
             ) do lemma
@@ -22443,7 +22443,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 0, ey, ey-3, gx+2:fx-1), SELBTZRange(sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6AINPW0-X",
+            checker("SELBTZ-TwoSum-6ANPUW0-X",
                 same_sign & !lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (ex == gx + 5) & (
                     ((ex == fy + 3) & (fy == fx + 1)) |
@@ -22455,7 +22455,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+2:gx), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 1, ex, ex-2, gy+2:gx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6AINPW0-Y",
+            checker("SELBTZ-TwoSum-6ANPUW0-Y",
                 same_sign & !lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (ey == gy + 5) & (
                     ((ey == fx + 3) & (fx == fy + 1)) |
@@ -22468,7 +22468,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sy, 1, ey, ey-2, gx+2:gy-1), SELBTZRange(~sx, :, gx, :, gx))
             end
 
-            checker("SELBTZ-TwoSum-6AINPW1-X",
+            checker("SELBTZ-TwoSum-6ANPUW1-X",
                 diff_sign & lbx & !lby & (ex == ey + 1) & (ex == gy + p) &
                 (ex == gx + 5) & (
                     ((ex == fy + 3) & (fy == fx + 1)) |
@@ -22480,7 +22480,7 @@ function check_selbtz_two_sum_lemmas(
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:gx), SELBTZRange(sy, :, gy, :, gy))
                 add_case!(lemma, SELBTZRange(sx, 0, ex, ex-2, gy+2:gx-1), SELBTZRange(~sy, :, gy, :, gy))
             end
-            checker("SELBTZ-TwoSum-6AINPW1-Y",
+            checker("SELBTZ-TwoSum-6ANPUW1-Y",
                 diff_sign & lby & !lbx & (ey == ex + 1) & (ey == gx + p) &
                 (ey == gy + 5) & (
                     ((ey == fx + 3) & (fx == fy + 1)) |
